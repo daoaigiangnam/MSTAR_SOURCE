@@ -36,19 +36,25 @@ Thông tin xác thực riêng từng thiết bị/bộ kết nối; mã đăng k
 - Phân loại, lưu giữ và xóa dữ liệu an toàn.
 - Quét lỗ hổng mã nguồn và container.
 
-## 7.6. Khả năng kiểm toán
+## 7.6. Bảo vệ Portal và giao tiếp khách hàng
+Tách API Portal khỏi API quản trị; xác định Tenant/phạm vi từ danh tính đã xác thực; kiểm tra quyền ở cấp Ticket/comment/attachment; chống IDOR; giới hạn tốc độ và chống spam; MFA/SSO theo chính sách; kiểm soát phiên; bảo vệ upload/download; quét mã độc; không để ghi chú nội bộ lọt vào email/webhook/AI; không dùng liên kết truy cập tệp công khai.
+
+## 7.7. Kho bí mật và truy cập đặc quyền
+Không lưu mật khẩu/secret dạng rõ trong CSDL nghiệp vụ, Ticket, log, tệp export hoặc prompt AI. Tích hợp Vault/PAM, phân tách quyền quản trị khóa, mã hóa, MFA, phê duyệt truy cập, thời hạn, thu hồi, xoay vòng và audit. M-Tech Care lưu metadata và tham chiếu secret. Việc nhân viên bị thu hồi trên nền tảng không đồng nghĩa đã thu hồi ở hệ thống khách hàng; cần xác minh tại hệ thống đích.
+
+## 7.8. Khả năng kiểm toán
 Ghi nhận người thực hiện, loại danh tính, khách hàng/phạm vi, hành động, đối tượng, thời gian, mã yêu cầu/liên kết, kết quả và thông tin thay đổi quan trọng trước/sau. Che bí mật. Bảo vệ nhật ký khỏi sửa đổi trái phép.
 
-## 7.7. Vòng đời sự cố an toàn thông tin
+## 7.9. Vòng đời sự cố an toàn thông tin
 Phát hiện → xác minh → phân loại → cô lập → điều tra → loại bỏ nguyên nhân → khôi phục → thông báo theo nghĩa vụ → rút kinh nghiệm → hành động khắc phục. Ghi bằng chứng, người phụ trách, thời gian, mức độ, ảnh hưởng và tiêu chí đóng sự cố.
 
-## 7.8. Hỗ trợ ISO/IEC 27001
+## 7.10. Hỗ trợ ISO/IEC 27001
 Hỗ trợ tài liệu phạm vi/bối cảnh ISMS, đánh giá và xử lý rủi ro, ánh xạ kiểm soát và Bản tuyên bố áp dụng (SoA), vòng đời chính sách, quản lý tài sản/quyền truy cập, quản lý sự cố/thay đổi, nhà cung cấp/duy trì hoạt động, đánh giá nội bộ, xem xét của lãnh đạo và hành động khắc phục.
 
 M-Tech Care là công cụ hỗ trợ ISMS; bản thân phần mềm không chứng minh doanh nghiệp phù hợp hoặc được chứng nhận. Việc áp dụng kiểm soát phụ thuộc phạm vi, nghĩa vụ và đánh giá rủi ro của tổ chức.
 
-## 7.9. Quyền riêng tư và tối thiểu hóa dữ liệu
+## 7.11. Quyền riêng tư và tối thiểu hóa dữ liệu
 Xác định mục đích, cơ sở xử lý theo hợp đồng/pháp luật, thông báo, quyền truy cập, thời hạn lưu, xuất và xóa. Agent chỉ thu thập thông tin cần thiết cho quản trị CNTT đã được thống nhất. Tách dữ liệu khách hàng khỏi dữ liệu vận hành của M-Techcare và giới hạn quyền hỗ trợ.
 
-## 7.10. Điều kiện bảo mật trước khi phát hành
+## 7.12. Điều kiện bảo mật trước khi phát hành
 Đánh giá mô hình đe dọa; kiểm thử phân tách Tenant; có MFA cho vai trò đặc quyền; không để bí mật trong mã nguồn/nhật ký; hoàn thành quét thư viện/container; kiểm thử khôi phục; ghi nhật ký thao tác đặc quyền; kiểm thử đăng ký/thu hồi Agent; xác minh chữ ký cập nhật; kiểm thử quyền truy cập tệp/xuất dữ liệu; có đầu mối xử lý sự cố.
