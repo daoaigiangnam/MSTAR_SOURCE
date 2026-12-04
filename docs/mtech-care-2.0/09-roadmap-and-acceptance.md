@@ -21,6 +21,11 @@ Nghiệm thu: kiểm thử phân tách khách hàng đạt; chuyển trạng th�
 - Khách hàng nhận thông báo, bổ sung thông tin, xác nhận giải quyết, đánh giá và yêu cầu mở lại theo chính sách.
 - Ticket tạo từ Portal, email, tích hợp và cảnh báo giám sát đi vào cùng bộ máy quy trình, có nguồn tiếp nhận rõ ràng.
 
+## Giai đoạn 1B — Hồ sơ khách hàng, hợp đồng và dịch vụ (3–5 tuần, có thể triển khai song song)
+Bàn giao: hồ sơ khách hàng 360, nhiều pháp nhân/địa điểm, hợp đồng/phụ lục/phiên bản, gia hạn, danh mục dịch vụ, entitlement, SLA theo hợp đồng, nhà cung cấp, domain/SSL/hosting/license/bảo hành và quy trình onboarding/offboarding.
+
+Nghiệm thu: một khách hàng có thể có nhiều hợp đồng/dịch vụ/địa điểm; Ticket đối chiếu đúng entitlement; cảnh báo gia hạn có cấu hình và tạo công việc; thay đổi hợp đồng lưu lịch sử; offboarding có xác nhận thu hồi và bàn giao.
+
 ## Giai đoạn 2 — ITAM và Agent đa nền tảng (8–10 tuần)
 Bàn giao: danh mục/vòng đời tài sản, bàn giao/điều chuyển/bảo hành/bảo trì, đăng ký/định danh/heartbeat/thu hồi Agent, kiểm kê phần cứng/hệ điều hành/mạng/phần mềm, gói Windows/macOS/Linux, ảnh chụp kiểm kê/phát hiện thay đổi và chính sách cập nhật.
 
@@ -31,10 +36,20 @@ Bàn giao: bộ kết nối Zabbix, ánh xạ Host, chuẩn hóa/loại trùng s
 
 Nghiệm thu: gửi lại webhook không tạo Incident trùng; sự kiện không ánh xạ được được cách ly/chuyển kiểm tra; lỗi kết nối hiển thị và có thể thử lại; cảnh báo phục hồi không tự bỏ qua quy trình đóng Ticket.
 
+## Giai đoạn 3B — Credential Vault/PAM và quản lý truy cập (4–6 tuần)
+Bàn giao: danh mục tài khoản đặc quyền, tích hợp Vault/PAM, yêu cầu/phê duyệt/truy xuất/thu hồi, rà soát định kỳ, quy trình khẩn cấp và audit metadata.
+
+Nghiệm thu: không lưu secret dạng rõ; quyền được giới hạn theo khách hàng/hệ thống/nhân sự; truy xuất secret có MFA và nhật ký; nhân sự nghỉ việc kích hoạt quy trình thu hồi; kiểm tra xác minh quyền ở hệ thống đích.
+
 ## Giai đoạn 4 — Quản trị và quy trình (6–8 tuần)
 Bàn giao: vòng đời chính sách/quy trình, checklist/bảo trì định kỳ, workflow có phiên bản, phê duyệt, rủi ro, đánh giá, bằng chứng và hành động khắc phục.
 
 Nghiệm thu: phiên bản quy trình được giữ trong lần chạy; phê duyệt ghi người duyệt/lý do; bằng chứng đúng Tenant và có nhật ký; phát hiện kiểm toán liên kết hành động khắc phục và bằng chứng đóng.
+
+## Giai đoạn 4B — Hoàn thiện ISMS/ISO và gói bằng chứng (6–8 tuần)
+Bàn giao: thư viện kiểm soát cấu hình, SoA, Risk Register, đánh giá nội bộ, CAPA, lịch tuân thủ và bộ xuất hồ sơ kiểm toán.
+
+Nghiệm thu: bằng chứng có nguồn/chủ sở hữu/thời gian/phạm vi; phát hiện liên kết CAPA; có lịch sử phiên bản và phê duyệt; xuất dữ liệu theo đúng quyền và phạm vi.
 
 ## Giai đoạn 5 — Phân tích, thương mại và AI (6–8 tuần)
 Bàn giao: KPI có phiên bản công thức, báo cáo SLA/khách hàng, tổng quan sức khỏe CNTT, gói dịch vụ/hạn mức, tra cứu tri thức AI và hỗ trợ Ticket.
