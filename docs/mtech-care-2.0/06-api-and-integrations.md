@@ -1,57 +1,62 @@
-# 6. API and integrations
+# 6. API và tích hợp hệ thống
 
-## API standards
-Proposed path prefix: /api/v1. The hostname must be environment/configuration driven, never hard-coded.
+## 6.1. Quy chuẩn API
+Đường dẫn gốc đề xuất: /api/v1. Tên miền phải lấy từ cấu hình môi trường, tuyệt đối không ghi cứng trong mã nguồn.
 
-- HTTPS only; JSON business APIs.
-- OpenAPI contract and documented versioning policy.
-- Bounded pagination, whitelisted filtering/sorting.
-- UTC ISO-8601 timestamps.
-- Public UUID/ULID identifiers.
-- Standard error envelope and request/correlation ID.
-- Rate limits per user, tenant, connector and agent.
-- Idempotency keys for retryable writes.
-- Server-side tenant scope and authorization.
-- Secrets from secure configuration/secret manager, never source control.
+- Chỉ dùng HTTPS; API nghiệp vụ trao đổi JSON.
+- Có tài liệu hợp đồng OpenAPI và chính sách phiên bản.
+- Phân trang có giới hạn; lọc/sắp xếp theo danh sách cho phép.
+- Thời gian theo UTC, định dạng ISO 8601.
+- Định danh công khai UUID/ULID.
+- Mẫu phản hồi lỗi thống nhất và mã yêu cầu.
+- Giới hạn tần suất theo người dùng, khách hàng, bộ kết nối và Agent.
+- Khóa chống xử lý trùng cho các yêu cầu có thể gửi lại.
+- Phân quyền và phạm vi khách hàng được kiểm tra ở máy chủ.
+- Bí mật lấy từ cấu hình bảo mật/kho bí mật, không lưu trong Git.
 
-## Response envelope
-```json
+## 6.2. Mẫu phản hồi chuẩn
+
+~~~json
 {
   "success": true,
   "data": {},
-  "meta": {"request_id": "request-identifier"}
+  "meta": {"request_id": "ma-yeu-cau"}
 }
-```
+~~~
 
-Error envelope:
-```json
+Mẫu lỗi:
+
+~~~json
 {
   "success": false,
-  "error": {"code": "ASSET_NOT_FOUND", "message": "The requested asset was not found"},
-  "meta": {"request_id": "request-identifier"}
+  "error": {
+    "code": "ASSET_NOT_FOUND",
+    "message": "Không tìm thấy tài sản được yêu cầu"
+  },
+  "meta": {"request_id": "ma-yeu-cau"}
 }
-```
+~~~
 
-Never expose stack traces, SQL errors, credentials or internal infrastructure details.
+Không trả stack trace, lỗi SQL, thông tin xác thực hoặc chi tiết hạ tầng nội bộ cho API client.
 
-## Resource groups
+## 6.3. Nhóm tài nguyên API
 
-### Identity and tenant
+### Danh tính và khách hàng
 - POST /auth/login
 - POST /auth/logout
 - POST /auth/refresh
 - GET /auth/me
 - CRUD /tenants, /organizations, /departments, /employees, /users, /roles
 
-### Assets
+### Tài sản
 - CRUD /assets
 - POST /assets/{assetId}/assignments
 - POST /assets/{assetId}/transfers
 - POST /assets/{assetId}/maintenance
 - GET /assets/{assetId}/history
-- CRUD /software-products and /software-licenses
+- CRUD /software-products và /software-licenses
 
-### Agent (device credentials, not user tokens)
+### Agent (dùng thông tin xác thực thiết bị, không dùng token người dùng)
 - POST /agent/enroll
 - POST /agent/heartbeat
 - POST /agent/inventory
@@ -67,55 +72,56 @@ Never expose stack traces, SQL errors, credentials or internal infrastructure de
 - POST /tickets/{ticketId}/assignments
 - POST /tickets/{ticketId}/transitions
 - CRUD /incidents, /problems, /changes
-- CRUD /sla-policies and /service-catalogues
+- CRUD /sla-policies và /service-catalogues
 
-### Monitoring and security
+### Giám sát và bảo mật
 - GET /monitoring/hosts, /alerts, /events
 - POST /monitoring/alerts/{alertId}/acknowledgements
-- GET /security/findings and /security/incidents
+- GET /security/findings và /security/incidents
 - CRUD /security/access-reviews
 
-### Workflow and governance
+### Quy trình và quản trị
 - CRUD /workflows, /checklists, /policies, /risks, /audits
-- GET/POST /workflow-instances and /workflow-tasks
+- GET/POST /workflow-instances và /workflow-tasks
 - POST /audits/{auditId}/evidence
 - CRUD /corrective-actions
 
-These are proposed resource names. Final request/response schemas and operation semantics belong in OpenAPI.
+Tên tài nguyên trên là đề xuất. Cấu trúc request/response và nghiệp vụ từng thao tác phải được chốt trong OpenAPI.
 
-## Event envelope
-```json
+## 6.4. Chuẩn sự kiện và Webhook
+
+~~~json
 {
-  "event_id": "unique-event-id",
+  "event_id": "ma-su-kien-duy-nhat",
   "event_type": "monitoring.alert.created",
   "schema_version": "1",
   "occurred_at": "2026-12-04T00:00:00Z",
   "source": "monitoring-connector",
-  "correlation_id": "correlation-id",
+  "correlation_id": "ma-lien-ket",
   "payload": {}
 }
-```
+~~~
 
-Resolve tenant from trusted connector configuration/credentials, not arbitrary webhook body data. Authenticate, validate, limit size and protect against replay.
+Phạm vi khách hàng phải được xác định từ cấu hình/bí mật của bộ kết nối đã xác thực, không lấy trực tiếp từ nội dung webhook. Webhook cần xác thực, kiểm tra dữ liệu, giới hạn kích thước và chống phát lại.
 
-## Adapter contract
-Every connector documents supported product/version, authentication and secret reference, tenant scope, source mapping, polling/webhook cadence, rate limits, retries, duplicate/conflict policy, data minimization, health state, last successful sync and runbook.
+## 6.5. Yêu cầu đối với bộ kết nối
+Mỗi bộ kết nối phải mô tả: sản phẩm/phiên bản hỗ trợ, phương thức xác thực và nơi lưu bí mật, phạm vi khách hàng, ánh xạ trường, phương thức/tần suất đồng bộ, giới hạn tốc độ, thử lại, xử lý trùng/xung đột, tối thiểu hóa dữ liệu, tình trạng kết nối, lần đồng bộ thành công gần nhất và tài liệu vận hành.
 
-## Integration priorities
+## 6.6. Ưu tiên tích hợp
 
-| Integration | Purpose | Method |
+| Hệ thống | Mục đích | Phương thức |
 |---|---|---|
-| Zabbix | Network/server/NAS | API + webhook |
-| Wazuh | Security findings | API/events |
-| Grafana | Visualization | Scoped link/embed |
-| Prometheus | Service metrics | Exporter/query |
-| Loki | Logs | Restricted query/link |
-| Bitrix24 | Selected ticket/personnel sync | REST + webhook |
-| Microsoft Graph | M365 identity/license metadata | Least-privilege OAuth |
-| Google Workspace | User/license metadata | Admin SDK |
-| NAS vendors | Storage health | Vendor API/SNMP |
-| Firewall vendors | Interface/VPN health | API/SNMP/syslog |
-| Cloudflare | DNS/certificate metadata | Scoped API token |
+| Zabbix | Giám sát mạng/server/NAS | API + webhook |
+| Wazuh | Phát hiện an toàn thông tin | API/sự kiện |
+| Grafana | Trực quan hóa | Liên kết/nhúng có phân quyền |
+| Prometheus | Chỉ số dịch vụ | Exporter/truy vấn |
+| Loki | Nhật ký | Truy vấn có giới hạn quyền |
+| Bitrix24 | Đồng bộ Ticket/nhân sự chọn lọc | REST + webhook |
+| Microsoft Graph | Tài khoản/giấy phép M365 | OAuth quyền tối thiểu |
+| Google Workspace | Tài khoản/giấy phép | Admin SDK |
+| NAS | Tình trạng lưu trữ | API nhà sản xuất/SNMP |
+| Firewall | Interface/VPN | API/SNMP/syslog |
+| Cloudflare | DNS/thông tin chứng chỉ | API token giới hạn quyền |
 
-## Bitrix24 coexistence
-Define source of truth per entity. M-Tech Care should own assets, agent identity and monitoring correlation. Bitrix24 may own selected HR/collaboration records if agreed. Document sync direction, external IDs, conflict winner, deletion behavior, retries and reconciliation. Avoid uncontrolled bidirectional synchronization.
+## 6.7. Nguyên tắc đồng tồn tại với Bitrix24
+Phải xác định hệ thống nguồn cho từng loại dữ liệu. M-Tech Care nên làm chủ tài sản, định danh Agent và liên kết cảnh báo. Bitrix24 có thể làm nguồn cho một số dữ liệu nhân sự/quy trình nếu được thống nhất. Ghi rõ chiều đồng bộ, mã định danh bên ngoài, quy tắc xử lý xung đột, xóa/vô hiệu hóa, thử lại và đối soát. Tránh đồng bộ hai chiều không kiểm soát.
