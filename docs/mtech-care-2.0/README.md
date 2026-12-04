@@ -1,29 +1,29 @@
-# M-Tech Care 2.0 — Documentation
+# M-Tech Care 2.0 — Bộ tài liệu thiết kế
 
-**Direction:** Hybrid MSP + Enterprise IT Management  
-**Deployment:** Multi-tenant SaaS, dedicated SaaS and on-premise  
-**Agents:** Windows, macOS and Linux  
-**Status:** Conceptual blueprint; production decisions require ADR approval.
+**Định hướng:** Nền tảng Hybrid – vừa cung cấp dịch vụ IT Outsourcing/MSP, vừa triển khai riêng cho doanh nghiệp.  
+**Mô hình triển khai:** SaaS đa khách hàng, SaaS chuyên biệt và On-premise.  
+**Agent:** Windows, macOS và Linux.  
+**Trạng thái:** Tài liệu ý tưởng và kiến trúc đề xuất; các quyết định triển khai chính thức cần được phê duyệt.
 
-## Documents
-1. [Product vision](01-product-vision.md)
-2. [System architecture](02-system-architecture.md)
-3. [Modules and workflows](03-modules-and-workflows.md)
-4. [Data architecture](04-data-architecture.md)
-5. [Endpoint agent](05-agent-architecture.md)
-6. [API and integrations](06-api-and-integrations.md)
-7. [Security and ISO 27001](07-security-and-governance.md)
-8. [Deployment and operations](08-deployment-and-operations.md)
-9. [Roadmap and acceptance](09-roadmap-and-acceptance.md)
-10. [Open decisions and risks](10-open-decisions.md)
-11. [Architecture Decision Records](adr/README.md)
+## Danh mục tài liệu
+1. [Tầm nhìn và phạm vi sản phẩm](01-product-vision.md)
+2. [Kiến trúc hệ thống](02-system-architecture.md)
+3. [Phân hệ và quy trình nghiệp vụ](03-modules-and-workflows.md)
+4. [Kiến trúc dữ liệu và mô hình ERD](04-data-architecture.md)
+5. [Kiến trúc Agent đa nền tảng](05-agent-architecture.md)
+6. [API và tích hợp hệ thống](06-api-and-integrations.md)
+7. [Bảo mật và quản trị ISO 27001](07-security-and-governance.md)
+8. [Triển khai và vận hành](08-deployment-and-operations.md)
+9. [Lộ trình và tiêu chí nghiệm thu](09-roadmap-and-acceptance.md)
+10. [Các vấn đề cần quyết định và rủi ro](10-open-decisions.md)
+11. [Mẫu hồ sơ quyết định kiến trúc](adr/README.md)
 
-## Core principles
-- Build M-Tech Care business capabilities; integrate mature specialist engines.
-- Design tenant isolation and deployment profiles from the foundation.
-- Start with a modular monolith and explicit boundaries; extract services only when justified.
-- Treat endpoint agents as security-sensitive software.
-- Keep raw metrics/logs out of the transactional ITSM database.
-- Make integrations observable, retry-safe and auditable.
+## Nguyên tắc cốt lõi
+- Tự phát triển nghiệp vụ lõi của M-Tech Care; tích hợp các công cụ chuyên dụng đã trưởng thành.
+- Thiết kế phân tách dữ liệu khách hàng và mô hình triển khai ngay từ đầu.
+- Bắt đầu bằng kiến trúc nguyên khối có phân hệ rõ ràng (Modular Monolith); chỉ tách dịch vụ khi có lý do thực tế.
+- Xem Agent đầu cuối là thành phần nhạy cảm về bảo mật.
+- Không lưu toàn bộ dữ liệu chuỗi thời gian và nhật ký dung lượng lớn vào cơ sở dữ liệu nghiệp vụ.
+- Mọi tích hợp phải có khả năng giám sát, thử lại an toàn và truy vết.
 
-This blueprint is a proposal, not an approved production specification or evidence of ISO certification. Binding choices must be recorded as ADRs.
+Tài liệu này ghi nhận định hướng hiện tại, chưa phải đặc tả sản xuất đã được phê duyệt và không phải bằng chứng chứng nhận ISO. Các lựa chọn kỹ thuật bắt buộc phải được ghi nhận trong hồ sơ quyết định kiến trúc (ADR).
