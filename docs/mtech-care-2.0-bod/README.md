@@ -556,6 +556,16 @@ Quyền được kiểm tra theo Tenant, khách hàng, tổ chức, địa đi�
 - Kiểm thử bảo mật trước khi phát hành.
 - Kiểm soát quyền của nhân viên nội bộ và nhà cung cấp.
 
+## Tài liệu chi tiết các giai đoạn
+
+Để xem mục tiêu, phạm vi công việc, kết quả bàn giao, điều kiện nghiệm thu, vai trò và các cổng quyết định của từng giai đoạn, xem tài liệu:
+
+**[M-Tech Care 2.0 – Kế hoạch chi tiết các giai đoạn](./02-lo-trinh-cac-giai-doan.md)**
+
+Tài liệu này là khung tham khảo ở giai đoạn ý tưởng; chưa phải tiến độ hoặc ngân sách được phê duyệt. Hiện chưa có PM và Ban dự án. Chỉ sau khi BOD xem xét Giai đoạn 0 mới xác định kế hoạch triển khai chính thức.
+
+---
+
 # 13. Lộ trình triển khai đề xuất
 
 Lộ trình dưới đây là khung tham chiếu để chia giai đoạn và kiểm soát rủi ro. Thời gian chính thức cần được ước lượng sau khảo sát source code, nhân sự, phạm vi khách hàng thử nghiệm và mức độ tích hợp.
