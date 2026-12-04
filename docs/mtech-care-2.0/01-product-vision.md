@@ -1,77 +1,82 @@
-# 1. Product vision and scope
+# 1. Tầm nhìn và phạm vi sản phẩm
 
-## Vision
-M-Tech Care 2.0 is a unified platform to manage, monitor, secure and operate IT services. It supports M-Techcare as an MSP and supports dedicated enterprise deployments.
+## 1.1. Tầm nhìn
 
-Product promise: **Manage — Monitor — Secure — Automate — Optimize.**
+M-Tech Care 2.0 là nền tảng thống nhất để quản lý, giám sát, bảo mật và vận hành dịch vụ CNTT. Hệ thống phục vụ M-Techcare trong vai trò nhà cung cấp dịch vụ CNTT thuê ngoài (MSP), đồng thời hỗ trợ triển khai riêng tại doanh nghiệp.
 
-## Operating models
+Thông điệp sản phẩm: **Quản lý – Giám sát – Bảo mật – Tự động hóa – Tối ưu.**
 
-### MSP / SaaS
-- One centrally operated platform serves multiple customer tenants.
-- Customer identities, records, files, configuration and telemetry access are isolated.
-- M-Techcare staff receive only explicitly scoped cross-customer access.
-- Each customer gets a portal, service catalogue, SLA, reports and permitted monitoring views.
-- Entitlements can be measured by users, endpoints, sites, assets or service packages.
+## 1.2. Các mô hình hoạt động
 
-### Dedicated enterprise / on-premise
-- Customer receives a dedicated application/data boundary.
-- Same product code and APIs are used as SaaS.
-- Collectors and integrations can run inside the customer network.
-- Offline operation and update/licensing behavior must be defined by product policy.
+### Mô hình MSP / SaaS dùng chung
+- Một nền tảng trung tâm phục vụ nhiều khách hàng.
+- Danh tính, dữ liệu nghiệp vụ, tệp, cấu hình và quyền truy cập dữ liệu giám sát của từng khách hàng được phân tách.
+- Nhân sự M-Techcare chỉ được truy cập nhiều khách hàng khi có quyền và phạm vi được cấp rõ ràng.
+- Mỗi khách hàng có cổng thông tin, danh mục dịch vụ, SLA, báo cáo và màn hình giám sát theo quyền.
+- Có thể tính phí theo người dùng, máy tính, thiết bị, địa điểm hoặc gói dịch vụ.
 
-### Hybrid topology
-A local collector or deployment may synchronize selected normalized metadata, alerts or service records to a central MSP platform. Synchronization is explicit, encrypted, scoped and configurable; it does not imply unrestricted forwarding of telemetry.
+### Mô hình triển khai riêng / On-premise
+- Mỗi doanh nghiệp có môi trường ứng dụng và dữ liệu riêng.
+- Sử dụng cùng mã nguồn và giao diện API với phiên bản SaaS.
+- Bộ thu thập dữ liệu và kết nối hệ thống có thể chạy trong mạng nội bộ khách hàng.
+- Khả năng hoạt động ngoại tuyến, cấp phép và cập nhật phải được quy định theo chính sách sản phẩm.
 
-## Product domains
-1. Core platform: tenant, organization, identity, RBAC, configuration, audit, notification and license.
-2. ITSM: tickets, incidents, problems, changes, service requests, service catalogue, SLA, knowledge and feedback.
-3. ITAM: hardware/software, contracts, warranties, assignment, custody and lifecycle.
-4. Agent: enrollment, identity, heartbeat, inventory, policy, health and updates.
-5. IT operations: network, server, NAS, virtualization, websites, domains, certificates and backup monitoring.
-6. Security: endpoint posture, vulnerability, patch compliance, security alerts and access review.
-7. Governance: policies, procedures, risk, controls, audits, evidence and corrective actions.
-8. Workflow: checklists, recurring maintenance, onboarding/offboarding, approvals and handover.
-9. Analytics: technician/team KPI, SLA, service quality and customer IT health.
-10. AI: permission-aware knowledge retrieval, ticket classification and incident summaries.
-11. Customer portal: requests, ticket status, approved asset views, reports and feedback.
-12. Commercial: contracts, packages, entitlements, usage and renewals.
+### Mô hình kết hợp (Hybrid)
+Khách hàng có thể sử dụng bộ thu thập dữ liệu hoặc một phần hệ thống tại chỗ, sau đó đồng bộ những dữ liệu đã được cho phép về nền tảng MSP trung tâm. Việc đồng bộ phải được mã hóa, giới hạn phạm vi, cấu hình rõ ràng; không mặc định chuyển toàn bộ dữ liệu giám sát của khách hàng lên trung tâm.
 
-## Personas
-- MSP platform administrator and service manager.
-- Customer IT manager and customer administrator.
-- Technician / engineer.
-- Customer requester.
-- Auditor / compliance officer.
-- Security operator.
+## 1.3. Các nhóm chức năng sản phẩm
 
-## System-of-record boundaries
-M-Tech Care owns its service, asset, workflow, governance and monitoring-correlation records. It should integrate rather than reimplement specialist engines:
-- Zabbix for infrastructure monitoring.
-- Wazuh for security telemetry and endpoint posture.
-- Grafana for visualization.
-- Prometheus for application/service metrics where suitable.
-- Loki or equivalent for logs.
-- Bitrix24 for selected ticket/personnel workflows.
-- Microsoft Graph and Google Workspace APIs for identity/license metadata.
-- Vendor API and SNMP for firewall, switch and NAS integrations.
+1. **Nền tảng lõi:** khách hàng, tổ chức, tài khoản, phân quyền, cấu hình, nhật ký kiểm toán, thông báo và bản quyền.
+2. **Quản lý dịch vụ CNTT (ITSM):** yêu cầu hỗ trợ, sự cố, vấn đề, thay đổi, danh mục dịch vụ, SLA, tri thức và đánh giá.
+3. **Quản lý tài sản CNTT (ITAM):** phần cứng, phần mềm, hợp đồng, bảo hành, bàn giao, người sử dụng và vòng đời tài sản.
+4. **Agent đầu cuối:** đăng ký, định danh, nhịp kết nối, kiểm kê, chính sách, tình trạng hoạt động và cập nhật.
+5. **Vận hành hạ tầng (IT Operations):** mạng, máy chủ, NAS, ảo hóa, website, tên miền, chứng chỉ SSL/TLS và sao lưu.
+6. **An toàn thông tin:** tình trạng bảo mật thiết bị, lỗ hổng, bản vá, cảnh báo bảo mật và rà soát quyền truy cập.
+7. **Quản trị CNTT:** chính sách, quy trình, rủi ro, kiểm soát, đánh giá, bằng chứng và hành động khắc phục.
+8. **Quy trình vận hành:** checklist, bảo trì định kỳ, tiếp nhận/nghỉ việc, phê duyệt và bàn giao.
+9. **Phân tích và KPI:** KPI kỹ thuật viên/đội nhóm, SLA, chất lượng dịch vụ và sức khỏe CNTT khách hàng.
+10. **Trợ lý AI:** tra cứu tri thức theo quyền, phân loại Ticket, gợi ý xử lý và tóm tắt sự cố.
+11. **Cổng khách hàng:** tạo yêu cầu, theo dõi Ticket, xem tài sản được phép, báo cáo và đánh giá.
+12. **Quản lý thương mại:** hợp đồng, gói dịch vụ, hạn mức sử dụng, đo lường và gia hạn.
 
-Every integration needs an owner, supported version range, credential model, mapping, retry policy and runbook.
+## 1.4. Nhóm người dùng
+- Quản trị nền tảng MSP.
+- Quản lý dịch vụ MSP.
+- Quản lý CNTT phía khách hàng.
+- Kỹ thuật viên / kỹ sư.
+- Quản trị viên phía khách hàng.
+- Nhân viên gửi yêu cầu.
+- Kiểm toán viên / phụ trách tuân thủ.
+- Nhân sự vận hành an toàn thông tin.
 
-## Non-goals for initial release
-- Replacing a full SIEM, EDR, RMM or monitoring engine.
-- Unrestricted remote shell or desktop access through the agent.
-- Automatically certifying a customer against ISO/IEC 27001.
-- Full accounting/ERP.
-- Collecting personal content unrelated to approved IT administration.
+## 1.5. Ranh giới trách nhiệm của hệ thống
 
-## Success measures
-- Zero cross-tenant data exposure; automated tenant isolation coverage.
-- Endpoint inventory coverage and agent heartbeat success.
-- Asset reconciliation quality.
-- SLA compliance, acknowledgement and resolution time.
-- Monitoring alert-to-ticket quality.
-- Preventive maintenance completion.
-- Customer satisfaction and report timeliness.
-- Security finding remediation time.
-- Platform availability and tested recovery.
+M-Tech Care là nơi quản lý dữ liệu nghiệp vụ về dịch vụ, tài sản, quy trình, quản trị và liên kết cảnh báo. Không nên viết lại các công cụ chuyên dụng đã có:
+- Zabbix: giám sát mạng và máy chủ.
+- Wazuh: thu thập dữ liệu an toàn thông tin và tình trạng bảo mật đầu cuối.
+- Grafana: trực quan hóa dữ liệu.
+- Prometheus: thu thập chỉ số ứng dụng/dịch vụ khi phù hợp.
+- Loki hoặc công cụ tương đương: tập trung nhật ký.
+- Bitrix24: đồng bộ một số nghiệp vụ Ticket/nhân sự theo cấu hình.
+- Microsoft Graph và Google Workspace API: thông tin tài khoản, giấy phép.
+- API nhà sản xuất và SNMP: firewall, switch, NAS.
+
+Mỗi tích hợp phải có người phụ trách, phiên bản hỗ trợ, cách xác thực, ánh xạ dữ liệu, cơ chế thử lại và tài liệu vận hành.
+
+## 1.6. Những nội dung chưa đặt mục tiêu ở phiên bản đầu
+- Thay thế hoàn toàn hệ thống SIEM, EDR, RMM hoặc công cụ giám sát chuyên dụng.
+- Cho phép truy cập dòng lệnh hoặc điều khiển máy tính từ xa không giới hạn qua Agent.
+- Tự động chứng nhận doanh nghiệp đạt ISO/IEC 27001.
+- Xây dựng hệ thống kế toán/ERP đầy đủ.
+- Thu thập nội dung cá nhân không phục vụ mục đích quản trị CNTT đã được phê duyệt.
+
+## 1.7. Chỉ số đánh giá thành công
+- Không xảy ra truy cập chéo dữ liệu khách hàng; có kiểm thử phân tách dữ liệu tự động.
+- Tỷ lệ thiết bị được kiểm kê và tỷ lệ Agent gửi tín hiệu đúng hạn.
+- Mức độ đầy đủ và chính xác của danh mục tài sản.
+- Tỷ lệ đáp ứng SLA, thời gian tiếp nhận và xử lý sự cố.
+- Chất lượng chuyển cảnh báo giám sát thành Ticket.
+- Tỷ lệ hoàn thành bảo trì định kỳ.
+- Mức độ hài lòng và thời gian gửi báo cáo cho khách hàng.
+- Thời gian khắc phục phát hiện an toàn thông tin.
+- Tính sẵn sàng của nền tảng và khả năng phục hồi đã được kiểm thử.
