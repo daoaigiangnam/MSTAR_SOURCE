@@ -60,8 +60,54 @@ Theo dõi thời gian phản hồi đầu tiên, thời gian tiếp nhận/xử 
 ## 3.10. Cổng khách hàng
 Khách hàng có thể tạo/theo dõi yêu cầu, xem tài sản được cấp quyền, xem tổng quan dịch vụ, SLA, báo cáo, phê duyệt một số thay đổi, đánh giá dịch vụ và đọc tài liệu đã công bố. Không hiển thị ghi chú nội bộ, thông tin xác thực, dữ liệu giám sát thô hoặc dữ liệu của khách hàng khác.
 
-## 3.11. Trợ lý AI
+## 3.11. Cổng Web Portal và quy trình tiếp nhận Ticket
+
+### 3.11.1. Trải nghiệm phía khách hàng
+1. Người dùng đăng nhập Portal và chọn **Tạo yêu cầu hỗ trợ**.
+2. Chọn danh mục dịch vụ/loại yêu cầu (Incident, Service Request hoặc câu hỏi), địa điểm và tài sản/dịch vụ liên quan nếu có.
+3. Nhập tiêu đề, mô tả, mức độ ảnh hưởng, số người bị ảnh hưởng, thời điểm bắt đầu và thông tin liên hệ; đính kèm ảnh/tệp theo chính sách.
+4. Hệ thống kiểm tra dữ liệu bắt buộc, quyền gửi yêu cầu, danh mục dịch vụ đang hiệu lực và cảnh báo trùng lặp nếu phát hiện yêu cầu tương tự.
+5. Tạo Ticket, cấp mã tham chiếu, ghi nhận thời điểm tiếp nhận và gửi xác nhận qua Portal/email/kênh thông báo đã cấu hình.
+6. Khách hàng theo dõi tiến độ, bổ sung thông tin và trao đổi trong phần hội thoại công khai.
+7. Khi IT đề nghị xác nhận, khách hàng xác nhận kết quả hoặc yêu cầu hỗ trợ tiếp; sau khi đóng có thể đánh giá dịch vụ.
+
+### 3.11.2. Luồng xử lý phía IT
+1. **Tiếp nhận:** Ticket vào hàng đợi theo khách hàng, dịch vụ, giờ hỗ trợ và nhóm phụ trách.
+2. **Phân loại:** xác định loại Ticket, danh mục, dịch vụ, tài sản liên quan, mức độ ảnh hưởng và mức ưu tiên theo ma trận tác động/khẩn cấp.
+3. **Tính SLA:** áp dụng chính sách SLA của hợp đồng/dịch vụ, lịch làm việc, ngày nghỉ, thời điểm bắt đầu và quy tắc tạm dừng được quy định.
+4. **Phân công:** tự động định tuyến theo khách hàng/dịch vụ/kỹ năng/địa điểm hoặc điều phối viên phân công thủ công.
+5. **Chẩn đoán:** kiểm tra thông tin, lịch sử tài sản, sự cố tương tự, Knowledge Base và cảnh báo giám sát; yêu cầu khách hàng bổ sung nếu thiếu.
+6. **Xử lý:** kỹ thuật viên cập nhật công việc, thời gian, kết quả, nguyên nhân và bằng chứng; trao đổi nội bộ ở kênh riêng, cập nhật khách hàng ở phần công khai.
+7. **Chuyển cấp:** chuyển nhóm/cấp chuyên môn khi quá ngưỡng SLA, vượt thẩm quyền hoặc cần nhà cung cấp; giữ nguyên lịch sử và người chịu trách nhiệm.
+8. **Chờ phản hồi:** nếu cần khách hàng hoặc bên thứ ba cung cấp thông tin, chuyển trạng thái chờ đúng lý do; chỉ tạm dừng SLA khi chính sách hợp đồng cho phép.
+9. **Xác nhận và đóng:** kỹ thuật viên ghi giải pháp, nguyên nhân và kết quả; khách hàng xác nhận hoặc hệ thống đóng theo chính sách sau thời gian chờ. Quy định rõ trường hợp mở lại.
+10. **Đánh giá và cải tiến:** thu thập CSAT, cập nhật Knowledge Base khi phù hợp, phân tích SLA/KPI và liên kết Problem/Change nếu có nguyên nhân gốc.
+
+### 3.11.3. Vòng đời trạng thái Ticket đề xuất
+
+`New → Submitted → Triaged → Assigned → In Progress → Pending Customer / Pending Vendor / Pending Change → Resolved → Closed`
+
+Các nhánh bổ sung: `Rejected`, `Cancelled`, `Reopened`, `Escalated`. Trạng thái thực tế cần được chuẩn hóa trong cấu hình; không cho phép chuyển trạng thái tùy ý. Mỗi chuyển trạng thái phải kiểm tra quyền, điều kiện, trường bắt buộc và lưu audit event.
+
+### 3.11.4. Quy tắc nghiệp vụ bắt buộc
+- Một Ticket có mã duy nhất, Tenant/khách hàng, người yêu cầu, kênh tiếp nhận, dịch vụ, loại, mức ưu tiên, SLA và lịch sử trạng thái.
+- Phân biệt **trao đổi công khai** với **ghi chú nội bộ** ở mức dữ liệu và API; mặc định ghi chú nội bộ không bao giờ xuất hiện trên Portal/email gửi khách hàng.
+- SLA lưu riêng thời điểm phản hồi đầu tiên, thời điểm xử lý/giải quyết, thời gian tạm dừng và lý do; tính theo lịch dịch vụ và phiên bản chính sách.
+- Hỗ trợ chống Ticket trùng, Ticket liên quan, Ticket cha/con, Incident lớn và liên kết Problem/Change/Asset/Monitoring Alert.
+- Mọi tệp đính kèm phải kiểm tra quyền truy cập khi tải xuống, quét mã độc, giới hạn loại/kích thước và lưu bằng kho tệp riêng tư.
+- Thông báo không được chứa bí mật hoặc nội dung ghi chú nội bộ; liên kết Portal phải yêu cầu xác thực.
+- Có thể tạo Ticket từ email, API, Zalo/Bitrix24 hoặc cảnh báo giám sát, nhưng phải chuẩn hóa cùng một quy trình và ghi nhận nguồn tiếp nhận.
+- Khi Ticket liên quan thay đổi có rủi ro, phải tạo/ liên kết Change Request và thực hiện phê duyệt tương ứng; không dùng Ticket thay thế quy trình Change.
+
+### 3.11.5. Phân quyền Portal
+- Người yêu cầu: tạo và xem yêu cầu của chính mình; phản hồi và xác nhận.
+- Người dùng khách hàng: xem yêu cầu của bản thân hoặc phạm vi được ủy quyền.
+- Quản trị viên khách hàng: quản lý người dùng Portal và xem báo cáo/phạm vi đơn vị được cấp.
+- Nhân viên IT: xem hàng đợi theo khách hàng và quyền phụ trách; tách quyền trao đổi công khai/nội bộ.
+- Quản lý dịch vụ: điều phối, chuyển cấp, theo dõi SLA và báo cáo.
+
+## 3.12. Trợ lý AI
 Giai đoạn đầu: phân loại/tóm tắt Ticket, tra cứu tri thức được phép, gợi ý xử lý, tóm tắt sự cố và soạn báo cáo. Việc truy xuất phải tuân thủ quyền và phạm vi khách hàng, dẫn nguồn hồ sơ, không đưa bí mật vào lời nhắc và yêu cầu con người phê duyệt thao tác đặc quyền/gây gián đoạn.
 
-## 3.12. Tình huống mẫu: NAS phát cảnh báo
+## 3.13. Tình huống mẫu: NAS phát cảnh báo
 Công cụ giám sát phát hiện → bộ kết nối xác thực và chuẩn hóa → đối chiếu khách hàng/thiết bị → loại cảnh báo trùng → tạo/cập nhật Incident và Ticket → phân công kỹ thuật viên → thông báo khách hàng → xử lý và lưu bằng chứng → cảnh báo phục hồi → đóng Ticket theo quy trình → cập nhật SLA và lịch sử tài sản.
