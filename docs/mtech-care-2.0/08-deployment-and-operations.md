@@ -1,58 +1,60 @@
-# 8. Deployment and operations
+# 8. Triển khai và vận hành
 
-## Deployment profiles
-- **Shared SaaS:** shared app/database infrastructure with strict tenant isolation and tenant-aware queues/storage.
-- **Dedicated SaaS:** dedicated customer app/data resources; only approved operational metadata is centrally visible.
-- **On-premise:** customer-controlled app, database, queue and storage with local integrations.
-- **Hybrid:** local collector/deployment forwards only approved normalized data according to a documented sync policy.
+## 8.1. Các mô hình triển khai
+- **SaaS dùng chung:** ứng dụng/CSDL dùng chung nhưng phân tách Tenant nghiêm ngặt; hàng đợi và lưu trữ có phạm vi.
+- **SaaS chuyên biệt:** tài nguyên ứng dụng và dữ liệu riêng cho khách hàng; chỉ chia sẻ dữ liệu vận hành đã được cho phép.
+- **On-premise:** ứng dụng, CSDL, hàng đợi và lưu trữ do khách hàng quản lý.
+- **Hybrid:** Collector hoặc hệ thống tại chỗ chỉ chuyển dữ liệu đã được phê duyệt theo chính sách đồng bộ.
 
-## Reference topology
-```text
-Internet / Customer Network
-       |
-    WAF / Edge
-       |
- Reverse Proxy / TLS
-       |
- Web + API Application
-       |
-   Redis / Queue
-    |        |
- Workers  Scheduler
-       |
- Transaction DB
-       |
- Object Storage
+## 8.2. Mô hình triển khai tham chiếu
 
-Adjacent systems: Zabbix, Wazuh, Grafana,
-Prometheus, Loki, SMTP and notification providers.
-```
+~~~text
+Internet / Mạng khách hàng
+          |
+       WAF / Edge
+          |
+   Reverse Proxy / TLS
+          |
+      Web + API
+          |
+     Redis / Queue
+       |       |
+    Workers  Scheduler
+          |
+       CSDL nghiệp vụ
+          |
+       Lưu trữ tệp
 
-Small deployments may colocate components. Production sizing follows measured load, availability target and customer count.
+Hệ thống kết nối:
+Zabbix, Wazuh, Grafana,
+Prometheus, Loki, SMTP và dịch vụ thông báo.
+~~~
 
-## Environments and delivery
-Maintain Development, Automated Test, Staging/UAT and Production separately.
+Hệ thống nhỏ có thể đặt chung một số thành phần. Quy mô sản xuất phải được tính theo tải đo thực tế, mục tiêu sẵn sàng và số lượng khách hàng.
 
-Pipeline:
-1. Pull request and review.
-2. Automated tests, static analysis, dependency and secret scans.
-3. Build immutable application/agent artifacts.
-4. Publish signed packages and release metadata.
-5. Deploy to staging and run smoke/integration/migration tests.
-6. Approve production rollout.
-7. Monitor release health and rollback criteria.
+## 8.3. Môi trường và phát hành
+Tách biệt môi trường Phát triển, Kiểm thử tự động, Staging/UAT và Sản xuất.
 
-Use backward-compatible DB migrations for rolling deployments. Destructive changes require explicit backup, approval and recovery plan.
+Quy trình phát hành:
+1. Tạo Pull Request và rà soát mã.
+2. Chạy kiểm thử, phân tích mã, quét thư viện và bí mật.
+3. Đóng gói ứng dụng/Agent bất biến.
+4. Phát hành gói có chữ ký và thông tin phiên bản.
+5. Triển khai Staging, chạy kiểm thử nhanh/tích hợp/migration.
+6. Phê duyệt triển khai sản xuất.
+7. Theo dõi sức khỏe bản phát hành và điều kiện quay lui.
 
-## Backup and recovery
-Define RPO/RTO by tier; database and point-in-time backups; object storage backup/versioning; configuration/secret recovery; offsite/immutable copy; scheduled restore tests; tenant export/recovery; disaster recovery runbook.
+Migration CSDL phải tương thích ngược nếu triển khai cuốn chiếu. Thay đổi phá hủy dữ liệu cần sao lưu, phê duyệt và phương án phục hồi rõ ràng.
 
-A successful backup job is not proof of recoverability; test restore and application consistency.
+## 8.4. Sao lưu và phục hồi
+Xác định RPO/RTO theo gói dịch vụ; sao lưu CSDL và khôi phục theo thời điểm; sao lưu/phiên bản hóa kho tệp; phục hồi cấu hình và bí mật; bản sao ngoài hệ thống hoặc bất biến; kiểm thử khôi phục định kỳ; xuất/phục hồi dữ liệu từng khách hàng; tài liệu khôi phục thảm họa.
 
-## Observability
-Monitor API availability/latency, auth failures, queue age/depth, DB health, object storage, agent ingestion/rejection, connector health/sync lag, notification failures, worker crashes and privileged actions.
+Một tác vụ sao lưu thành công không đồng nghĩa dữ liệu có thể phục hồi. Phải kiểm thử phục hồi và tính nhất quán ứng dụng.
 
-Propagate request/event IDs. Redact secrets and unnecessary personal data.
+## 8.5. Giám sát chính nền tảng
+Theo dõi tính sẵn sàng/độ trễ API, lỗi xác thực, độ sâu/tuổi hàng đợi, CSDL, lưu trữ, tốc độ tiếp nhận Agent, dữ liệu bị từ chối, tình trạng bộ kết nối, độ trễ đồng bộ, lỗi thông báo, worker bị dừng và thao tác đặc quyền.
 
-## Operational runbooks
-Customer onboarding; tenant provisioning; collector/agent enrollment; agent revocation; monitoring setup; credential rotation; SLA changes; data export/termination; backup restore; security incident; agent rollback; release and DB migration.
+Dùng mã yêu cầu/sự kiện xuyên suốt ứng dụng, hàng đợi và bộ kết nối. Che thông tin xác thực và dữ liệu cá nhân không cần thiết.
+
+## 8.6. Tài liệu vận hành bắt buộc
+Tiếp nhận khách hàng và khởi tạo Tenant; đăng ký Collector/Agent; thu hồi Agent; cấu hình giám sát; luân chuyển thông tin xác thực; thay đổi lịch SLA; xuất/chấm dứt dữ liệu khách hàng; phục hồi sao lưu; xử lý sự cố bảo mật; quay lui Agent; phát hành và migration CSDL.
