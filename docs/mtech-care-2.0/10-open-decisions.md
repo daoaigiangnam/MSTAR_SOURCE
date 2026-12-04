@@ -20,7 +20,7 @@ Tài liệu này phân biệt rõ đề xuất với quyết định kiến trú
 | D-012 | Lưu giữ dữ liệu | Thời hạn từng loại dữ liệu? | Chốt trước khi thử nghiệm |
 | D-013 | SLA | Lịch, tạm dừng và ngoại lệ? | Đặc tả SLA chính thức theo từng gói |
 | D-014 | ISMS | Hỗ trợ tiêu chuẩn/phạm vi nào? | Hỗ trợ ISO/IEC 27001:2022 có cấu hình |
-| D-015 | Tên miền | Tên miền API/Portal? | Lấy từ cấu hình môi trường, không ghi cứng |
+| D-015 | Tên miền | Tên miền API/Portal? | Lấy từ cấu hình môi trường, không ghi cứng |\n| D-016 | Credential Vault | Tự xây hay tích hợp? | Tích hợp Vault/PAM chuyên dụng; M-Tech Care chỉ quản lý metadata/reference |\n| D-017 | Portal Identity | Tài khoản Portal, SSO, MFA? | Hỗ trợ tài khoản riêng và SSO/MFA theo gói/khách hàng |\n| D-018 | Ticket Source of Truth | Portal, Bitrix24 hay M-Tech Care? | M-Tech Care làm chủ Ticket mới; đồng bộ có quy tắc với hệ thống hiện hữu |\n| D-019 | Email Ingestion | Tiếp nhận email vào Ticket thế nào? | Địa chỉ theo Tenant/dịch vụ, xác minh người gửi và chống vòng lặp |\n| D-020 | Object Storage | Lưu tệp/bằng chứng ở đâu? | S3 API, bucket/prefix tách Tenant, mã hóa và retention |\n| D-021 | SLA Calendar | Lịch nghỉ và múi giờ? | Lịch theo hợp đồng/địa điểm, có phiên bản và ngoại lệ |\n| D-022 | ISO Control Library | Nội dung kiểm soát nào được nạp sẵn? | Khung cấu hình có nguồn/phiên bản và rà soát pháp lý/bản quyền |
 
 ## 10.2. Rủi ro và biện pháp
 - **Rò rỉ dữ liệu giữa khách hàng:** xác thực Tenant, giới hạn tác vụ/bộ nhớ đệm/lưu trữ và kiểm thử tấn công chéo.
