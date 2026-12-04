@@ -66,6 +66,20 @@ Không trả stack trace, lỗi SQL, thông tin xác thực hoặc chi tiết h�
 - POST /agent/jobs/{jobId}/result
 - GET /agent/update/manifest
 
+### Cổng khách hàng (API Portal)
+- GET /portal/me
+- GET /portal/service-catalogues
+- POST /portal/tickets
+- GET /portal/tickets
+- GET /portal/tickets/{ticketId}
+- POST /portal/tickets/{ticketId}/comments
+- POST /portal/tickets/{ticketId}/attachments
+- POST /portal/tickets/{ticketId}/confirm-resolution
+- POST /portal/tickets/{ticketId}/reopen
+- POST /portal/tickets/{ticketId}/feedback
+
+API Portal phải tự xác định Tenant và phạm vi dữ liệu từ phiên đăng nhập đã xác thực; không tin Tenant ID do client tự gửi. Mọi truy vấn Ticket phải kiểm tra quyền ở cấp bản ghi. API công khai không trả ghi chú nội bộ, trường nội bộ, thông tin bí mật hoặc URL tệp không kiểm soát.
+
 ### ITSM
 - CRUD /tickets
 - POST /tickets/{ticketId}/comments
