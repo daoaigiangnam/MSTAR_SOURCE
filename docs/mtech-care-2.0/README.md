@@ -18,6 +18,11 @@
 10. [Các vấn đề cần quyết định và rủi ro](10-open-decisions.md)
 11. [Mẫu hồ sơ quyết định kiến trúc](adr/README.md)
 
+## Phạm vi bổ sung: Cổng khách hàng và quy trình Ticket
+- Khách hàng gửi yêu cầu qua Web Portal, theo dõi tiến độ, trao đổi, bổ sung tệp và xác nhận kết quả.
+- Ticket được tiếp nhận và xử lý theo quy trình ITSM có phân loại, ưu tiên, SLA, phân công, chuyển cấp, phê duyệt khi cần và lịch sử đầy đủ.
+- Nhân viên khách hàng chỉ xem Ticket thuộc phạm vi được cấp; ghi chú nội bộ và dữ liệu nhạy cảm không hiển thị ra Portal.
+
 ## Nguyên tắc cốt lõi
 - Tự phát triển nghiệp vụ lõi của M-Tech Care; tích hợp các công cụ chuyên dụng đã trưởng thành.
 - Thiết kế phân tách dữ liệu khách hàng và mô hình triển khai ngay từ đầu.
