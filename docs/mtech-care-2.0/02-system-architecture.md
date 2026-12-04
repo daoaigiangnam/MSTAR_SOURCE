@@ -1,90 +1,111 @@
-# 2. System architecture
+# 2. Kiến trúc hệ thống
 
-## Principles
-- API-first and contract-driven.
-- Server-validated tenant context and least privilege.
-- Modular monolith for the initial core, with clear module boundaries.
-- Event-driven processing for ingestion, alerts, notifications and synchronization.
-- Specialist engines remain independent behind adapters.
-- Separate transactional records from metrics, logs and high-volume events.
-- Same application code for SaaS and dedicated deployments, configured by deployment profile.
+## 2.1. Nguyên tắc kiến trúc
+- Ưu tiên API và hợp đồng giao tiếp rõ ràng.
+- Phân tách dữ liệu khách hàng ngay từ thiết kế; máy chủ phải xác thực ngữ cảnh khách hàng.
+- Khởi đầu bằng kiến trúc nguyên khối có phân hệ (Modular Monolith).
+- Xử lý bất đồng bộ các tác vụ thu thập dữ liệu, cảnh báo, thông báo và đồng bộ.
+- Công cụ chuyên dụng hoạt động độc lập, kết nối qua lớp tích hợp.
+- Tách dữ liệu giao dịch khỏi dữ liệu chỉ số, nhật ký và sự kiện dung lượng lớn.
+- Dùng chung mã nguồn ứng dụng cho SaaS và triển khai riêng, khác nhau bằng cấu hình triển khai.
 
-## Logical architecture
-```text
-MSP Console / Customer Portal / API Clients
-                 |
-          Web App / API Edge
-                 |
-       Authentication + Tenant Context
-                 |
-        Application Core (Modules)
-   +------+------+------+-------+------+
-   | ITSM | ITAM | Agent | Workflow | GRC |
-   +------+------+------+-------+------+
-                 |
-          Domain Events / Queue
-                 |
-       Integration & Connector Layer
-   +------+-------+-------+-------+------+
-   |Zabbix| Wazuh | M365  | Google|Bitrix|
-   +------+-------+-------+-------+------+
-                 |
-      +----------+-----------+
-      |          |           |
- Transaction  Object     Metrics / Logs
- Database     Storage    Specialist engines
- MySQL        S3 API     Zabbix/Prometheus/Loki
-      |
- Redis Cache / Queue
-```
+## 2.2. Sơ đồ kiến trúc logic
 
-## Proposed initial stack
-- Backend: Laravel modular monolith; pin framework/runtime versions in an ADR.
-- Frontend: Vue 3 + TypeScript.
-- Transactional DB: select one supported MySQL 8 or MariaDB version after compatibility testing.
-- Redis for cache and queue.
-- Go for shared agent core with OS-specific packaging/adapters.
-- S3-compatible storage such as MinIO for self-hosted deployments.
-- Docker; Compose for small installations, orchestration for larger deployments.
-- OpenAPI for API contracts.
-- Zabbix/Wazuh/Grafana integrations instead of reimplementing those engines.
+~~~text
+Cổng MSP / Cổng khách hàng / Ứng dụng tích hợp
+                    |
+             Giao diện Web / API
+                    |
+       Xác thực + Xác định phạm vi khách hàng
+                    |
+             NỀN TẢNG NGHIỆP VỤ
+   +---------+---------+---------+----------+
+   | ITSM    | ITAM    | Agent   | Workflow |
+   | Quản trị| Báo cáo | Bản quyền| Khách hàng|
+   +---------+---------+---------+----------+
+                    |
+             Hàng đợi / Sự kiện
+                    |
+              LỚP TÍCH HỢP
+   +---------+---------+---------+----------+
+   | Zabbix  | Wazuh   | M365    | Bitrix24 |
+   | NAS/API | SNMP    | Google  | Webhook  |
+   +---------+---------+---------+----------+
+                    |
+       +------------+-------------+
+       |            |             |
+  CSDL nghiệp vụ  Lưu trữ tệp   Chỉ số / Nhật ký
+  MySQL           S3 API        Công cụ chuyên dụng
+       |
+  Redis: bộ nhớ đệm / hàng đợi
+~~~
 
-The stack is proposed, not a binding decision. Validate support lifecycle, compatibility, licensing and team capability.
+## 2.3. Công nghệ đề xuất ban đầu
+- Backend: Laravel theo kiến trúc Modular Monolith; chốt phiên bản trong ADR.
+- Frontend: Vue 3 và TypeScript.
+- CSDL nghiệp vụ: chọn một phiên bản MySQL 8 hoặc MariaDB đã kiểm thử tương thích.
+- Redis: bộ nhớ đệm và hàng đợi.
+- Agent: Go, kết hợp thành phần riêng theo từng hệ điều hành.
+- Lưu trữ tệp: giao diện tương thích S3, ví dụ MinIO khi tự triển khai.
+- Đóng gói: Docker; Docker Compose cho hệ thống nhỏ, nền tảng điều phối cho quy mô lớn.
+- Đặc tả API: OpenAPI.
+- Giám sát/bảo mật: tích hợp Zabbix, Wazuh; Grafana phục vụ trực quan hóa.
 
-## Bounded contexts
-Identity & Access; Tenant & Organization; Customer & Contract; Service Management; Asset Management; Agent Management; Monitoring Integration; Security & Compliance; Workflow & Checklist; Reporting & KPI; Subscription & Entitlement; Integration & Notification.
+Đây là phương án đề xuất, chưa phải quyết định bắt buộc. Cần kiểm tra vòng đời hỗ trợ, tương thích, giấy phép và năng lực đội ngũ.
 
-Each module owns its business rules. Cross-module collaboration should use explicit application interfaces or domain events, not arbitrary table writes.
+## 2.4. Ranh giới các phân hệ
+- Danh tính và phân quyền.
+- Khách hàng và tổ chức.
+- Khách hàng và hợp đồng.
+- Quản lý dịch vụ.
+- Quản lý tài sản.
+- Quản lý Agent.
+- Tích hợp giám sát.
+- An toàn thông tin và tuân thủ.
+- Quy trình và checklist.
+- Báo cáo và KPI.
+- Gói dịch vụ và hạn mức.
+- Tích hợp và thông báo.
 
-## Scale-out candidates
-Agent ingestion, monitoring event normalization, notifications, scheduled workflow, report generation and AI inference may become separate services if load, deployment cadence or isolation requires it. Avoid premature microservices.
+Mỗi phân hệ quản lý quy tắc nghiệp vụ của mình. Các phân hệ trao đổi qua giao diện ứng dụng hoặc sự kiện nghiệp vụ, không tự ý ghi trực tiếp vào bảng của nhau.
 
-## Tenant and deployment profiles
-- Shared SaaS: shared infrastructure with strict tenant scoping.
-- Dedicated SaaS: dedicated app/data resources for a customer.
-- On-premise: customer-operated infrastructure.
-- Hybrid: local collector/deployment plus explicitly selected synchronization.
+## 2.5. Thành phần có thể tách riêng khi mở rộng
+- Tiếp nhận dữ liệu Agent và xử lý kiểm kê.
+- Tiếp nhận, chuẩn hóa và liên kết sự kiện giám sát.
+- Gửi thông báo.
+- Chạy quy trình định kỳ.
+- Tạo báo cáo.
+- Dịch vụ AI.
 
-Tenant must be derived from authenticated identity or validated service credentials, never trusted from an arbitrary client field/header. Scope every query, export, job, cache key and object-storage access. Evaluate database-per-tenant for high-assurance customers.
+Chỉ tách thành dịch vụ độc lập khi tải, yêu cầu cô lập lỗi, tốc độ phát hành hoặc ranh giới bảo mật chứng minh được nhu cầu. Tránh triển khai Microservices quá sớm.
 
-## Control, customer and telemetry planes
-- Control plane: tenant provisioning, users, entitlements, integration setup and policy distribution.
-- Customer data plane: tickets, assets, inventory, findings and evidence.
-- Local collection plane: agents and collectors inside customer networks.
-- Telemetry plane: metrics, logs and events stored in fit-for-purpose engines.
+## 2.6. Phân tách khách hàng và mô hình triển khai
+- **SaaS dùng chung:** dùng chung hạ tầng nhưng dữ liệu phải được phân tách nghiêm ngặt.
+- **SaaS chuyên biệt:** tài nguyên ứng dụng và dữ liệu riêng cho khách hàng.
+- **On-premise:** khách hàng tự vận hành hạ tầng.
+- **Hybrid:** bộ thu thập hoặc hệ thống tại chỗ, chỉ đồng bộ dữ liệu đã được cho phép.
 
-## Key flows
-### Inventory
-Agent → authenticated ingestion → validation → queue → inventory processor → asset matching → snapshot/change records → reporting/policy evaluation.
+Không tin cậy mã khách hàng gửi tùy ý từ trình duyệt hoặc thiết bị. Phạm vi khách hàng phải được suy ra từ danh tính đã xác thực hoặc thông tin xác thực dịch vụ đã kiểm tra. Mọi truy vấn, tác vụ nền, bộ nhớ đệm, tệp và báo cáo đều phải kiểm tra phạm vi. Có thể cân nhắc cơ sở dữ liệu riêng cho khách hàng yêu cầu mức cô lập cao.
 
-### Monitoring
-Monitoring engine → authenticated webhook/polling adapter → normalized event → deduplication/correlation → alert → optional incident/ticket → assignment/notification.
+## 2.7. Các mặt phẳng kiến trúc
+- **Mặt phẳng điều khiển:** khởi tạo khách hàng, tài khoản, hạn mức, cấu hình tích hợp và phân phối chính sách.
+- **Mặt phẳng dữ liệu khách hàng:** Ticket, tài sản, kiểm kê, phát hiện bảo mật và bằng chứng.
+- **Mặt phẳng thu thập tại chỗ:** Agent và Collector trong mạng khách hàng.
+- **Mặt phẳng đo lường:** chỉ số, nhật ký và sự kiện trong công cụ phù hợp.
 
-### Workflow
-Trigger → condition → task/approval → evidence → completion → audit and KPI.
+## 2.8. Các luồng dữ liệu chính
 
-### Synchronization
-Connector → mapping/validation → idempotent import → conflict policy → sync log → retry/dead-letter.
+### Kiểm kê máy tính
+Agent → API xác thực → kiểm tra cấu trúc dữ liệu → hàng đợi → bộ xử lý kiểm kê → đối chiếu tài sản → lưu ảnh chụp/thay đổi → báo cáo và đánh giá chính sách.
 
-## Resilience
-Use bounded payloads, per-agent/tenant rate limits, idempotency, backoff+jitter, dead-letter handling, queue monitoring, indexed transactional queries and clear retention. Metrics/logs stay in specialist stores; MySQL retains business records and summaries.
+### Sự cố giám sát
+Công cụ giám sát → webhook hoặc bộ kết nối → chuẩn hóa sự kiện → loại trùng/liên kết → cảnh báo → tùy chọn tạo Incident/Ticket → phân công và thông báo.
+
+### Quy trình
+Điều kiện kích hoạt → kiểm tra điều kiện → tạo công việc/phê duyệt → thu thập bằng chứng → hoàn thành → nhật ký và KPI.
+
+### Đồng bộ hệ thống ngoài
+Bộ kết nối → ánh xạ/kiểm tra → nhập dữ liệu có chống trùng → xử lý xung đột → nhật ký đồng bộ → thử lại hoặc đưa vào hàng đợi lỗi.
+
+## 2.9. Khả năng chịu lỗi và hiệu năng
+Dùng hàng đợi để hấp thụ lưu lượng tăng đột biến; khóa chống ghi trùng; thử lại có thời gian chờ tăng dần và ngẫu nhiên; hàng đợi lỗi; giới hạn tốc độ theo khách hàng/Agent; giới hạn kích thước dữ liệu; lập chỉ mục theo truy vấn; lưu chỉ số và nhật ký trong công cụ chuyên dụng.
