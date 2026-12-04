@@ -1,60 +1,54 @@
-# 7. Security and governance
+# 7. Bảo mật và quản trị
 
-## Objectives
-Protect confidentiality, integrity and availability; isolate tenants; apply least privilege; protect credentials/evidence/telemetry; trace operational actions; maintain secure development and recovery capability.
+## 7.1. Mục tiêu
+Bảo đảm tính bí mật, toàn vẹn và sẵn sàng của dữ liệu; phân tách khách hàng; áp dụng quyền tối thiểu; bảo vệ thông tin xác thực, bằng chứng và dữ liệu giám sát; truy vết thao tác; duy trì phát triển an toàn và khả năng phục hồi.
 
-## Identity and access
-- RBAC plus tenant/resource scope.
-- MFA for privileged accounts.
-- Standards-based SSO where needed.
-- Separate human, service, connector and agent identities.
-- Token expiry/rotation, session revocation and login monitoring.
-- Privileged access review and break-glass procedure.
-- No shared technician accounts.
+## 7.2. Danh tính và phân quyền
+- Phân quyền theo vai trò kết hợp phạm vi khách hàng/tài nguyên.
+- Bật MFA cho tài khoản đặc quyền.
+- Hỗ trợ SSO theo chuẩn khi cần.
+- Tách danh tính người dùng, tài khoản dịch vụ, bộ kết nối và Agent.
+- Hạn dùng/luân chuyển token, thu hồi phiên và giám sát đăng nhập.
+- Rà soát quyền đặc quyền và có quy trình tài khoản khẩn cấp.
+- Không dùng chung tài khoản kỹ thuật viên.
 
-## Tenant isolation
-- Derive tenant from authenticated context.
-- Enforce authorization at route, service and data boundaries.
-- Never rely on frontend filtering.
-- Validate tenant context in queue workers.
-- Tenant-aware cache keys and object storage authorization.
-- Test cross-tenant reads/writes, ID enumeration, exports, search, attachments and background jobs.
-- Consider dedicated database/storage for high-assurance customers.
+## 7.3. Phân tách dữ liệu khách hàng
+- Xác định Tenant từ ngữ cảnh đã xác thực.
+- Kiểm tra quyền tại tuyến API, tầng nghiệp vụ và tầng dữ liệu.
+- Không dựa vào bộ lọc giao diện.
+- Kiểm tra lại phạm vi khách hàng trong tác vụ nền.
+- Khóa bộ nhớ đệm và đường dẫn lưu tệp phải có phạm vi khách hàng.
+- Kiểm thử truy cập chéo, dò ID, xuất dữ liệu, tìm kiếm, tệp đính kèm và tác vụ nền.
+- Cân nhắc cơ sở dữ liệu/lưu trữ riêng cho khách hàng yêu cầu mức cô lập cao.
 
-## Agent and integration security
-- Per-device/per-connector credentials.
-- Short-lived enrollment and revocation.
-- TLS and replay protection.
-- Signed updates.
-- Strict job allowlist.
-- Secret manager or encrypted secret references.
-- Outbound-only connectivity by default.
-- No arbitrary command execution.
+## 7.4. Bảo mật Agent và tích hợp
+Thông tin xác thực riêng từng thiết bị/bộ kết nối; mã đăng ký ngắn hạn; TLS và chống phát lại; gói cập nhật có chữ ký; danh sách tác vụ được phép; kho bí mật hoặc tham chiếu mã hóa; mặc định chỉ kết nối đi; không thực thi lệnh tùy ý.
 
-## Application and data
-- Secure coding, peer review and dependency scanning.
-- Input validation, output encoding and parameterized DB queries.
-- CSRF protection for browser sessions.
-- API rate limiting and abuse monitoring.
-- Secure file upload/download authorization.
-- Encryption in transit and at rest where appropriate.
-- Key management, rotation and backup encryption.
-- Data classification, retention and secure disposal.
-- Container/source vulnerability scanning.
+## 7.5. Bảo mật ứng dụng và dữ liệu
+- Lập trình an toàn, rà soát mã và quét thư viện phụ thuộc.
+- Kiểm tra đầu vào, mã hóa đầu ra, truy vấn tham số hóa.
+- Chống CSRF cho phiên trình duyệt.
+- Giới hạn API và giám sát lạm dụng.
+- Kiểm soát tải xuống/tải lên tệp.
+- Mã hóa khi truyền và khi lưu phù hợp.
+- Quản lý, luân chuyển khóa.
+- Mã hóa bản sao lưu.
+- Phân loại, lưu giữ và xóa dữ liệu an toàn.
+- Quét lỗ hổng mã nguồn và container.
 
-## Auditability
-Capture actor, identity type, tenant/scope, action, target, timestamp, request/correlation ID, outcome and material before/after metadata. Redact secrets. Protect logs from unauthorized alteration.
+## 7.6. Khả năng kiểm toán
+Ghi nhận người thực hiện, loại danh tính, khách hàng/phạm vi, hành động, đối tượng, thời gian, mã yêu cầu/liên kết, kết quả và thông tin thay đổi quan trọng trước/sau. Che bí mật. Bảo vệ nhật ký khỏi sửa đổi trái phép.
 
-## Security incident lifecycle
-Detect → validate → classify → contain → investigate → eradicate → recover → notify as required → lessons learned → corrective action. Record evidence, owner, timestamps, severity, impact and closure criteria.
+## 7.7. Vòng đời sự cố an toàn thông tin
+Phát hiện → xác minh → phân loại → cô lập → điều tra → loại bỏ nguyên nhân → khôi phục → thông báo theo nghĩa vụ → rút kinh nghiệm → hành động khắc phục. Ghi bằng chứng, người phụ trách, thời gian, mức độ, ảnh hưởng và tiêu chí đóng sự cố.
 
-## ISO/IEC 27001 support
-Support ISMS scope/context, risk assessment and treatment, applicable control mapping and Statement of Applicability, policy lifecycle, asset/access management, incident/change management, supplier/continuity records, internal audit, management review and corrective action.
+## 7.8. Hỗ trợ ISO/IEC 27001
+Hỗ trợ tài liệu phạm vi/bối cảnh ISMS, đánh giá và xử lý rủi ro, ánh xạ kiểm soát và Bản tuyên bố áp dụng (SoA), vòng đời chính sách, quản lý tài sản/quyền truy cập, quản lý sự cố/thay đổi, nhà cung cấp/duy trì hoạt động, đánh giá nội bộ, xem xét của lãnh đạo và hành động khắc phục.
 
-The platform is an ISMS support tool; it does not itself establish conformity or guarantee certification. Control applicability is determined by the organization's scope, obligations and risk assessment.
+M-Tech Care là công cụ hỗ trợ ISMS; bản thân phần mềm không chứng minh doanh nghiệp phù hợp hoặc được chứng nhận. Việc áp dụng kiểm soát phụ thuộc phạm vi, nghĩa vụ và đánh giá rủi ro của tổ chức.
 
-## Privacy and minimization
-Define purpose, lawful/contractual basis, notice, access, retention, export and deletion. Limit endpoint collection to approved IT administration. Separate customer data from operator data and restrict support access.
+## 7.9. Quyền riêng tư và tối thiểu hóa dữ liệu
+Xác định mục đích, cơ sở xử lý theo hợp đồng/pháp luật, thông báo, quyền truy cập, thời hạn lưu, xuất và xóa. Agent chỉ thu thập thông tin cần thiết cho quản trị CNTT đã được thống nhất. Tách dữ liệu khách hàng khỏi dữ liệu vận hành của M-Techcare và giới hạn quyền hỗ trợ.
 
-## Release security gates
-Threat model reviewed; tenant isolation tests pass; privileged MFA available; secrets absent from source/logs; dependency/container scans complete; backup restore tested; audit for privileged operations; agent enrollment/revocation tests; signed update verification; file/export authorization tests; incident contacts documented.
+## 7.10. Điều kiện bảo mật trước khi phát hành
+Đánh giá mô hình đe dọa; kiểm thử phân tách Tenant; có MFA cho vai trò đặc quyền; không để bí mật trong mã nguồn/nhật ký; hoàn thành quét thư viện/container; kiểm thử khôi phục; ghi nhật ký thao tác đặc quyền; kiểm thử đăng ký/thu hồi Agent; xác minh chữ ký cập nhật; kiểm thử quyền truy cập tệp/xuất dữ liệu; có đầu mối xử lý sự cố.
