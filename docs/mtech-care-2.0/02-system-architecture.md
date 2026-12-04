@@ -66,10 +66,24 @@ Cổng MSP / Cổng khách hàng / Ứng dụng tích hợp
 - Báo cáo và KPI.
 - Gói dịch vụ và hạn mức.
 - Tích hợp và thông báo.
+- Cổng khách hàng (Customer Portal) và bảng điều hành MSP.
+- Kho bí mật/PAM tích hợp, không tự lưu secret dạng rõ.
+- Quản lý hợp đồng, entitlement, gia hạn và vòng đời khách hàng.
+- Quản trị ISMS, rủi ro, kiểm toán và bằng chứng.
 
 Mỗi phân hệ quản lý quy tắc nghiệp vụ của mình. Các phân hệ trao đổi qua giao diện ứng dụng hoặc sự kiện nghiệp vụ, không tự ý ghi trực tiếp vào bảng của nhau.
 
-## 2.5. Thành phần có thể tách riêng khi mở rộng
+## 2.5. Các lớp giao diện và mặt phẳng bảo mật
+- **MSP Console:** quản trị đa khách hàng, hợp đồng, dịch vụ, vận hành, phân công, cấu hình và báo cáo.
+- **Customer Portal:** tạo/theo dõi yêu cầu, trao đổi công khai, phê duyệt, xem tài liệu/báo cáo được công bố.
+- **Agent/Collector:** thu thập dữ liệu được cho phép từ endpoint và hạ tầng tại chỗ.
+- **Integration Gateway:** xác thực webhook/API, ánh xạ, chống trùng, giới hạn tốc độ và đưa sự kiện vào hàng đợi.
+- **Identity & Policy:** xác thực, MFA/SSO, RBAC + phạm vi, SoD và kiểm tra quyền theo từng bản ghi.
+- **Secrets/PAM boundary:** tham chiếu Vault, quy trình yêu cầu/duyệt/truy xuất/thu hồi; secret không đi qua log, AI hoặc Ticket.
+
+Các giao diện có thể dùng chung backend nhưng phải có route, policy, API resource và kiểm thử quyền tách biệt.
+
+## 2.6. Thành phần có thể tách riêng khi mở rộng
 - Tiếp nhận dữ liệu Agent và xử lý kiểm kê.
 - Tiếp nhận, chuẩn hóa và liên kết sự kiện giám sát.
 - Gửi thông báo.
@@ -79,7 +93,7 @@ Mỗi phân hệ quản lý quy tắc nghiệp vụ của mình. Các phân hệ
 
 Chỉ tách thành dịch vụ độc lập khi tải, yêu cầu cô lập lỗi, tốc độ phát hành hoặc ranh giới bảo mật chứng minh được nhu cầu. Tránh triển khai Microservices quá sớm.
 
-## 2.6. Phân tách khách hàng và mô hình triển khai
+## 2.7. Phân tách khách hàng và mô hình triển khai
 - **SaaS dùng chung:** dùng chung hạ tầng nhưng dữ liệu phải được phân tách nghiêm ngặt.
 - **SaaS chuyên biệt:** tài nguyên ứng dụng và dữ liệu riêng cho khách hàng.
 - **On-premise:** khách hàng tự vận hành hạ tầng.
@@ -87,13 +101,13 @@ Chỉ tách thành dịch vụ độc lập khi tải, yêu cầu cô lập lỗ
 
 Không tin cậy mã khách hàng gửi tùy ý từ trình duyệt hoặc thiết bị. Phạm vi khách hàng phải được suy ra từ danh tính đã xác thực hoặc thông tin xác thực dịch vụ đã kiểm tra. Mọi truy vấn, tác vụ nền, bộ nhớ đệm, tệp và báo cáo đều phải kiểm tra phạm vi. Có thể cân nhắc cơ sở dữ liệu riêng cho khách hàng yêu cầu mức cô lập cao.
 
-## 2.7. Các mặt phẳng kiến trúc
+## 2.8. Các mặt phẳng kiến trúc
 - **Mặt phẳng điều khiển:** khởi tạo khách hàng, tài khoản, hạn mức, cấu hình tích hợp và phân phối chính sách.
 - **Mặt phẳng dữ liệu khách hàng:** Ticket, tài sản, kiểm kê, phát hiện bảo mật và bằng chứng.
 - **Mặt phẳng thu thập tại chỗ:** Agent và Collector trong mạng khách hàng.
 - **Mặt phẳng đo lường:** chỉ số, nhật ký và sự kiện trong công cụ phù hợp.
 
-## 2.8. Các luồng dữ liệu chính
+## 2.9. Các luồng dữ liệu chính
 
 ### Kiểm kê máy tính
 Agent → API xác thực → kiểm tra cấu trúc dữ liệu → hàng đợi → bộ xử lý kiểm kê → đối chiếu tài sản → lưu ảnh chụp/thay đổi → báo cáo và đánh giá chính sách.
@@ -107,5 +121,5 @@ Công cụ giám sát → webhook hoặc bộ kết nối → chuẩn hóa sự 
 ### Đồng bộ hệ thống ngoài
 Bộ kết nối → ánh xạ/kiểm tra → nhập dữ liệu có chống trùng → xử lý xung đột → nhật ký đồng bộ → thử lại hoặc đưa vào hàng đợi lỗi.
 
-## 2.9. Khả năng chịu lỗi và hiệu năng
+## 2.10. Khả năng chịu lỗi và hiệu năng
 Dùng hàng đợi để hấp thụ lưu lượng tăng đột biến; khóa chống ghi trùng; thử lại có thời gian chờ tăng dần và ngẫu nhiên; hàng đợi lỗi; giới hạn tốc độ theo khách hàng/Agent; giới hạn kích thước dữ liệu; lập chỉ mục theo truy vấn; lưu chỉ số và nhật ký trong công cụ chuyên dụng.
