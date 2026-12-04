@@ -39,7 +39,21 @@ Khách hàng có thể sử dụng bộ thu thập dữ liệu hoặc một ph�
 11. **Cổng khách hàng:** tạo yêu cầu, theo dõi Ticket, xem tài sản được phép, báo cáo và đánh giá.
 12. **Quản lý thương mại:** hợp đồng, gói dịch vụ, hạn mức sử dụng, đo lường và gia hạn.
 
-## 1.4. Nhóm người dùng
+## 1.4. Cổng Web Portal dành cho khách hàng
+
+Mỗi khách hàng có Portal riêng theo thương hiệu/cấu hình được cấp. Người dùng đăng nhập bằng tài khoản định danh, MFA/SSO nếu được cấu hình, và chỉ nhìn thấy dữ liệu trong tổ chức/địa điểm/phạm vi được phân quyền.
+
+Chức năng phía khách hàng:
+- Tạo yêu cầu hỗ trợ từ danh mục dịch vụ; chọn dịch vụ, loại yêu cầu, mức độ ảnh hưởng, địa điểm và tài sản liên quan.
+- Mô tả sự cố, trả lời câu hỏi hướng dẫn, đính kèm ảnh/tệp theo chính sách kiểm soát tệp.
+- Nhận mã Ticket; theo dõi trạng thái, SLA hiển thị, người/nhóm đang phụ trách và lịch sử trao đổi được phép công khai.
+- Bổ sung thông tin, phản hồi, xác nhận đã xử lý hoặc yêu cầu mở lại theo quy định.
+- Tìm kiếm câu hỏi thường gặp/Knowledge Base, xem thông báo bảo trì và đánh giá chất lượng sau khi hoàn tất.
+- Người quản trị khách hàng có thể tạo yêu cầu cho người khác, theo dõi yêu cầu của đơn vị và xem báo cáo nếu được cấp quyền.
+
+Không hiển thị ghi chú nội bộ, trao đổi nội bộ, thông tin xác thực, dữ liệu của khách hàng khác, dữ liệu giám sát thô hoặc thông tin kỹ thuật nhạy cảm. Cần có cơ chế lọc nội dung/tệp đính kèm, giới hạn dung lượng, loại tệp, quét mã độc và thời hạn lưu trữ.
+
+## 1.5. Nhóm người dùng
 - Quản trị nền tảng MSP.
 - Quản lý dịch vụ MSP.
 - Quản lý CNTT phía khách hàng.
@@ -49,7 +63,7 @@ Khách hàng có thể sử dụng bộ thu thập dữ liệu hoặc một ph�
 - Kiểm toán viên / phụ trách tuân thủ.
 - Nhân sự vận hành an toàn thông tin.
 
-## 1.5. Ranh giới trách nhiệm của hệ thống
+## 1.6. Ranh giới trách nhiệm của hệ thống
 
 M-Tech Care là nơi quản lý dữ liệu nghiệp vụ về dịch vụ, tài sản, quy trình, quản trị và liên kết cảnh báo. Không nên viết lại các công cụ chuyên dụng đã có:
 - Zabbix: giám sát mạng và máy chủ.
@@ -63,14 +77,14 @@ M-Tech Care là nơi quản lý dữ liệu nghiệp vụ về dịch vụ, tài
 
 Mỗi tích hợp phải có người phụ trách, phiên bản hỗ trợ, cách xác thực, ánh xạ dữ liệu, cơ chế thử lại và tài liệu vận hành.
 
-## 1.6. Những nội dung chưa đặt mục tiêu ở phiên bản đầu
+## 1.7. Những nội dung chưa đặt mục tiêu ở phiên bản đầu
 - Thay thế hoàn toàn hệ thống SIEM, EDR, RMM hoặc công cụ giám sát chuyên dụng.
 - Cho phép truy cập dòng lệnh hoặc điều khiển máy tính từ xa không giới hạn qua Agent.
 - Tự động chứng nhận doanh nghiệp đạt ISO/IEC 27001.
 - Xây dựng hệ thống kế toán/ERP đầy đủ.
 - Thu thập nội dung cá nhân không phục vụ mục đích quản trị CNTT đã được phê duyệt.
 
-## 1.7. Chỉ số đánh giá thành công
+## 1.8. Chỉ số đánh giá thành công
 - Không xảy ra truy cập chéo dữ liệu khách hàng; có kiểm thử phân tách dữ liệu tự động.
 - Tỷ lệ thiết bị được kiểm kê và tỷ lệ Agent gửi tín hiệu đúng hạn.
 - Mức độ đầy đủ và chính xác của danh mục tài sản.
