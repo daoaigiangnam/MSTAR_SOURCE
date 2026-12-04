@@ -1,30 +1,30 @@
-# Architecture Decision Records
+# Hồ sơ quyết định kiến trúc (ADR)
 
-Record binding technical/product architecture decisions here.
+Ghi nhận tại đây các quyết định kỹ thuật và kiến trúc đã được thống nhất.
 
-## Template
-Copy the headings into a new file such as ADR-001-tenant-model.md.
+## Mẫu nội dung
+Sao chép cấu trúc dưới đây thành tệp mới, ví dụ: ADR-001-mo-hinh-tenant.md.
 
-### Status
-Proposed / Accepted / Superseded / Deprecated
+### Trạng thái
+Đề xuất / Đã chấp thuận / Đã thay thế / Không còn áp dụng
 
-### Context
-What problem or constraint requires a decision?
+### Bối cảnh
+Vấn đề hoặc ràng buộc nào cần đưa ra quyết định?
 
-### Decision
-What option was selected?
+### Quyết định
+Phương án nào được lựa chọn?
 
-### Alternatives considered
-What other options were evaluated and why were they not selected?
+### Các phương án đã xem xét
+Những lựa chọn nào khác đã được đánh giá và vì sao không chọn?
 
-### Consequences
-Operational, development, performance and cost implications.
+### Hệ quả
+Tác động đến vận hành, phát triển, hiệu năng và chi phí.
 
-### Security and privacy impact
-Tenant isolation, identity, data handling and threat/control impacts.
+### Tác động bảo mật và quyền riêng tư
+Ảnh hưởng đến phân tách khách hàng, danh tính, xử lý dữ liệu và kiểm soát rủi ro.
 
-### Migration and rollback
-How the choice is introduced, changed or reversed.
+### Chuyển đổi và quay lui
+Cách áp dụng, thay đổi hoặc hoàn tác quyết định.
 
-### Owner and date
-Decision owner and decision date.
+### Người phụ trách và ngày quyết định
+Người chịu trách nhiệm và ngày thống nhất.
