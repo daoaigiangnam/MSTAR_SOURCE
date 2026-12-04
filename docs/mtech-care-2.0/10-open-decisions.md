@@ -1,44 +1,43 @@
-# 10. Open decisions, assumptions and risks
+# 10. Các vấn đề cần quyết định, giả định và rủi ro
 
-This register distinguishes proposals from approved architecture.
+Tài liệu này phân biệt rõ đề xuất với quyết định kiến trúc đã được phê duyệt.
 
-## Decisions required
+## 10.1. Các quyết định cần chốt
 
-| ID | Topic | Options / question | Proposed starting point |
+| Mã | Nội dung | Câu hỏi/lựa chọn | Đề xuất ban đầu |
 |---|---|---|---|
-| D-001 | Tenant model | One customer per tenant or multiple customer orgs? | One managed customer per tenant; multiple sites/legal entities |
-| D-002 | Database | MySQL 8 or validated MariaDB? | Choose one primary engine after compatibility testing |
-| D-003 | Backend | Framework/version | Laravel modular monolith, version pinned in ADR |
-| D-004 | Frontend | Vue or React | Vue 3 proposal |
-| D-005 | Isolation tier | Shared schema, DB-per-tenant, dedicated | Shared with strict tests for standard tier; dedicated option |
-| D-006 | Monitoring | Zabbix / Prometheus / mixed | Zabbix infra; Prometheus app metrics as needed |
-| D-007 | Security engine | Wazuh or alternative | Integrate Wazuh after fit/licensing review |
-| D-008 | Agent data | Which checks/fields approved? | Read-only minimum inventory first |
-| D-009 | Remote action | In scope? | Defer arbitrary shell; typed approved jobs only |
-| D-010 | Bitrix24 ownership | Which system owns tickets/personnel? | Per-entity source-of-truth mapping |
-| D-011 | On-prem license | Offline validation/update policy? | Signed license with defined grace/renewal |
-| D-012 | Retention | Retention by data class? | Define before pilot |
-| D-013 | SLA | Calendar, pause and exclusion semantics? | Formal service-level specification per package |
-| D-014 | ISMS | Which frameworks and scope? | Configurable ISO/IEC 27001:2022 support |
-| D-015 | Domains | API/portal hostnames? | Environment/config driven, never hard-coded |
+| D-001 | Mô hình Tenant | Một khách hàng là một Tenant hay một Tenant chứa nhiều tổ chức? | Mỗi khách hàng được quản lý là một Tenant; có nhiều chi nhánh/pháp nhân |
+| D-002 | CSDL | MySQL 8 hay MariaDB đã kiểm thử? | Chọn một hệ CSDL chính sau khi kiểm tra tương thích |
+| D-003 | Backend | Framework/phiên bản nào? | Laravel Modular Monolith, chốt phiên bản bằng ADR |
+| D-004 | Frontend | Vue hay React? | Vue 3 theo đề xuất hiện tại |
+| D-005 | Mức cô lập | Chung schema, CSDL riêng hay triển khai riêng? | Dùng chung có kiểm thử nghiêm ngặt cho gói tiêu chuẩn; có tùy chọn riêng |
+| D-006 | Giám sát | Zabbix/Prometheus/kết hợp? | Zabbix cho hạ tầng; Prometheus cho chỉ số ứng dụng khi cần |
+| D-007 | Công cụ bảo mật | Wazuh hay giải pháp khác? | Tích hợp Wazuh sau khi đánh giá phù hợp/giấy phép |
+| D-008 | Dữ liệu Agent | Thu thập trường và kiểm tra nào? | Bắt đầu với kiểm kê chỉ đọc tối thiểu |
+| D-009 | Tác vụ từ xa | Có nằm trong phạm vi không? | Chưa cho phép shell tùy ý; chỉ tác vụ định kiểu được duyệt |
+| D-010 | Quyền sở hữu Bitrix24 | Hệ thống nào làm chủ Ticket/nhân sự? | Quy định nguồn dữ liệu cho từng loại |
+| D-011 | Bản quyền On-premise | Xác thực ngoại tuyến/cập nhật thế nào? | Bản quyền ký số, có thời gian gia hạn và quy trình làm mới |
+| D-012 | Lưu giữ dữ liệu | Thời hạn từng loại dữ liệu? | Chốt trước khi thử nghiệm |
+| D-013 | SLA | Lịch, tạm dừng và ngoại lệ? | Đặc tả SLA chính thức theo từng gói |
+| D-014 | ISMS | Hỗ trợ tiêu chuẩn/phạm vi nào? | Hỗ trợ ISO/IEC 27001:2022 có cấu hình |
+| D-015 | Tên miền | Tên miền API/Portal? | Lấy từ cấu hình môi trường, không ghi cứng |
 
-## Risks and mitigations
+## 10.2. Rủi ro và biện pháp
+- **Rò rỉ dữ liệu giữa khách hàng:** xác thực Tenant, giới hạn tác vụ/bộ nhớ đệm/lưu trữ và kiểm thử tấn công chéo.
+- **Agent bị xâm nhập hoặc lạm dụng:** quyền tối thiểu, gói ký số, đăng ký ngắn hạn, thu hồi và không thực thi lệnh tùy ý.
+- **Quá nhiều cảnh báo:** loại trùng, cửa sổ bảo trì, liên kết sự kiện, phân mức và tinh chỉnh khi thử nghiệm.
+- **Tích hợp không ổn định:** bộ kết nối riêng, ma trận phiên bản, thử lại/hàng đợi lỗi, đối soát và giám sát sức khỏe.
+- **Phát triển quá rộng trước khi xác thực:** Modular Monolith, triển khai từng luồng hoàn chỉnh, thử nghiệm khách hàng và tiêu chí nghiệm thu.
+- **Nhầm lẫn công cụ với chứng nhận:** xác định rõ đây là công cụ hỗ trợ ISMS; tổ chức vẫn chịu trách nhiệm phạm vi, rủi ro và bằng chứng.
+- **Thu thập quá nhiều dữ liệu:** tối thiểu hóa, quy định mục đích/thời hạn, giới hạn quyền và thông báo khách hàng.
 
-- **Tenant data leakage:** trusted tenant context, scoped workers/cache/storage, adversarial isolation tests and security review.
-- **Agent compromise/misuse:** least privilege, signed packages, short-lived enrollment, revocation and no arbitrary command execution.
-- **Alert noise:** deduplication, maintenance windows, correlation, severity mapping and pilot tuning.
-- **Integration instability:** adapters, compatibility matrix, retries/dead-letter, reconciliation and connector health.
-- **Overbuilding:** modular monolith, vertical slices, pilot feedback and acceptance gates.
-- **Confusing tooling with certification:** clearly position as ISMS support; organization remains responsible for scope, risk and evidence.
-- **Privacy/telemetry overcollection:** minimization, purpose/retention rules, access restriction and customer disclosure.
+## 10.3. Quy trình ghi nhận quyết định kiến trúc (ADR)
+Mỗi quyết định bắt buộc cần ghi: bối cảnh, quyết định, phương án thay thế, hệ quả, tác động bảo mật/quyền riêng tư, kế hoạch chuyển đổi/quay lui, người phụ trách và ngày quyết định.
 
-## ADR process
-Each binding decision records context, decision, alternatives, consequences, security/privacy impact, migration/rollback, owner and date.
-
-Suggested first ADRs:
-- ADR-001 tenant and customer boundary.
-- ADR-002 modular monolith/module boundaries.
-- ADR-003 transactional database and migration policy.
-- ADR-004 agent identity/enrollment/update security.
-- ADR-005 monitoring engine and event adapter.
-- ADR-006 SaaS/dedicated/on-prem deployment profiles.
+Các ADR nên làm trước:
+- ADR-001: ranh giới Tenant và khách hàng.
+- ADR-002: Modular Monolith và ranh giới phân hệ.
+- ADR-003: CSDL giao dịch và chính sách migration.
+- ADR-004: định danh/đăng ký/cập nhật Agent.
+- ADR-005: công cụ giám sát và bộ tiếp nhận sự kiện.
+- ADR-006: mô hình SaaS/triển khai riêng/On-premise.
