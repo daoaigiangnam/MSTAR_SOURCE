@@ -2,9 +2,11 @@
 ## Nền tảng quản trị dịch vụ CNTT, tài sản, hạ tầng, an toàn thông tin và hỗ trợ khách hàng bằng AI
 
 > **Tài liệu trình Ban Điều hành (BOD)**  
-> Phiên bản: 1.0 – Đề xuất ý tưởng và định hướng đầu tư  
-> Trạng thái: Đề xuất để thảo luận, thống nhất phạm vi và chủ trương  
-> Đơn vị đề xuất: Khối/Công ty Dịch vụ CNTT
+> Phiên bản: 1.1 – Đề xuất ý tưởng và định hướng sản phẩm  
+> Trạng thái: Ý tưởng ban đầu; chưa thành lập dự án, chưa bổ nhiệm Project Manager (PM), chưa chốt ngân sách, nhân sự, công nghệ hoặc tiến độ  
+> Đơn vị đề xuất: Khối/Công ty Dịch vụ CNTT  
+>
+> **Lưu ý về giai đoạn hiện tại:** M-Tech Care 2.0 hiện mới là ý tưởng/đề án để BOD xem xét. Các chức năng và sơ đồ trong tài liệu thể hiện định hướng mong muốn, chưa phải đặc tả đã được phê duyệt hoặc cam kết triển khai. Nếu được chấp thuận chủ trương, cần tổ chức Giai đoạn 0 để khảo sát, xác định Product Owner, PM/đầu mối điều phối, nhóm nghiệp vụ, phạm vi MVP, nguồn lực, ngân sách và kế hoạch thực tế.
 
 ---
 
@@ -99,11 +101,44 @@ flowchart LR
     H -->|"Chấm dứt"| I["Offboarding / Bàn giao / Thu hồi"]
 ```
 
-## 4.2. Quản lý hợp đồng và gia hạn
+## 4.2. Quản lý hợp đồng dịch vụ và khách hàng tự gia hạn
 
-Mỗi hợp đồng có thể liên kết nhiều dịch vụ và nhiều địa điểm. Hệ thống quản lý ngày ký, ngày hiệu lực, ngày hết hạn, điều khoản gia hạn, thời hạn thông báo trước, giá trị, phụ lục và người phụ trách.
+Mỗi hợp đồng có thể liên kết nhiều dịch vụ, gói dịch vụ, địa điểm và phụ lục. Hệ thống quản lý tối thiểu: mã hợp đồng, pháp nhân ký kết, ngày ký, ngày hiệu lực, ngày hết hạn, chu kỳ thanh toán, giá trị, điều khoản gia hạn, thời hạn thông báo trước, phạm vi dịch vụ, hạn mức, SLA, người phụ trách và trạng thái thanh toán (nếu có tích hợp).
 
-Các mốc nhắc gia hạn cần cấu hình theo chính sách, ví dụ 120/90/60/30/7 ngày. Khi đến hạn, hệ thống tạo công việc cho người phụ trách, ghi nhận kết quả liên hệ, trạng thái thương thảo và quyết định gia hạn. Không tự động gia hạn hợp đồng nếu chưa có căn cứ và phê duyệt phù hợp.
+**Định hướng Self-service Renewal:** Khách hàng có tài khoản hợp lệ trên Customer Portal có thể chủ động:
+
+- Xem hợp đồng đang hiệu lực, gói dịch vụ, phạm vi hỗ trợ, SLA, số lượng/hạn mức được cung cấp và ngày hết hạn.
+- Xem lịch sử gia hạn, phụ lục và các thay đổi được phép công bố.
+- Chọn gia hạn gói hiện tại, thay đổi chu kỳ hoặc gửi yêu cầu nâng cấp/hạ cấp dịch vụ.
+- Cập nhật thông tin liên hệ, thông tin xuất hóa đơn hoặc thông tin cần thiết theo quyền được cấp.
+- Gửi yêu cầu báo giá/đề nghị gia hạn và theo dõi trạng thái xử lý.
+- Xác nhận đề nghị, điều khoản hoặc thực hiện thanh toán trực tuyến nếu mô hình thương mại và cổng thanh toán được phê duyệt.
+
+**Luồng gia hạn đề xuất:**
+
+```mermaid
+flowchart TD
+    A["Hệ thống theo dõi thời hạn hợp đồng"] --> B["Gửi thông báo trước hạn"]
+    B --> C["Khách hàng đăng nhập Portal"]
+    C --> D["Xem hợp đồng và gói dịch vụ"]
+    D --> E{"Chọn phương án"}
+    E -->|"Gia hạn gói hiện tại"| F["Gửi yêu cầu gia hạn"]
+    E -->|"Nâng cấp / Thay đổi"| G["Gửi yêu cầu điều chỉnh dịch vụ"]
+    E -->|"Không gia hạn"| H["Ghi nhận ý định kết thúc"]
+    F --> I["Kiểm tra công nợ / điều khoản / giá"]
+    G --> I
+    I --> J["Kinh doanh / Người có thẩm quyền xác nhận"]
+    J --> K{"Được chấp thuận?"}
+    K -->|"Không"| L["Phản hồi và trao đổi với khách hàng"]
+    K -->|"Có"| M["Khách hàng xác nhận / Thanh toán nếu áp dụng"]
+    M --> N["Phát hành phụ lục / Hợp đồng gia hạn"]
+    N --> O["Cập nhật thời hạn và entitlement dịch vụ"]
+    O --> P["Thông báo kết quả và lưu lịch sử"]
+```
+
+Các mốc nhắc gia hạn cần cấu hình theo chính sách, ví dụ 120/90/60/30/7 ngày. Khách hàng có thể khởi tạo yêu cầu gia hạn bất kỳ lúc nào trong khoảng thời gian được cho phép; hệ thống không bắt buộc khách hàng phải chờ nhân viên liên hệ.
+
+**Nguyên tắc kiểm soát thương mại:** Tự gia hạn là khả năng khách hàng chủ động khởi tạo và theo dõi quy trình, không mặc nhiên có nghĩa hệ thống tự ký hợp đồng hoặc tự trừ tiền. Việc gia hạn có hiệu lực phải tuân theo điều khoản hợp đồng, xác nhận của các bên, phê duyệt nội bộ, kiểm tra công nợ và quy định pháp lý. Tự động gia hạn/thanh toán chỉ được bật khi có thỏa thuận rõ ràng, cơ chế ủy quyền hợp lệ và được BOD phê duyệt.
 
 ## 4.3. Quản lý danh mục dịch vụ
 
@@ -272,6 +307,67 @@ Mục tiêu là đưa các hoạt động kiểm soát lên hệ thống thay v�
 - Nhật ký thực hiện và bằng chứng.
 - Đánh giá nội bộ, phát hiện, CAPA.
 - Xem xét của lãnh đạo và theo dõi mục tiêu.
+
+## 8.3. Thư viện quy trình vận hành chuẩn dùng chung cho khách hàng
+
+Đây là một năng lực sản phẩm quan trọng: M-Tech Care 2.0 không chỉ quản lý quy trình nội bộ của M-Techcare, mà còn cung cấp **thư viện quy trình mẫu (Standard Process Library)** để khách hàng có thể sử dụng ngay, kể cả doanh nghiệp chưa có bộ quy trình vận hành CNTT bài bản.
+
+Nền tảng đóng vai trò như một bộ khung vận hành có hướng dẫn. Khách hàng lựa chọn quy trình phù hợp, áp dụng theo mẫu chuẩn, sau đó cấu hình lại tên đơn vị, vai trò, cấp phê duyệt, thời hạn, biểu mẫu, mức độ ưu tiên và yêu cầu kiểm soát cho phù hợp với thực tế của mình.
+
+### Cách hoạt động
+
+1. **M-Tech Care cung cấp bộ mẫu chuẩn:** quy trình, checklist, biểu mẫu, hướng dẫn, RACI tham khảo, điều kiện đầu vào/đầu ra, bước phê duyệt và bằng chứng cần lưu.
+2. **Khách hàng chọn quy trình cần áp dụng:** có thể bắt đầu từ một số quy trình cơ bản như tiếp nhận yêu cầu IT, cấp tài khoản, bàn giao thiết bị, xử lý sự cố, thay đổi hệ thống, backup/restore và offboarding.
+3. **Tạo bản áp dụng riêng cho từng khách hàng:** khách hàng cấu hình người phụ trách, bộ phận, cấp duyệt, SLA nội bộ, biểu mẫu và các bước phù hợp.
+4. **Vận hành trên dữ liệu riêng:** mọi Ticket, biểu mẫu đã điền, hồ sơ, tệp đính kèm, phê duyệt, nhật ký và bằng chứng phát sinh đều thuộc Tenant của khách hàng đó.
+5. **Cập nhật phiên bản mẫu:** khi thư viện chuẩn có phiên bản mới, hệ thống thông báo nội dung thay đổi và cho phép quản trị viên khách hàng xem xét, thử nghiệm, chấp thuận cập nhật; không tự ghi đè quy trình đang vận hành nếu chưa được cho phép.
+
+### Ví dụ thư viện quy trình có thể cung cấp
+
+| Nhóm | Quy trình mẫu |
+|---|---|
+| IT Service Desk | Tiếp nhận yêu cầu, phân loại, xử lý, xác nhận và đóng Ticket |
+| Nhân sự & tài khoản | Onboarding, cấp mới, thay đổi và thu hồi tài khoản |
+| Tài sản CNTT | Mua sắm, bàn giao, điều chuyển, kiểm kê và thanh lý |
+| Hạ tầng | Bảo trì máy chủ, thiết bị mạng, NAS và hệ thống cloud |
+| An toàn thông tin | Báo cáo sự cố, quản lý lỗ hổng, rà soát quyền truy cập |
+| Vận hành dữ liệu | Backup, kiểm tra backup, khôi phục và kiểm thử DR |
+| Thay đổi hệ thống | Đề xuất, đánh giá rủi ro, phê duyệt, triển khai và rollback |
+| Nhà cung cấp | Đánh giá, tiếp nhận dịch vụ, theo dõi SLA và gia hạn |
+| Quản trị | Quản lý tài liệu, đánh giá nội bộ, phát hiện và CAPA |
+
+### Phân tách dữ liệu và quyền sở hữu
+
+Thư viện quy trình mẫu là nội dung chuẩn do nền tảng quản lý và được phân phối có kiểm soát. Khi khách hàng áp dụng, hệ thống tạo bản quy trình/phiên bản cấu hình riêng cho Tenant đó. **Mỗi khách hàng có dữ liệu vận hành riêng biệt**, bao gồm người dùng, đơn vị, Ticket, biểu mẫu, thông tin tài sản, phê duyệt, tệp, nhật ký và bằng chứng. Khách hàng A không được xem hoặc tìm kiếm dữ liệu của khách hàng B; nhân sự M-Techcare cũng chỉ được truy cập theo phân quyền và phạm vi hợp đồng được ủy quyền.
+
+Không dùng dữ liệu vận hành của khách hàng này để hiển thị cho khách hàng khác. Nếu có nhu cầu phân tích xu hướng tổng hợp hoặc cải tiến mẫu quy trình, phải áp dụng cơ chế ẩn danh/tổng hợp, có căn cứ sử dụng dữ liệu và tuân thủ thỏa thuận với khách hàng.
+
+### Giá trị mang lại cho doanh nghiệp chưa có quy trình
+
+- Không phải bắt đầu từ trang giấy trắng hoặc thuê tư vấn xây toàn bộ quy trình ngay từ đầu.
+- Có hướng dẫn từng bước, vai trò, biểu mẫu, checklist và bằng chứng cần lưu.
+- Có thể triển khai từng quy trình nhỏ, không cần áp dụng đồng loạt.
+- Tạo lịch sử vận hành và dữ liệu thực tế để dần hoàn thiện quản trị.
+- Có nền tảng tham chiếu cho việc xây dựng hệ thống quản lý theo thông lệ ITSM và hỗ trợ chuẩn bị ISMS/ISO phù hợp.
+
+**Lưu ý:** Quy trình mẫu là bộ khung tham khảo, không tự động bảo đảm doanh nghiệp tuân thủ pháp luật hoặc đạt chứng nhận ISO. Khách hàng vẫn phải đánh giá tính phù hợp, phê duyệt, truyền thông và thực sự vận hành quy trình theo bối cảnh của mình.
+
+### Luồng khách hàng áp dụng quy trình mẫu
+
+```mermaid
+flowchart TD
+    A["Thư viện quy trình chuẩn của nền tảng"] --> B["Khách hàng lựa chọn quy trình"]
+    B --> C["Tạo bản quy trình riêng trong Tenant"]
+    C --> D["Cấu hình vai trò / bộ phận / cấp duyệt"]
+    D --> E["Tùy chỉnh biểu mẫu / SLA / checklist"]
+    E --> F["Quản trị khách hàng phê duyệt ban hành"]
+    F --> G["Nhân viên thực hiện trên Portal"]
+    G --> H["Lưu Ticket / dữ liệu / phê duyệt / bằng chứng riêng"]
+    H --> I["Theo dõi KPI và cải tiến"]
+    J["Phiên bản mẫu mới"] --> K["Thông báo cập nhật"]
+    K --> L["Khách hàng xem xét và quyết định áp dụng"]
+    L --> C
+```
 
 ## 8.3. Luồng kiểm soát và kiểm toán
 
@@ -468,11 +564,11 @@ Lộ trình dưới đây là khung tham chiếu để chia giai đoạn và ki�
 |---|---|---|
 | 0. Khảo sát và thiết kế | Source hiện hữu, nghiệp vụ, kiến trúc, ERD, bảo mật | Bộ đặc tả và quyết định kiến trúc |
 | 1. Nền tảng và ITSM | Tenant, khách hàng, Portal, Ticket, SLA, thông báo | Khách hàng gửi và theo dõi yêu cầu |
-| 2. Customer & Service 360 | Hợp đồng, dịch vụ, entitlement, gia hạn | Hồ sơ khách hàng và nghĩa vụ dịch vụ |
+| 2. Customer & Service 360 | Hợp đồng, dịch vụ, entitlement, khách hàng tự khởi tạo gia hạn | Hồ sơ khách hàng, quyền lợi dịch vụ và luồng gia hạn có kiểm soát |
 | 3. ITAM & Agent | Tài sản, kiểm kê, Agent Windows/macOS/Linux | Danh mục tài sản và dữ liệu kiểm kê |
 | 4. Monitoring & Integration | Zabbix, Wazuh, NAS, hệ thống ngoài | Sự kiện hạ tầng gắn với tài sản/Ticket |
 | 5. Vault/PAM | Tài khoản, phê duyệt, truy cập, thu hồi | Kiểm soát truy cập đặc quyền |
-| 6. Workflow & ISO | Biểu mẫu, quy trình, rủi ro, audit, CAPA | Hồ sơ và bằng chứng kiểm toán |
+| 6. Workflow & ISO | Thư viện quy trình mẫu, quy trình riêng từng Tenant, biểu mẫu, rủi ro, audit, CAPA | Khách hàng có thể áp dụng quy trình chuẩn trên dữ liệu riêng và lưu bằng chứng |
 | 7. KPI & AI | Dashboard, báo cáo, AI hỗ trợ | Điều hành theo dữ liệu và hỗ trợ thông minh |
 
 ## 13.1. MVP đề xuất
@@ -523,16 +619,16 @@ Không đặt trước tỷ lệ tiết kiệm hoặc doanh thu khi chưa có s�
 Đề nghị Ban Điều hành xem xét chủ trương theo các nội dung:
 
 1. Thống nhất định hướng xây dựng M-Tech Care 2.0 là nền tảng điều hành dịch vụ IT Outsourcing/MSP.
-2. Thống nhất phạm vi mục tiêu: Customer 360, hợp đồng/dịch vụ, ITSM/Portal, ITAM/CMDB, hạ tầng, Vault/PAM, ISMS/ISO, AI và báo cáo.
-3. Cho phép thực hiện giai đoạn khảo sát và thiết kế chi tiết trước khi chốt ngân sách phát triển toàn dự án.
-4. Chỉ định Product Owner/đầu mối nghiệp vụ và đại diện các nhóm IT, vận hành dịch vụ, kinh doanh, tài chính, an toàn thông tin.
-5. Chọn một nhóm khách hàng thí điểm và một số dịch vụ đại diện để kiểm chứng.
+2. Thống nhất phạm vi định hướng: Customer 360, hợp đồng/dịch vụ và khách hàng tự gia hạn, ITSM/Portal, ITAM/CMDB, hạ tầng, thư viện quy trình mẫu dùng chung có dữ liệu riêng từng khách hàng, Vault/PAM, ISMS/ISO, AI và báo cáo.
+3. Cho phép thực hiện giai đoạn khảo sát và thiết kế chi tiết trước khi chốt ngân sách phát triển toàn dự án; chưa xem đây là quyết định khởi động phát triển sản phẩm.
+4. Hiện chưa có PM và chưa thành lập Ban dự án. Nếu BOD chấp thuận Giai đoạn 0, cần chỉ định Sponsor, Product Owner/đầu mối nghiệp vụ và PM/đầu mối điều phối phù hợp; huy động đại diện IT, vận hành dịch vụ, kinh doanh, tài chính, pháp chế và an toàn thông tin.
+5. Chọn một nhóm khách hàng thí điểm, bao gồm khách hàng đã có quy trình và khách hàng chưa có quy trình chuẩn, để kiểm chứng thư viện quy trình dùng chung, khả năng tùy chỉnh và phân tách dữ liệu.
 6. Thống nhất nguyên tắc bảo mật: không lưu secret dạng rõ, phân tách dữ liệu khách hàng và mọi thao tác đặc quyền phải được kiểm soát.
 7. Sau giai đoạn khảo sát, trình BOD phương án đầu tư gồm nguồn lực, ngân sách, hạ tầng, chi phí bản quyền, tiến độ và hiệu quả kỳ vọng.
 
 ## Đề xuất quyết nghị
 
-**Đề nghị BOD chấp thuận chủ trương triển khai Giai đoạn 0 – Khảo sát và thiết kế chi tiết M-Tech Care 2.0.** Giai đoạn này sẽ xác nhận hiện trạng source code, yêu cầu nghiệp vụ, phạm vi MVP, kiến trúc, dữ liệu, bảo mật, nguồn lực, chi phí và kế hoạch thí điểm. Chỉ sau khi có kết quả khảo sát và phương án đầu tư được phê duyệt mới triển khai phát triển theo quy mô chính thức.
+**Đề nghị BOD xem xét chấp thuận chủ trương nghiên cứu Giai đoạn 0 – Khảo sát và thiết kế chi tiết M-Tech Care 2.0, chưa phải quyết định triển khai phát triển sản phẩm.** Hiện tại đây mới là ý tưởng, chưa có PM, chưa có Ban dự án, chưa có ngân sách hoặc tiến độ được phê duyệt. Nếu được đồng ý, Giai đoạn 0 sẽ xác nhận hiện trạng source code, nhu cầu khách hàng, mô hình hợp đồng và tự gia hạn, thư viện quy trình chuẩn, cơ chế tùy chỉnh và cô lập dữ liệu từng Tenant, yêu cầu nghiệp vụ, phạm vi MVP, kiến trúc, bảo mật, vai trò/nhân sự, chi phí và kế hoạch thí điểm. Sau đó mới trình BOD quyết định có thành lập dự án, bổ nhiệm PM, phê duyệt nguồn lực/ngân sách và bước vào giai đoạn phát triển hay không.
 
 # 17. Thông điệp kết luận
 
