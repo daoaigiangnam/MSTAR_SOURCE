@@ -56,5 +56,11 @@ Theo dõi tính sẵn sàng/độ trễ API, lỗi xác thực, độ sâu/tuổ
 
 Dùng mã yêu cầu/sự kiện xuyên suốt ứng dụng, hàng đợi và bộ kết nối. Che thông tin xác thực và dữ liệu cá nhân không cần thiết.
 
-## 8.6. Tài liệu vận hành bắt buộc
+## 8.6. Mô hình hỗ trợ vận hành
+Xác định Service Desk L1/L2/L3, Service Manager, Security/Compliance và đầu mối khách hàng. Có lịch trực, escalation matrix, on-call, kênh liên lạc, thời hạn phản hồi, quyền truy cập khẩn cấp và quy trình bàn giao ca. Mọi thao tác production phải gắn Ticket/Change hoặc phê duyệt theo chính sách.
+
+## 8.7. Vận hành đa khách hàng
+Onboarding có checklist bắt buộc; xác nhận người sở hữu dữ liệu, RACI, danh mục dịch vụ, SLA, tài sản, tích hợp, Vault, Portal user và quy tắc thông báo. Định kỳ rà soát hợp đồng, entitlement, người dùng, quyền, Agent, connector, domain/SSL/license, backup, rủi ro và báo cáo. Offboarding phải có biên bản bàn giao, xuất dữ liệu, thu hồi truy cập và chứng cứ xóa theo hợp đồng.
+
+## 8.8. Tài liệu vận hành bắt buộc
 Tiếp nhận khách hàng và khởi tạo Tenant; đăng ký Collector/Agent; thu hồi Agent; cấu hình giám sát; luân chuyển thông tin xác thực; thay đổi lịch SLA; xuất/chấm dứt dữ liệu khách hàng; phục hồi sao lưu; xử lý sự cố bảo mật; quay lui Agent; phát hành và migration CSDL.
