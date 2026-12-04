@@ -12,6 +12,15 @@ Bàn giao: xác thực, Tenant/tổ chức/RBAC, khách hàng/hợp đồng, Tic
 
 Nghiệm thu: kiểm thử phân tách khách hàng đạt; chuyển trạng thái có nhật ký; SLA tính đúng theo lịch kiểm thử; Cổng khách hàng chỉ hiển thị dữ liệu được phép; khôi phục sao lưu thành công ở Staging.
 
+### Phạm vi nghiệm thu riêng cho Web Portal và Ticket
+- Người dùng khách hàng đăng nhập và chỉ xem được Ticket thuộc phạm vi được cấp; kiểm thử truy cập chéo bằng cách thay ID phải bị từ chối.
+- Tạo Ticket qua Portal sinh mã duy nhất, xác định đúng khách hàng/người yêu cầu/kênh tiếp nhận và áp dụng đúng SLA.
+- Ticket được định tuyến, phân công, chuyển trạng thái, chuyển cấp và ghi nhận đầy đủ lịch sử.
+- Trao đổi công khai hiển thị hai phía; ghi chú nội bộ tuyệt đối không xuất hiện trên Portal, email hoặc API khách hàng.
+- Tệp đính kèm được kiểm tra quyền tải, loại/kích thước và quét mã độc.
+- Khách hàng nhận thông báo, bổ sung thông tin, xác nhận giải quyết, đánh giá và yêu cầu mở lại theo chính sách.
+- Ticket tạo từ Portal, email, tích hợp và cảnh báo giám sát đi vào cùng bộ máy quy trình, có nguồn tiếp nhận rõ ràng.
+
 ## Giai đoạn 2 — ITAM và Agent đa nền tảng (8–10 tuần)
 Bàn giao: danh mục/vòng đời tài sản, bàn giao/điều chuyển/bảo hành/bảo trì, đăng ký/định danh/heartbeat/thu hồi Agent, kiểm kê phần cứng/hệ điều hành/mạng/phần mềm, gói Windows/macOS/Linux, ảnh chụp kiểm kê/phát hiện thay đổi và chính sách cập nhật.
 
