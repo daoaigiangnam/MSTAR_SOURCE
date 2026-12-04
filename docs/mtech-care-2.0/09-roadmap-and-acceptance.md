@@ -1,48 +1,48 @@
-# 9. Roadmap and acceptance criteria
+# 9. Lộ trình và tiêu chí nghiệm thu
 
-The following is an indicative planning baseline, not a delivery commitment. Re-estimate after discovery, team allocation and pilot scope.
+Đây là kế hoạch tham chiếu, không phải cam kết thời gian. Cần ước lượng lại sau khi khảo sát source, nhân lực và phạm vi thử nghiệm.
 
-## Phase 0 — Discovery and architecture (2–3 weeks)
-Deliver: requirements/personas, glossary, module boundaries, tenant/deployment decisions, context diagrams, ERD/data dictionary, API standards/OpenAPI skeleton, threat model, data classification, wireframes, ADRs and pilot plan.
+## Giai đoạn 0 — Khảo sát và kiến trúc (2–3 tuần)
+Bàn giao: yêu cầu nghiệp vụ và hành trình người dùng; từ điển thuật ngữ; ranh giới phân hệ; quyết định Tenant/mô hình triển khai; sơ đồ kiến trúc; ERD/từ điển dữ liệu; chuẩn API/OpenAPI ban đầu; mô hình đe dọa; phân loại dữ liệu; bản phác giao diện; ADR; kế hoạch thử nghiệm.
 
-Exit: tenant boundary is unambiguous; Asset/Agent/Monitoring Host are distinct; deployment profiles and agent permissions are defined.
+Điều kiện hoàn thành: ranh giới Tenant rõ ràng; Asset/Agent/Monitoring Host được phân biệt; mô hình triển khai và quyền Agent được xác định.
 
-## Phase 1 — Core and ITSM (6–8 weeks)
-Deliver: authentication, tenant/org/RBAC, customer/contract foundation, ticket lifecycle, assignment/comments/history, service catalogue, SLA, audit, notifications and customer portal foundation.
+## Giai đoạn 1 — Nền tảng lõi và ITSM (6–8 tuần)
+Bàn giao: xác thực, Tenant/tổ chức/RBAC, khách hàng/hợp đồng, Ticket, phân công, bình luận, lịch sử trạng thái, danh mục dịch vụ, SLA, nhật ký, thông báo và nền tảng Cổng khách hàng.
 
-Acceptance: tenant isolation tests pass; transitions audited; SLA reproducible against test calendars; portal exposes only authorized records; restore demonstrated in staging.
+Nghiệm thu: kiểm thử phân tách khách hàng đạt; chuyển trạng thái có nhật ký; SLA tính đúng theo lịch kiểm thử; Cổng khách hàng chỉ hiển thị dữ liệu được phép; khôi phục sao lưu thành công ở Staging.
 
-## Phase 2 — ITAM and agents (8–10 weeks)
-Deliver: asset register/lifecycle, assignment/transfer/warranty/maintenance, agent enrollment/identity/heartbeat/revocation, hardware/OS/network/software inventory, Windows/macOS/Linux packages, snapshots/change detection and update policy.
+## Giai đoạn 2 — ITAM và Agent đa nền tảng (8–10 tuần)
+Bàn giao: danh mục/vòng đời tài sản, bàn giao/điều chuyển/bảo hành/bảo trì, đăng ký/định danh/heartbeat/thu hồi Agent, kiểm kê phần cứng/hệ điều hành/mạng/phần mềm, gói Windows/macOS/Linux, ảnh chụp kiểm kê/phát hiện thay đổi và chính sách cập nhật.
 
-Acceptance: supported OS matrix documented; enrollment cannot be improperly reused; revocation works; uploads are idempotent and tenant-bound; offline buffering tested; update signature verified; collection matches approved minimization policy.
+Nghiệm thu: có ma trận hệ điều hành hỗ trợ; mã đăng ký không bị tái sử dụng trái phép; thu hồi Agent có hiệu lực; dữ liệu gửi lên chống trùng và đúng Tenant; hàng đợi ngoại tuyến được kiểm thử; xác minh chữ ký cập nhật; dữ liệu thu thập đúng chính sách tối thiểu hóa.
 
-## Phase 3 — Monitoring and security integrations (6–8 weeks)
-Deliver: Zabbix adapter, host mapping, event normalization/deduplication, alert-to-ticket workflow, website/domain/TLS monitoring and Wazuh findings integration.
+## Giai đoạn 3 — Tích hợp giám sát và bảo mật (6–8 tuần)
+Bàn giao: bộ kết nối Zabbix, ánh xạ Host, chuẩn hóa/loại trùng sự kiện, quy trình cảnh báo thành Ticket, giám sát website/domain/SSL và tích hợp phát hiện Wazuh.
 
-Acceptance: replay does not duplicate incidents; unknown events are safely quarantined/routed; connector failure is visible and retryable; monitoring recovery does not bypass ticket workflow.
+Nghiệm thu: gửi lại webhook không tạo Incident trùng; sự kiện không ánh xạ được được cách ly/chuyển kiểm tra; lỗi kết nối hiển thị và có thể thử lại; cảnh báo phục hồi không tự bỏ qua quy trình đóng Ticket.
 
-## Phase 4 — Governance and workflow (6–8 weeks)
-Deliver: policy/procedure lifecycle, checklist/recurring maintenance, versioned workflows, approvals, risk, audit, evidence and corrective actions.
+## Giai đoạn 4 — Quản trị và quy trình (6–8 tuần)
+Bàn giao: vòng đời chính sách/quy trình, checklist/bảo trì định kỳ, workflow có phiên bản, phê duyệt, rủi ro, đánh giá, bằng chứng và hành động khắc phục.
 
-Acceptance: workflow instance retains definition version; approval records identity/reason; evidence is tenant-scoped/audited; findings link to corrective actions and closure evidence.
+Nghiệm thu: phiên bản quy trình được giữ trong lần chạy; phê duyệt ghi người duyệt/lý do; bằng chứng đúng Tenant và có nhật ký; phát hiện kiểm toán liên kết hành động khắc phục và bằng chứng đóng.
 
-## Phase 5 — Analytics, billing and AI (6–8 weeks)
-Deliver: KPI/formula versioning, SLA/customer reports, IT health summary, service packages/usage entitlements, AI knowledge retrieval and ticket assistance.
+## Giai đoạn 5 — Phân tích, thương mại và AI (6–8 tuần)
+Bàn giao: KPI có phiên bản công thức, báo cáo SLA/khách hàng, tổng quan sức khỏe CNTT, gói dịch vụ/hạn mức, tra cứu tri thức AI và hỗ trợ Ticket.
 
-Acceptance: KPI reproducible from source records/formula version; usage auditable; AI retrieval respects permissions/tenant; AI cannot perform privileged action without authorized approval.
+Nghiệm thu: KPI tính lại được từ dữ liệu nguồn và phiên bản công thức; sử dụng dịch vụ có thể kiểm toán; AI tuân thủ quyền/Tenant; AI không tự thực hiện thao tác đặc quyền khi chưa được phê duyệt.
 
-## Release 1.0 definition of done
-- Shared and dedicated deployment profiles documented and tested.
-- Tenant isolation security tests pass.
-- ITSM/SLA, asset lifecycle and customer portal work end-to-end.
-- Windows, macOS and Linux agents enroll, inventory and revoke.
-- Monitoring alert correlates to asset and ticket.
-- Audit covers privileged/material actions.
-- Governance workflow preserves approval/evidence history.
-- Backup restore and incident runbooks tested.
-- OpenAPI and operator/customer docs published.
-- Pilot acceptance and security review completed.
+## Tiêu chí hoàn thành phiên bản 1.0
+- Có mô hình triển khai SaaS dùng chung và triển khai chuyên biệt được tài liệu hóa/kiểm thử.
+- Kiểm thử an toàn phân tách Tenant đạt.
+- ITSM/SLA, vòng đời tài sản và Cổng khách hàng hoạt động xuyên suốt.
+- Agent Windows, macOS, Linux đăng ký, gửi kiểm kê và thu hồi được.
+- Cảnh báo giám sát liên kết được với tài sản và Ticket.
+- Nhật ký bao phủ thao tác đặc quyền và thay đổi quan trọng.
+- Quy trình quản trị lưu lịch sử phê duyệt/bằng chứng.
+- Kiểm thử phục hồi sao lưu và runbook xử lý sự cố.
+- Công bố OpenAPI và tài liệu vận hành/khách hàng.
+- Hoàn tất nghiệm thu khách hàng thử nghiệm và rà soát bảo mật.
 
-## Pilot
-Use a small representative set: Windows endpoints, macOS endpoints, Linux servers, one network/NAS monitoring integration, a real SLA workflow and both customer admin/technician roles. Validate deployment, permission boundaries, data mapping, alert noise, agent resource use, portal usability and cost before broad rollout.
+## Kế hoạch thử nghiệm
+Chọn tập khách hàng nhỏ nhưng đại diện: máy Windows, macOS, máy chủ Linux, một tích hợp giám sát mạng/NAS, quy trình SLA thực tế và cả vai trò quản trị khách hàng/kỹ thuật viên. Đánh giá triển khai, phân quyền, ánh xạ dữ liệu, nhiễu cảnh báo, tài nguyên Agent, trải nghiệm Portal và chi phí trước khi mở rộng.
