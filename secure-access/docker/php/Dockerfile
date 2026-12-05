@@ -8,7 +8,7 @@ RUN docker-php-ext-install pdo_mysql opcache \
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/app
 COPY composer.json ./
-RUN composer install --no-dev --no-interaction --prefer-dist --no-progress || true
+RUN composer install --no-dev --no-interaction --prefer-dist --no-progress
 COPY . .
 RUN composer dump-autoload --no-dev --optimize
 RUN chown -R app:app /var/www/app
