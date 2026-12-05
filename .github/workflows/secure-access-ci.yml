@@ -24,4 +24,4 @@ jobs:
       - name: Run foundation tests
         run: php secure-access/tests/run.php
 
-# Re-run syntax and foundation checks after Login Security updates.
+# Validate PHP syntax and foundation tests after namespace corrections.
