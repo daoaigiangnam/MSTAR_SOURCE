@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace MTechcare\SecureAccess\Controllers;
 
+use MTechcare\SecureAccess\Core\Csrf;
 use MTechcare\SecureAccess\Core\Database;
 use MTechcare\SecureAccess\Core\Request;
 use MTechcare\SecureAccess\Core\Response;
