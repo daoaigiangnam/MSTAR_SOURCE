@@ -215,7 +215,7 @@ final class UserController
                 $targetStatus = $pdo->prepare('SELECT status FROM users WHERE id = :id');
                 $targetStatus->execute(['id' => $targetId]);
                 if ((string) $targetStatus->fetchColumn() === 'active' && (int) $activeAdmins <= 1) {
-                    throw new \\DomainException('Cannot remove the last active SUPER_ADMIN role.');
+                    throw new \DomainException('Cannot remove the last active SUPER_ADMIN role.');
                 }
             }
             $resolved = [];
@@ -243,6 +243,12 @@ final class UserController
                     'code' => 'INVALID_ROLE',
                     'message' => 'One or more role codes are invalid.',
                 ]], 422);
+            }
+            if ($e instanceof \DomainException) {
+                Response::json(['success' => false, 'error' => [
+                    'code' => 'LAST_SUPER_ADMIN',
+                    'message' => 'The last active SUPER_ADMIN role cannot be removed.',
+                ]], 409);
             }
             error_log('Role assignment failed: ' . $e->getMessage());
             Response::json(['success' => false, 'error' => [
