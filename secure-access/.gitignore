@@ -1,0 +1,13 @@
+/vendor/
+/.env
+/secrets/
+/storage/logs/*
+/storage/cache/*
+/storage/sessions/*
+/storage/tmp/*
+!/storage/logs/.gitkeep
+!/storage/cache/.gitkeep
+!/storage/sessions/.gitkeep
+!/storage/tmp/.gitkeep
+*.log
+.DS_Store
