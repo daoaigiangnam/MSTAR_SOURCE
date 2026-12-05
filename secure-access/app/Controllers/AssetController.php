@@ -76,7 +76,7 @@ final class AssetController
         $typeId=filter_var($in['type_id']??null,FILTER_VALIDATE_INT);
         $name=trim((string)($in['name']??''));$hostname=trim((string)($in['hostname']??''));$ip=trim((string)($in['management_ip']??''));
         $status=(string)($in['status']??'active');$environment=$in['environment']??null;$criticality=(string)($in['criticality']??'medium');
-        if(!$customerId||!$typeId||$name===''||self::length($name)>190||self::length($hostname)>190||
+        if(!$customerId||!$typeId||$branchId===false||$name===''||self::length($name)>190||self::length($hostname)>190||
            ($ip!==''&&filter_var($ip,FILTER_VALIDATE_IP)===false)||
            !in_array($status,['active','inactive','maintenance'],true)||
            ($environment!==null&&!in_array($environment,['production','staging','development','dr'],true))||
@@ -112,10 +112,11 @@ final class AssetController
         $name=trim((string)($in['name']??''));$branchId=isset($in['branch_id'])&&$in['branch_id']!==''?filter_var($in['branch_id'],FILTER_VALIDATE_INT):null;
         $typeId=filter_var($in['type_id']??null,FILTER_VALIDATE_INT);$status=(string)($in['status']??'active');
         $ip=trim((string)($in['management_ip']??''));$environment=$in['environment']??null;$criticality=(string)($in['criticality']??'medium');
-        if($name===''||self::length($name)>190||!$typeId||($ip!==''&&filter_var($ip,FILTER_VALIDATE_IP)===false)||
+        if($name===''||self::length($name)>190||!$typeId||$branchId===false||($ip!==''&&filter_var($ip,FILTER_VALIDATE_IP)===false)||
            !in_array($status,['active','inactive','maintenance'],true)||
            ($environment!==null&&!in_array($environment,['production','staging','development','dr'],true))||
            !in_array($criticality,['low','medium','high','critical'],true))Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Invalid asset attributes.']],422);
+        if(self::length(trim((string)($in['hostname']??'')))>190||self::length(trim((string)($in['manufacturer']??'')))>120||self::length(trim((string)($in['model']??'')))>120||self::length(trim((string)($in['serial_number']??'')))>120||self::length(trim((string)($in['operating_system']??'')))>190||self::length(trim((string)($in['description']??'')))>10000)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Asset metadata exceeds allowed length.']],422);
         if($branchId){$b=$pdo->prepare("SELECT id FROM customer_branches WHERE id=:branch_id AND customer_id=:customer_id AND status='active'");$b->execute(['branch_id'=>$branchId,'customer_id'=>$current['customer_id']]);if(!$b->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'INVALID_BRANCH','message'=>'Branch does not belong to this customer or is inactive.']],422);}
         $t=$pdo->prepare('SELECT id FROM asset_types WHERE id=:id');$t->execute(['id'=>$typeId]);if(!$t->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'INVALID_ASSET_TYPE','message'=>'Asset type does not exist.']],422);
         $stmt=$pdo->prepare('UPDATE assets SET branch_id=:branch_id,type_id=:type_id,name=:name,hostname=:hostname,management_ip=:ip,manufacturer=:manufacturer,model=:model,serial_number=:serial,operating_system=:os,environment=:environment,criticality=:criticality,description=:description,status=:status WHERE id=:id');
