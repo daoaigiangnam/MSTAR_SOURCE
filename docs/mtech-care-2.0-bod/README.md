@@ -556,6 +556,16 @@ Quyền được kiểm tra theo Tenant, khách hàng, tổ chức, địa đi�
 - Kiểm thử bảo mật trước khi phát hành.
 - Kiểm soát quyền của nhân viên nội bộ và nhà cung cấp.
 
+## Bộ đặc tả nghiệp vụ tổng thể
+
+Đề án BOD mô tả tầm nhìn và giá trị sản phẩm. Để đi sâu vào nghiệp vụ, xem bộ tài liệu định nghĩa actor, đối tượng dữ liệu, quy trình, trạng thái, business rules, phân quyền và tiêu chí nghiệm thu:
+
+**[M-Tech Care 2.0 – Bộ đặc tả nghiệp vụ tổng thể](../mtech-care-2.0-business/README.md)**
+
+Bộ đặc tả hiện là baseline đề xuất để khảo sát/thẩm định; chưa phải backlog được duyệt và không mặc định toàn bộ tính năng thuộc MVP.
+
+---
+
 ## Tài liệu chi tiết các giai đoạn
 
 Để xem mục tiêu, phạm vi công việc, kết quả bàn giao, điều kiện nghiệm thu, vai trò và các cổng quyết định của từng giai đoạn, xem tài liệu:
