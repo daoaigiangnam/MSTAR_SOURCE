@@ -27,6 +27,14 @@ Bộ tài liệu này định nghĩa M-Tech Care 2.0 ở cấp nghiệp vụ: ai
 | [11 – Vai trò, phân quyền và quản trị dữ liệu](11-roles-permissions-data-governance.md) | Role catalog, ma trận quyền, audit, retention, export |
 | [12 – Yêu cầu xuyên suốt và nghiệm thu](12-cross-cutting-acceptance.md) | NFR, bảo mật, vận hành, tiêu chí nghiệm thu và quyết định mở |
 
+## Tài liệu đặc tả dành cho đội phát triển
+
+Bộ nghiệp vụ ở đây mô tả domain và chính sách. Khi cần đặc tả sâu tới field, state machine, API contract tham chiếu, validation, event/job, screen và QA, xem:
+
+**[M-Tech Care 2.0 – Developer-Ready Specification](../mtech-care-2.0-dev-spec/README.md)**
+
+Đây là tài liệu logical specification. API path/entity/schema là đề xuất để thảo luận; Tech Lead/Architect cần chuẩn hóa trước khi triển khai.
+
 ## 3. Phạm vi sản phẩm
 
 M-Tech Care 2.0 được định nghĩa là nền tảng quản trị và vận hành dịch vụ CNTT cho nhiều doanh nghiệp. Nền tảng có hai lớp nghiệp vụ:
