@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace MTechcare\\SecureAccess\\Services;
+namespace MTechcare\SecureAccess\Services;
 use InvalidArgumentException;
 final class TotpService {
     public function verify(string $secretBase32, string $code, ?int $timestamp = null, int $window = 1): bool {
