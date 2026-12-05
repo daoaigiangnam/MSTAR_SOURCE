@@ -1,0 +1,60 @@
+<?php
+declare(strict_types=1);
+
+namespace MTechcare\SecureAccess\Controllers;
+
+use MTechcare\SecureAccess\Core\Config;
+use MTechcare\SecureAccess\Core\Request;
+use MTechcare\SecureAccess\Core\Response;
+use MTechcare\SecureAccess\Services\AuthService;
+use Throwable;
+
+final class AuthController
+{
+    public function login(Request $request): never
+    {
+        $input = $request->input();
+        $username = trim((string) ($input['username'] ?? ''));
+        $password = (string) ($input['password'] ?? '');
+
+        if ($username === '' || $password === '' || strlen($username) > 190 || strlen($password) > 1024) {
+            Response::json(['success' => false, 'error' => ['code' => 'VALIDATION_ERROR', 'message' => 'Username and password are required.']], 422);
+        }
+
+        try {
+            $user = (new AuthService())->authenticate($username, $password);
+        } catch (Throwable) {
+            Response::json(['success' => false, 'error' => ['code' => 'SERVICE_UNAVAILABLE', 'message' => 'Authentication service unavailable.']], 503);
+        }
+
+        if ($user === null) {
+            usleep(random_int(100000, 250000));
+            Response::json(['success' => false, 'error' => ['code' => 'INVALID_CREDENTIALS', 'message' => 'Invalid credentials.']], 401);
+        }
+
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = (int) $user['id'];
+        $_SESSION['authenticated_at'] = time();
+        $_SESSION['last_activity'] = time();
+
+        Response::json(['success' => true, 'data' => ['user' => $user, 'mfa_required' => true, 'message' => 'Primary authentication passed. Complete MFA before accessing protected resources.']], 200);
+    }
+
+    public function logout(): never
+    {
+        $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', [
+                'expires' => time() - 42000,
+                'path' => $params['path'],
+                'domain' => $params['domain'],
+                'secure' => $params['secure'],
+                'httponly' => $params['httponly'],
+                'samesite' => 'Strict',
+            ]);
+        }
+        session_destroy();
+        Response::json(['success' => true, 'data' => ['logged_out' => true]]);
+    }
+}
