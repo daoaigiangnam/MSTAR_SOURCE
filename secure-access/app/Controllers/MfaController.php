@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
-namespace MTechcare\\SecureAccess\\Controllers;
-use MTechcare\\SecureAccess\\Core\\Csrf;
-use MTechcare\\SecureAccess\\Core\\Database;
-use MTechcare\\SecureAccess\\Core\\Request;
-use MTechcare\\SecureAccess\\Core\\Response;
-use MTechcare\\SecureAccess\\Services\\AuditLogger;
-use MTechcare\\SecureAccess\\Services\\LoginRateLimiter;
-use MTechcare\\SecureAccess\\Services\\MfaCrypto;
-use MTechcare\\SecureAccess\\Services\\TotpService;
+namespace MTechcare\SecureAccess\Controllers;
+use MTechcare\SecureAccess\Core\Csrf;
+use MTechcare\SecureAccess\Core\Database;
+use MTechcare\SecureAccess\Core\Request;
+use MTechcare\SecureAccess\Core\Response;
+use MTechcare\SecureAccess\Services\AuditLogger;
+use MTechcare\SecureAccess\Services\LoginRateLimiter;
+use MTechcare\SecureAccess\Services\MfaCrypto;
+use MTechcare\SecureAccess\Services\TotpService;
 use PDO;
 use Throwable;
 final class MfaController
