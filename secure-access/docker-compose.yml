@@ -1,0 +1,52 @@
+name: mtechcare-secure-access
+
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - php-fpm
+    networks: [frontend, control]
+    restart: unless-stopped
+
+  php-fpm:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    env_file: .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [control, data]
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-mtechcare_secure_access}
+      MYSQL_USER: ${DB_USERNAME:-msa_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [data]
+    restart: unless-stopped
+
+networks:
+  frontend:
+  control:
+    internal: true
+  data:
+    internal: true
+
+volumes:
+  mysql_data:
