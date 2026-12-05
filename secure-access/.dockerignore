@@ -1,0 +1,8 @@
+.git
+.env
+secrets/
+vendor/
+storage/
+tests/
+docs/
+*.log
