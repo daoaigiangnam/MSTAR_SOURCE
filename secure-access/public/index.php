@@ -25,16 +25,23 @@ ini_set('session.use_strict_mode', '1');
 ini_set('session.use_only_cookies', '1');
 session_start();
 
+$now = time();
+if (!empty($_SESSION['pending_user_id'])) {
+    $pendingAt = (int) ($_SESSION['pending_auth_at'] ?? 0);
+    if ($pendingAt === 0 || ($now - $pendingAt) > 300) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+}
+
 $idleTimeout = (int) Config::get('SESSION_IDLE_TIMEOUT', 900);
 $absoluteTimeout = (int) Config::get('SESSION_ABSOLUTE_TIMEOUT', 28800);
 if (isset($_SESSION['user_id'])) {
-    $now = time();
     $last = (int) ($_SESSION['last_activity'] ?? $now);
     $created = (int) ($_SESSION['authenticated_at'] ?? $now);
     if (($now - $last) > $idleTimeout || ($now - $created) > $absoluteTimeout) {
         $_SESSION = [];
-        session_destroy();
-        session_start();
+        session_regenerate_id(true);
     } else {
         $_SESSION['last_activity'] = $now;
     }
