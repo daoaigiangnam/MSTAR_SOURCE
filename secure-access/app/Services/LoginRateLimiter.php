@@ -39,6 +39,7 @@ final class LoginRateLimiter
                 throw $e;
             }
         }
+        $pdo->exec('DELETE FROM auth_rate_limits WHERE updated_at < UTC_TIMESTAMP() - INTERVAL 1 DAY LIMIT 500');
     }
     public function clear(string $username, string $ip): void {
         $stmt = Database::connection()->prepare('DELETE FROM auth_rate_limits WHERE scope_key = :key');
