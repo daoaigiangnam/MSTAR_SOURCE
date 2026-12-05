@@ -41,9 +41,8 @@ Error envelope:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | /auth/csrf | Issue session-bound CSRF token (implemented) |\n| POST | /auth/login | Verify primary credentials (CSRF + throttling implemented) |
-| POST | /auth/mfa/challenge | Create MFA challenge |
-| POST | /auth/mfa/verify | Verify MFA challenge |
+| GET | /auth/csrf | Issue session-bound CSRF token (implemented) |
+| POST | /auth/login | Verify primary credentials (CSRF + throttling implemented) |
 | POST | /auth/logout | Revoke current portal session (CSRF implemented) |
 | GET | /auth/me | Current user and effective identity |
 | POST | /auth/password/change | Change own password |
@@ -187,8 +186,10 @@ Maintain OpenAPI 3.1 YAML alongside implementation. Every endpoint must have:
 - Negative authorization tests.
 
 
-## 11. Current implementation notes (Foundation v0.3)\n\nState-changing browser endpoints require the session-bound token from `GET /auth/csrf` in the `X-CSRF-Token` header. Login returns a rotated token after regenerating the pending-authentication session; successful MFA promotion returns another rotated token. Login failures are throttled by username+IP and source IP (default five failures per 15 minutes, then a 15-minute block). MFA enrollment and login verification use separate per-user+IP throttling scopes. Authentication events are written to `audit_logs`; passwords, OTPs and MFA seeds are excluded. Forwarded IP headers are not trusted by default.\n\nThe implementation does not yet provide account-wide lockout across multiple IPs, administrator unlock workflows, recovery codes, WebAuthn, or a durable distributed rate-limit backend. Configure the rate-limit policy for the expected deployment topology before production.\n\n## 12. Current implementation notes (Foundation v0.2)
+## 11. Current implementation notes (Foundation v0.3)
 
-The current code implements a pending-authentication state after password verification. Protected session state is created only after TOTP confirmation or verification. TOTP seeds are encrypted at rest using AES-256-GCM with a separately configured `MFA_ENCRYPTION_KEY`; each accepted time-step counter is stored to reject replay. The enrollment response exposes the seed and provisioning URI once to the pending user and must be handled as a secret by the client.
+State-changing browser endpoints require the session-bound token from `GET /auth/csrf` in the `X-CSRF-Token` header. Login returns a rotated token after regenerating the pending-authentication session; successful MFA promotion returns another rotated token.
 
-The implementation currently supports one active TOTP device per user. Recovery codes, WebAuthn, MFA reset administration, challenge rate limiting, and CSRF enforcement remain pending. The generic challenge, password-change, and device-removal endpoints listed above are design targets unless explicitly marked implemented.
+Login failures are throttled by username+IP and source IP: five failures in 15 minutes trigger a 15-minute block. MFA enrollment and login verification use separate per-user+IP throttling scopes. Authentication events are written to `audit_logs`; passwords, OTP values and MFA seeds are excluded. Forwarded IP headers are not trusted by default.
+
+The current implementation does not provide account-wide lockout across multiple IPs, administrator unlock workflows, recovery codes, WebAuthn, or a durable distributed rate-limit backend. The rate-limit table is local to this MySQL database; deployments with multiple independent database clusters or edge nodes must plan shared throttling before production.
