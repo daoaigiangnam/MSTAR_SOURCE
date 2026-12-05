@@ -11,27 +11,18 @@ use MTechcare\SecureAccess\Controllers\UserController;
 use MTechcare\SecureAccess\Core\Router;
 
 return static function (Router $router): void {
-    $health = new HealthController();
-    $auth = new AuthController();
-    $mfa = new MfaController();
-    $csrf = new CsrfController();
-    $customers = new CustomerController();
-    $assets = new AssetController();
-    $users = new UserController();
-
-    $router->get('/api/v1/health', $health);
-    $router->get('/api/v1/auth/csrf', [$csrf, 'token']);
-    $router->post('/api/v1/auth/login', [$auth, 'login']);
-    $router->post('/api/v1/auth/logout', [$auth, 'logout']);
-    $router->post('/api/v1/auth/mfa/enroll', [$mfa, 'enroll']);
-    $router->post('/api/v1/auth/mfa/confirm', [$mfa, 'confirm']);
-    $router->post('/api/v1/auth/mfa/verify', [$mfa, 'verify']);
-
-    $router->get('/api/v1/users', [$users, 'index']);
-    $router->post('/api/v1/users', [$users, 'create']);
-    $router->post('/api/v1/users/{id}/status', [$users, 'updateStatus']);
-    $router->post('/api/v1/users/{id}/roles', [$users, 'assignRoles']);
-
-    $router->get('/api/v1/customers', [$customers, 'index']);
-    $router->get('/api/v1/assets', [$assets, 'index']);
+    $health=new HealthController();$auth=new AuthController();$mfa=new MfaController();$csrf=new CsrfController();
+    $customers=new CustomerController();$assets=new AssetController();$users=new UserController();
+    $router->get('/api/v1/health',$health);
+    $router->get('/api/v1/auth/csrf',[$csrf,'token']);
+    $router->post('/api/v1/auth/login',[$auth,'login']);$router->post('/api/v1/auth/logout',[$auth,'logout']);
+    $router->post('/api/v1/auth/mfa/enroll',[$mfa,'enroll']);$router->post('/api/v1/auth/mfa/confirm',[$mfa,'confirm']);$router->post('/api/v1/auth/mfa/verify',[$mfa,'verify']);
+    $router->get('/api/v1/users',[$users,'index']);$router->post('/api/v1/users',[$users,'create']);
+    $router->post('/api/v1/users/{id}/status',[$users,'updateStatus']);$router->post('/api/v1/users/{id}/roles',[$users,'assignRoles']);
+    $router->get('/api/v1/customers',[$customers,'index']);$router->post('/api/v1/customers',[$customers,'create']);
+    $router->post('/api/v1/customers/{id}',[$customers,'update']);
+    $router->get('/api/v1/customers/{id}/branches',[$customers,'branches']);$router->post('/api/v1/customers/{id}/branches',[$customers,'createBranch']);
+    $router->get('/api/v1/customers/{id}/members',[$customers,'members']);$router->post('/api/v1/customers/{id}/members',[$customers,'assignMember']);
+    $router->post('/api/v1/customers/{id}/members/{user_id}/remove',[$customers,'removeMember']);
+    $router->get('/api/v1/assets',[$assets,'index']);
 };
