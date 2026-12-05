@@ -54,6 +54,19 @@
   </form>
  </div>
 </section>
+<div class="panel" id="customerPanel" style="margin-top:16px">
+  <div class="toolbar"><div><h2>Quản lý khách hàng</h2><div class="hint">Danh sách khách hàng và phạm vi truy cập theo tenant</div></div><button id="reloadCustomers" class="secondary">Tải khách hàng</button></div>
+  <div id="customerAlert" class="alert hidden"></div>
+  <form id="customerForm" class="grid2">
+   <div class="field"><label for="customerCode">Mã khách hàng</label><input id="customerCode" required maxlength="50" placeholder="VD: MSTAR"></div>
+   <div class="field"><label for="customerName">Tên khách hàng</label><input id="customerName" required maxlength="190"></div>
+   <div class="field"><label for="customerContact">Người liên hệ</label><input id="customerContact" maxlength="190"></div>
+   <div class="field"><label for="customerEmail">Email liên hệ</label><input id="customerEmail" type="email" maxlength="190"></div>
+   <div class="field"><label for="customerPhone">Điện thoại</label><input id="customerPhone" maxlength="50"></div>
+   <div class="field" style="align-content:end"><button type="submit">Tạo khách hàng</button></div>
+  </form>
+  <div class="table-wrap"><table><thead><tr><th>Mã / Khách hàng</th><th>Trạng thái</th><th>Chi nhánh</th><th>Thành viên</th><th>Thao tác</th></tr></thead><tbody id="customerRows"><tr><td colspan="5">Đang tải...</td></tr></tbody></table></div>
+ </div>
 <div class="footer">M-Techcare Secure Access · Session-based authentication · MFA required</div>
 </div>
 <script>
@@ -109,7 +122,7 @@ const verifyMfa=async event=>{
  event.preventDefault();
  try{
   const d=await api(mfaMode==='confirm'?'/auth/mfa/confirm':'/auth/mfa/verify','POST',{code:$('otp').value.trim()});
-  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('topActions',true);await loadUsers();
+  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('topActions',true);await loadUsers();await loadCustomers();
  }catch(e){alert('mfaInfo',e.message,'error');}
 };
 const renderUsers=()=>{
@@ -133,7 +146,15 @@ const renderUsers=()=>{
   wrap.append(roleBtn,stateBtn);actions.append(wrap);tr.append(identity,roles,status,last,actions);body.append(tr);
  });
 };
-const loadUsers=async()=>{
+const loadCustomers=async()=>{
+ try{
+  const d=await api('/customers');const rows=$('customerRows');rows.replaceChildren();
+  const items=d.items||[];
+  if(!items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Chưa có khách hàng trong phạm vi được cấp.';tr.append(td);rows.append(tr);return;}
+  items.forEach(c=>{
+   const tr=document.createElement('tr'),identity=document.createElement('td'),strong=document.createElement('strong'),code=document.createElement('div');
+   strong.textContent=c.name;code.className='sub';code.textContent=c.code;identity.append(strong,code);
+   const status=document.createElement('td'),pill=document.createElement('span');pill.className='pill '+c.status;p illFix=0;
  try{const d=await api('/users');users=d.items||[];renderUsers();hideAlert('dashboardAlert');}
  catch(e){alert('dashboardAlert',e.message,'error');}
 };
@@ -162,7 +183,9 @@ $('createForm').addEventListener('submit',async event=>{
   $('createForm').reset();show('createPanel',false);alert('dashboardAlert','Tạo tài khoản thành công. Nhân viên cần đăng ký MFA khi đăng nhập lần đầu.','ok');await loadUsers();
  }catch(e){alert('createAlert',e.message,'error');}
 });
-$('refreshBtn').addEventListener('click',loadUsers);
+$('refreshBtn').addEventListener('click',()=>{loadUsers();loadCustomers();});
+$('reloadCustomers').addEventListener('click',loadCustomers);
+$('customerForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/customers','POST',{code:$('customerCode').value.trim(),name:$('customerName').value.trim(),contact_name:$('customerContact').value.trim(),contact_email:$('customerEmail').value.trim(),contact_phone:$('customerPhone').value.trim()});$('customerForm').reset();alert('customerAlert','Đã tạo khách hàng.','ok');await loadCustomers();}catch(e){alert('customerAlert',e.message,'error');}});
 $('logoutBtn').addEventListener('click',async()=>{
  try{await api('/auth/logout','POST',{});}catch(e){}
  csrf='';users=[];show('dashboard',false);show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
