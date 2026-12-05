@@ -79,3 +79,7 @@ All state-changing browser requests must continue to include the current `X-CSRF
 
 ## Remaining hardening
 This release is an API foundation, not a finished administration UI. Before production, add recovery-code and MFA reset approval workflows, account-wide lockout controls, session inventory/revocation UI, robust migrations, comprehensive integration tests, and an independent security review. The existing bootstrap `is_admin` flag remains a compatibility bypass and should be replaced with an explicit, audited SUPER_ADMIN bootstrap process in a later migration.
+
+## Foundation v0.5 – Administration Console
+
+After deployment, open `/admin.html` over HTTPS and sign in with a platform account. The console supports MFA enrollment/verification, user listing, account creation, role assignment, and account activation/deactivation. See [ADMIN-CONSOLE.md](../docs/secure-access/ADMIN-CONSOLE.md) for the workflow and current limitations. Authorization remains enforced by the API; the browser UI is not a security boundary.
