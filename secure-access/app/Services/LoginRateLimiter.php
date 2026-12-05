@@ -40,7 +40,7 @@ final class LoginRateLimiter
         foreach($this->keys($username,$ip) as $key)$stmt->execute(['key'=>$key]);
     }
     private function keys(string $username,string $ip): array {
-        $normalized=mb_strtolower(trim($username),'UTF-8');
+        $normalized=strtolower(trim($username));
         return [hash('sha256','account-ip|'.$normalized.'|'.$ip),hash('sha256','ip|'.$ip)];
     }
 }
