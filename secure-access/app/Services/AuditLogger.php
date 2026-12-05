@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
-namespace MTechcare\\SecureAccess\\Services;
-use MTechcare\\SecureAccess\\Core\\Database;
+namespace MTechcare\SecureAccess\Services;
+use MTechcare\SecureAccess\Core\Database;
 use Throwable;
 final class AuditLogger
 {
