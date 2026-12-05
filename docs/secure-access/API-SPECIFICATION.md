@@ -47,8 +47,9 @@ Error envelope:
 | POST | /auth/logout | Revoke current portal session |
 | GET | /auth/me | Current user and effective identity |
 | POST | /auth/password/change | Change own password |
-| POST | /auth/mfa/enroll | Begin MFA enrollment |
-| POST | /auth/mfa/confirm | Confirm MFA enrollment |
+| POST | /auth/mfa/enroll | Begin TOTP enrollment (implemented) |
+| POST | /auth/mfa/confirm | Confirm TOTP enrollment and establish session (implemented) |
+| POST | /auth/mfa/verify | Verify TOTP and establish session (implemented) |
 | DELETE | /auth/mfa/devices/{id} | Remove an MFA device, with step-up auth |
 
 ## 3. Customers and branches
@@ -184,3 +185,10 @@ Maintain OpenAPI 3.1 YAML alongside implementation. Every endpoint must have:
 - Audit event.
 - Idempotency behavior where applicable.
 - Negative authorization tests.
+
+
+## 11. Current implementation notes (Foundation v0.2)
+
+The current code implements a pending-authentication state after password verification. Protected session state is created only after TOTP confirmation or verification. TOTP seeds are encrypted at rest using AES-256-GCM with a separately configured `MFA_ENCRYPTION_KEY`; each accepted time-step counter is stored to reject replay. The enrollment response exposes the seed and provisioning URI once to the pending user and must be handled as a secret by the client.
+
+The implementation currently supports one active TOTP device per user. Recovery codes, WebAuthn, MFA reset administration, challenge rate limiting, and CSRF enforcement remain pending. The generic challenge, password-change, and device-removal endpoints listed above are design targets unless explicitly marked implemented.
