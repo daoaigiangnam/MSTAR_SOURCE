@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace MTechcare\SecureAccess\Controllers;
 
-use MTechcare\SecureAccess\Core\Config;
 use MTechcare\SecureAccess\Core\Request;
 use MTechcare\SecureAccess\Core\Response;
 use MTechcare\SecureAccess\Services\AuthService;
@@ -32,12 +31,20 @@ final class AuthController
             Response::json(['success' => false, 'error' => ['code' => 'INVALID_CREDENTIALS', 'message' => 'Invalid credentials.']], 401);
         }
 
+        // Do not establish an authenticated user session until MFA has been verified.
         session_regenerate_id(true);
-        $_SESSION['user_id'] = (int) $user['id'];
-        $_SESSION['authenticated_at'] = time();
-        $_SESSION['last_activity'] = time();
+        $_SESSION = [
+            'pending_user_id' => (int) $user['id'],
+            'pending_auth_at' => time(),
+        ];
 
-        Response::json(['success' => true, 'data' => ['user' => $user, 'mfa_required' => true, 'message' => 'Primary authentication passed. Complete MFA before accessing protected resources.']], 200);
+        Response::json([
+            'success' => true,
+            'data' => [
+                'mfa_required' => true,
+                'message' => 'Primary authentication passed. Complete MFA before accessing protected resources.'
+            ]
+        ]);
     }
 
     public function logout(): never
