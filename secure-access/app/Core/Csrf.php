@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace MTechcare\\SecureAccess\\Core;
+namespace MTechcare\SecureAccess\Core;
 final class Csrf
 {
     public static function token(): string {
