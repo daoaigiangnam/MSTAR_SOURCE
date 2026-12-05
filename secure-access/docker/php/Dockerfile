@@ -7,11 +7,11 @@ RUN docker-php-ext-install pdo_mysql opcache \
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/app
-COPY composer.json ./
-RUN composer install --no-dev --no-interaction --prefer-dist --no-progress
 COPY . .
-RUN composer dump-autoload --no-dev --optimize
-RUN chown -R app:app /var/www/app
+COPY docker/php/security.ini /usr/local/etc/php/conf.d/zz-security.ini
+RUN composer install --no-dev --no-interaction --prefer-dist --no-progress \
+    && composer dump-autoload --no-dev --optimize \
+    && chown -R app:app /var/www/app
 
 USER app
 EXPOSE 9000
