@@ -27,7 +27,7 @@ final class CustomerController
     {
         Csrf::enforce($request);$actor=AccessControl::requirePermission('customers.manage');$in=$request->input();
         $code=strtoupper(trim((string)($in['code']??'')));$name=trim((string)($in['name']??''));$cn=trim((string)($in['contact_name']??''));$email=trim((string)($in['contact_email']??''));$phone=trim((string)($in['contact_phone']??''));
-        if(!preg_match('/^[A-Z0-9_-]{2,50}$/',$code)||$name===''||mb_strlen($name)>190||mb_strlen($cn)>190||mb_strlen($phone)>50||($email!==''&&(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>190))) Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Customer code, name or contact information is invalid.']],422);
+        if(!preg_match('/^[A-Z0-9_-]{2,50}$/',$code)||$name===''||self::length($name)>190||self::length($cn)>190||self::length($phone)>50||($email!==''&&(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>190))) Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Customer code, name or contact information is invalid.']],422);
         try{$pdo=Database::connection();$s=$pdo->prepare("INSERT INTO customers(code,name,contact_name,contact_email,contact_phone,status) VALUES(:code,:name,:cn,:email,:phone,'active')");$s->execute(['code'=>$code,'name'=>$name,'cn'=>$cn?:null,'email'=>$email?:null,'phone'=>$phone?:null]);$id=(int)$pdo->lastInsertId();(new AuditLogger())->record($actor,'customers.created','success',$request->ip(),(string)$id);Response::json(['success'=>true,'data'=>['id'=>$id]],201);}
         catch(Throwable $e){if($e instanceof \PDOException&&$e->getCode()==='23000')Response::json(['success'=>false,'error'=>['code'=>'CUSTOMER_CONFLICT','message'=>'Customer code already exists.']],409);error_log('Customer create failed: '.$e->getMessage());Response::json(['success'=>false,'error'=>['code'=>'SERVICE_UNAVAILABLE','message'=>'Unable to create customer.']],503);}
     }
@@ -36,7 +36,7 @@ final class CustomerController
     {
         Csrf::enforce($request);$actor=AccessControl::requirePermission('customers.manage');$id=filter_var($params['id']??null,FILTER_VALIDATE_INT);$in=$request->input();
         $name=trim((string)($in['name']??''));$status=(string)($in['status']??'active');$cn=trim((string)($in['contact_name']??''));$email=trim((string)($in['contact_email']??''));$phone=trim((string)($in['contact_phone']??''));
-        if(!$id||$name===''||mb_strlen($name)>190||!in_array($status,['active','inactive','suspended'],true)||mb_strlen($cn)>190||mb_strlen($phone)>50||($email!==''&&(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>190)))Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Customer details are invalid.']],422);
+        if(!$id||$name===''||self::length($name)>190||!in_array($status,['active','inactive','suspended'],true)||self::length($cn)>190||self::length($phone)>50||($email!==''&&(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>190)))Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Customer details are invalid.']],422);
         $pdo=Database::connection();$s=$pdo->prepare('UPDATE customers SET name=:name,contact_name=:cn,contact_email=:email,contact_phone=:phone,status=:status WHERE id=:id');$s->execute(['name'=>$name,'cn'=>$cn?:null,'email'=>$email?:null,'phone'=>$phone?:null,'status'=>$status,'id'=>$id]);
         if($s->rowCount()===0){$c=$pdo->prepare('SELECT id FROM customers WHERE id=:id');$c->execute(['id'=>$id]);if(!$c->fetchColumn())Response::notFound();}
         (new AuditLogger())->record($actor,'customers.updated.'.$status,'success',$request->ip(),(string)$id);Response::json(['success'=>true,'data'=>['id'=>(int)$id,'status'=>$status]]);
@@ -51,7 +51,7 @@ final class CustomerController
     public function createBranch(Request $request,array $params): never
     {
         Csrf::enforce($request);$actor=AccessControl::requirePermission('customers.manage');$cid=filter_var($params['id']??null,FILTER_VALIDATE_INT);$in=$request->input();$name=trim((string)($in['name']??''));$address=trim((string)($in['address']??''));
-        if(!$cid||$name===''||mb_strlen($name)>190||mb_strlen($address)>500)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Branch name or address is invalid.']],422);
+        if(!$cid||$name===''||self::length($name)>190||self::length($address)>500)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Branch name or address is invalid.']],422);
         try{$pdo=Database::connection();$c=$pdo->prepare("SELECT id FROM customers WHERE id=:id AND status='active'");$c->execute(['id'=>$cid]);if(!$c->fetchColumn())Response::notFound();$s=$pdo->prepare("INSERT INTO customer_branches(customer_id,name,address,status) VALUES(:cid,:name,:address,'active')");$s->execute(['cid'=>$cid,'name'=>$name,'address'=>$address?:null]);$id=(int)$pdo->lastInsertId();(new AuditLogger())->record($actor,'customer_branches.created','success',$request->ip(),(string)$id);Response::json(['success'=>true,'data'=>['id'=>$id,'customer_id'=>(int)$cid]],201);}
         catch(Throwable $e){if($e instanceof \PDOException&&$e->getCode()==='23000')Response::json(['success'=>false,'error'=>['code'=>'BRANCH_CONFLICT','message'=>'Branch name already exists for this customer.']],409);error_log('Branch create failed: '.$e->getMessage());Response::json(['success'=>false,'error'=>['code'=>'SERVICE_UNAVAILABLE','message'=>'Unable to create branch.']],503);}
     }
@@ -73,5 +73,9 @@ final class CustomerController
     {
         Csrf::enforce($request);$actor=AccessControl::requirePermission('users.manage');$cid=filter_var($params['id']??null,FILTER_VALIDATE_INT);$uid=filter_var($params['user_id']??null,FILTER_VALIDATE_INT);if(!$cid||!$uid)Response::notFound();
         $s=Database::connection()->prepare('DELETE FROM customer_members WHERE customer_id=:cid AND user_id=:uid');$s->execute(['cid'=>$cid,'uid'=>$uid]);(new AuditLogger())->record($actor,'customer_members.removed','success',$request->ip(),$cid.':'.$uid);Response::json(['success'=>true,'data'=>['removed'=>$s->rowCount()===1]]);
+    }
+    private static function length(string $value): int
+    {
+        return preg_match_all('/./us', $value, $matches) ?: 0;
     }
 }
