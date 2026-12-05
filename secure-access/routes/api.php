@@ -1,18 +1,15 @@
 <?php
 declare(strict_types=1);
-
+use MTechcare\SecureAccess\Controllers\AssetController;
 use MTechcare\SecureAccess\Controllers\AuthController;
 use MTechcare\SecureAccess\Controllers\CustomerController;
 use MTechcare\SecureAccess\Controllers\HealthController;
 use MTechcare\SecureAccess\Core\Router;
-
 return static function (Router $router): void {
-    $health = new HealthController();
-    $auth = new AuthController();
-    $customers = new CustomerController();
-
-    $router->get('/api/v1/health', $health);
-    $router->post('/api/v1/auth/login', [$auth, 'login']);
-    $router->post('/api/v1/auth/logout', [$auth, 'logout']);
-    $router->get('/api/v1/customers', [$customers, 'index']);
+    $health=new HealthController(); $auth=new AuthController(); $customers=new CustomerController(); $assets=new AssetController();
+    $router->get('/api/v1/health',$health);
+    $router->post('/api/v1/auth/login',[$auth,'login']);
+    $router->post('/api/v1/auth/logout',[$auth,'logout']);
+    $router->get('/api/v1/customers',[$customers,'index']);
+    $router->get('/api/v1/assets',[$assets,'index']);
 };
