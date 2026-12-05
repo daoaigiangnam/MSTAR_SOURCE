@@ -1,4 +1,4 @@
-# M-Techcare Secure Access – Foundation v0.2
+# M-Techcare Secure Access – Foundation v0.3
 
 ## Requirements
 - Docker Engine and Docker Compose plugin.
@@ -44,7 +44,15 @@ VALUES ('platform-admin','admin@example.invalid','Platform Administrator','PASTE
 ```
 Never commit real credentials.
 
-## Login security and CSRF\n\nBefore browser-based POST requests, call `GET /api/v1/auth/csrf` and send the returned `csrf_token` in the `X-CSRF-Token` header. The login response rotates the session and returns a fresh CSRF token; use that token for MFA enrollment/verification. Successful MFA promotion also rotates the session and returns another token for subsequent state-changing requests. Login, logout, MFA enrollment, MFA confirmation, and MFA verification reject missing or invalid CSRF tokens.\n\nFailed password attempts are throttled by a hash of username+source IP and by source IP. The default policy is 5 failures in 15 minutes, followed by a 15-minute block. MFA enrollment and verification use separate throttling scopes. The application records authentication outcomes in `audit_logs`; audit records contain action/result and account ID or a one-way username hash, never passwords, OTP values, or MFA seeds. The source IP is taken from `REMOTE_ADDR`; forwarded headers are deliberately not trusted until a trusted-proxy configuration exists.\n\nFor an existing MySQL volume, apply the new migration manually: `docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/003_login_security.sql`. For a new volume, the migration is loaded by the MySQL initialization mount.\n\n## Implemented foundation
+## Login security and CSRF
+
+Before browser-based POST requests, call `GET /api/v1/auth/csrf` and send the returned `csrf_token` in the `X-CSRF-Token` header. The login response rotates the session and returns a fresh CSRF token; use that token for MFA enrollment/verification. Successful MFA promotion also rotates the session and returns another token for subsequent state-changing requests. Login, logout, MFA enrollment, MFA confirmation, and MFA verification reject missing or invalid CSRF tokens.
+
+Failed password attempts are throttled by a hash of username+source IP and by source IP. The default policy is 5 failures in 15 minutes, followed by a 15-minute block. MFA enrollment and verification use separate throttling scopes. The application records authentication outcomes in `audit_logs`; audit records contain action/result and account ID or a one-way username hash, never passwords, OTP values, or MFA seeds. The source IP is taken from `REMOTE_ADDR`; forwarded headers are deliberately not trusted until a trusted-proxy configuration exists.
+
+For an existing MySQL volume, apply the new migration manually: `docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/003_login_security.sql`. For a new volume, the migration is loaded by the MySQL initialization mount.
+
+## Implemented foundation
 PHP bootstrap, PDO connection, router, primary password verification, pending MFA state, TOTP enrollment/confirmation/verification, AES-256-GCM MFA-secret encryption, one-time TOTP counter check, login/MFA throttling, session-bound CSRF enforcement, authentication audit events, initial MySQL schema, and Docker topology.
 
 ## Still not production-ready
