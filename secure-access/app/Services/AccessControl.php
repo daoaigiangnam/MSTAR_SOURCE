@@ -72,9 +72,12 @@ final class AccessControl
     public static function isSuperAdmin(int $userId): bool
     {
         $stmt = Database::connection()->prepare(
-            "SELECT 1 FROM user_roles ur
-             INNER JOIN roles r ON r.id = ur.role_id
-             WHERE ur.user_id = :user_id AND r.code = 'SUPER_ADMIN' LIMIT 1"
+            "SELECT 1
+             FROM users u
+             LEFT JOIN user_roles ur ON ur.user_id = u.id
+             LEFT JOIN roles r ON r.id = ur.role_id AND r.code = 'SUPER_ADMIN'
+             WHERE u.id = :user_id AND (u.is_admin = TRUE OR r.id IS NOT NULL)
+             LIMIT 1"
         );
         $stmt->execute(['user_id' => $userId]);
         return (bool) $stmt->fetchColumn();
