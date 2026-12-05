@@ -83,3 +83,33 @@ This release is an API foundation, not a finished administration UI. Before prod
 ## Foundation v0.5 – Administration Console
 
 After deployment, open `/admin.html` over HTTPS and sign in with a platform account. The console supports MFA enrollment/verification, user listing, account creation, role assignment, and account activation/deactivation. See [ADMIN-CONSOLE.md](../docs/secure-access/ADMIN-CONSOLE.md) for the workflow and current limitations. Authorization remains enforced by the API; the browser UI is not a security boundary.
+
+
+## Foundation v0.6 – Customer and Tenant Management
+
+Apply migration 005 to an existing database after taking a verified backup:
+
+```bash
+docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/005_customer_tenant.sql
+```
+
+Before applying migration 005 to a database with existing branch records, check for duplicate branch names within a customer because the migration adds a unique key:
+
+```sql
+SELECT customer_id, name, COUNT(*) AS duplicates
+FROM customer_branches
+GROUP BY customer_id, name
+HAVING COUNT(*) > 1;
+```
+
+Resolve any duplicates before migration. The migration adds customer contact fields, a customer-member lookup index, and unique branch names per customer. Existing customer memberships are preserved. It deliberately does not automatically assign users to every customer.
+
+Tenant scope:
+- SUPER_ADMIN and IT_ADMIN have platform-wide customer and asset visibility.
+- IT_SYSTEM, IT_HELPDESK and ONSITE see only active customers assigned in `customer_members`.
+- Customer-specific branch/member reads and asset lists are scoped on the server. Customer IDs submitted by a browser do not grant access.
+- Customer create/update and branch creation require `customers.manage`; user assignment/removal requires `users.manage`.
+
+New endpoints and request examples are documented in [API-SPECIFICATION.md](API-SPECIFICATION.md). The administration page now includes a basic customer creation/list panel. Branch and membership assignment are available through the API; a richer workflow UI is still pending.
+
+This release adds the tenant-scope foundation but is not a complete production-ready multi-tenant product. Before production, add integration tests against MySQL, branch update/deactivation workflows, customer deletion/retention policy, tenant-scoped audit querying, session inventory, gateway services, and an independent security review.
