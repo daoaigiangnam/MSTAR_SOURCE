@@ -1,4 +1,4 @@
-# M-Techcare Secure Access – Foundation v0.3
+# M-Techcare Secure Access – Foundation v0.4
 
 ## Requirements
 - Docker Engine and Docker Compose plugin.
@@ -57,3 +57,25 @@ PHP bootstrap, PDO connection, router, primary password verification, pending MF
 
 ## Still not production-ready
 Account-wide administrative lockout workflow, recovery codes, WebAuthn, admin MFA reset workflow, robust migration runner, full IAM/ABAC and tenant-safe CRUD, Vault/key custody and rotation, Gateway services, monitoring, security review, and penetration testing remain outstanding. Do not connect customer production systems or store real customer credentials yet.
+
+## Foundation v0.4 – User management and RBAC
+
+Apply the additive migration on an existing database:
+```bash
+docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/004_user_rbac.sql
+```
+For a new database volume, the migration is included in the MySQL initialization directory.
+
+The API requires an authenticated session with completed MFA. Administrative endpoints additionally require the `users.read` or `users.manage` permission (the legacy `is_admin=1` bootstrap administrator is treated as a platform administrator).
+
+- `GET /api/v1/users` – list up to 500 users and role codes.
+- `POST /api/v1/users` – create a user; JSON fields: `username`, `email`, `full_name`, `password` (minimum 14 characters), `roles` (array of role codes).
+- `POST /api/v1/users/{id}/status` – set `status` to `active`, `locked`, or `disabled`. Disabling/locking the caller and disabling the last active SUPER_ADMIN are blocked. Active MFA devices are revoked and active access sessions are marked revoked when an account is not active.
+- `POST /api/v1/users/{id}/roles` – replace role assignments. Only a user with the SUPER_ADMIN role can grant that role.
+
+Role grants are seeded least-privilege defaults for SUPER_ADMIN, IT_ADMIN, IT_SYSTEM, IT_HELPDESK, and ONSITE. Permission checks query the database on each request so role/status changes take effect without waiting for session expiry. Role and account status changes are written to the audit log.
+
+All state-changing browser requests must continue to include the current `X-CSRF-Token` header. The API does not expose password hashes, MFA secrets, or session identifiers.
+
+## Remaining hardening
+This release is an API foundation, not a finished administration UI. Before production, add recovery-code and MFA reset approval workflows, account-wide lockout controls, session inventory/revocation UI, robust migrations, comprehensive integration tests, and an independent security review. The existing bootstrap `is_admin` flag remains a compatibility bypass and should be replaced with an explicit, audited SUPER_ADMIN bootstrap process in a later migration.
