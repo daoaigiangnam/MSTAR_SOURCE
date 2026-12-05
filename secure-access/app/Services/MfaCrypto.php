@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
-namespace MTechcare\\SecureAccess\\Services;
-use MTechcare\\SecureAccess\\Core\\Config;
+namespace MTechcare\SecureAccess\Services;
+use MTechcare\SecureAccess\Core\Config;
 use RuntimeException;
 final class MfaCrypto
 {
