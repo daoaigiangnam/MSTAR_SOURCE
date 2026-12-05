@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
-namespace MTechcare\\SecureAccess\\Controllers;
-use MTechcare\\SecureAccess\\Core\\Csrf;
-use MTechcare\\SecureAccess\\Core\\Request;
-use MTechcare\\SecureAccess\\Core\\Response;
-use MTechcare\\SecureAccess\\Services\\AuditLogger;
-use MTechcare\\SecureAccess\\Services\\AuthService;
-use MTechcare\\SecureAccess\\Services\\LoginRateLimiter;
+namespace MTechcare\SecureAccess\Controllers;
+use MTechcare\SecureAccess\Core\Csrf;
+use MTechcare\SecureAccess\Core\Request;
+use MTechcare\SecureAccess\Core\Response;
+use MTechcare\SecureAccess\Services\AuditLogger;
+use MTechcare\SecureAccess\Services\AuthService;
+use MTechcare\SecureAccess\Services\LoginRateLimiter;
 use Throwable;
 final class AuthController
 {
