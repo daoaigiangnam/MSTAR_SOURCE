@@ -556,6 +556,16 @@ Quyền được kiểm tra theo Tenant, khách hàng, tổ chức, địa đi�
 - Kiểm thử bảo mật trước khi phát hành.
 - Kiểm soát quyền của nhân viên nội bộ và nhà cung cấp.
 
+## Đặc tả chi tiết dành cho đội Dev
+
+Bộ tài liệu chi tiết hơn về entity, field, validation, state machine, API, screen, background job, permission và test case:
+
+**[M-Tech Care 2.0 – Developer-Ready Specification](../mtech-care-2.0-dev-spec/README.md)**
+
+Đây là đặc tả logic tham chiếu; chưa phải quyết định công nghệ hoặc baseline phát triển đã phê duyệt.
+
+---
+
 ## Bộ đặc tả nghiệp vụ tổng thể
 
 Đề án BOD mô tả tầm nhìn và giá trị sản phẩm. Để đi sâu vào nghiệp vụ, xem bộ tài liệu định nghĩa actor, đối tượng dữ liệu, quy trình, trạng thái, business rules, phân quyền và tiêu chí nghiệm thu:
