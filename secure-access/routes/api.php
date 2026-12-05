@@ -25,4 +25,10 @@ return static function (Router $router): void {
     $router->get('/api/v1/customers/{id}/members',[$customers,'members']);$router->post('/api/v1/customers/{id}/members',[$customers,'assignMember']);
     $router->post('/api/v1/customers/{id}/members/{user_id}/remove',[$customers,'removeMember']);
     $router->get('/api/v1/assets',[$assets,'index']);
+    $router->get('/api/v1/asset-types',[$assets,'types']);
+    $router->post('/api/v1/assets',[$assets,'create']);
+    $router->get('/api/v1/assets/{id}',[$assets,'show']);
+    $router->post('/api/v1/assets/{id}',[$assets,'update']);
+    $router->post('/api/v1/assets/{id}/endpoints',[$assets,'addEndpoint']);
+    $router->post('/api/v1/assets/{id}/endpoints/{endpoint_id}/remove',[$assets,'removeEndpoint']);
 };
