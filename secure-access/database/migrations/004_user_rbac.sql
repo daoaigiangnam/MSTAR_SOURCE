@@ -37,3 +37,10 @@ INSERT IGNORE INTO role_permissions (role_id, permission_id)
 SELECT r.id, p.id FROM roles r JOIN permissions p
 WHERE r.code = 'ONSITE'
   AND p.code IN ('customers.read','assets.read','access.request');
+
+-- Preserve the existing bootstrap-admin path while making SUPER_ADMIN grants explicit.
+INSERT IGNORE INTO user_roles (user_id, role_id)
+SELECT u.id, r.id
+FROM users u
+JOIN roles r ON r.code = 'SUPER_ADMIN'
+WHERE u.is_admin = TRUE;
