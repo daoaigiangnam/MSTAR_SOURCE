@@ -113,3 +113,6 @@ Tenant scope:
 New endpoints and request examples are documented in [API-SPECIFICATION.md](API-SPECIFICATION.md). The administration page now includes a basic customer creation/list panel. Branch and membership assignment are available through the API; a richer workflow UI is still pending.
 
 This release adds the tenant-scope foundation but is not a complete production-ready multi-tenant product. Before production, add integration tests against MySQL, branch update/deactivation workflows, customer deletion/retention policy, tenant-scoped audit querying, session inventory, gateway services, and an independent security review.
+
+
+Runtime note: the v0.6 customer controller validates UTF-8 text lengths without requiring the optional PHP `mbstring` extension; the current PHP-FPM image installs `pdo_mysql` and `opcache`.
