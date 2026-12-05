@@ -54,7 +54,7 @@
   </form>
  </div>
 </section>
-<div class="panel" id="customerPanel" style="margin-top:16px">
+<div class="panel hidden" id="customerPanel" style="margin-top:16px">
   <div class="toolbar"><div><h2>Quản lý khách hàng</h2><div class="hint">Danh sách khách hàng và phạm vi truy cập theo tenant</div></div><button id="reloadCustomers" class="secondary">Tải khách hàng</button></div>
   <div id="customerAlert" class="alert hidden"></div>
   <form id="customerForm" class="grid2">
@@ -122,7 +122,7 @@ const verifyMfa=async event=>{
  event.preventDefault();
  try{
   const d=await api(mfaMode==='confirm'?'/auth/mfa/confirm':'/auth/mfa/verify','POST',{code:$('otp').value.trim()});
-  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('topActions',true);await loadUsers();await loadCustomers();
+  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('customerPanel',true);show('topActions',true);await loadUsers();await loadCustomers();
  }catch(e){alert('mfaInfo',e.message,'error');}
 };
 const renderUsers=()=>{
@@ -195,7 +195,7 @@ $('reloadCustomers').addEventListener('click',loadCustomers);
 $('customerForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/customers','POST',{code:$('customerCode').value.trim(),name:$('customerName').value.trim(),contact_name:$('customerContact').value.trim(),contact_email:$('customerEmail').value.trim(),contact_phone:$('customerPhone').value.trim()});$('customerForm').reset();alert('customerAlert','Đã tạo khách hàng.','ok');await loadCustomers();}catch(e){alert('customerAlert',e.message,'error');}});
 $('logoutBtn').addEventListener('click',async()=>{
  try{await api('/auth/logout','POST',{});}catch(e){}
- csrf='';users=[];show('dashboard',false);show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
+ csrf='';users=[];show('dashboard',false);show('customerPanel',false);show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
 });
 })();
 </script>
