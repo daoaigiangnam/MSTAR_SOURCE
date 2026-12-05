@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>M-Techcare Secure Access · Administration</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f3f6fb;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;font-weight:650;background:#173f78;color:white}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e8eef7;color:#1d3558}.danger{background:#a52d3a}.muted{color:#66748a}.shell{max-width:1180px;margin:auto;padding:28px 20px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:#173f78;color:white;display:grid;place-items:center;font-weight:800}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;margin:3px 0 0;color:#66748a}.panel{background:white;border:1px solid #e3e9f2;border-radius:16px;padding:22px;box-shadow:0 8px 28px #15294a0a}.auth{max-width:470px;margin:7vh auto}.hidden{display:none!important}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;font-weight:650;color:#45536a}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #d8e0eb;border-radius:9px;background:white;color:#172033}.field input:focus,.field select:focus{outline:2px solid #a9c8f4;border-color:#4c83c7}.hint{font-size:12px;color:#66748a;line-height:1.55}.alert{padding:11px 13px;border-radius:9px;background:#fff4e5;color:#83520c;font-size:13px;margin:12px 0}.alert.error{background:#fff0f0;color:#9d2633}.alert.ok{background:#eaf7ef;color:#17633b}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.toolbar h2{margin:0;font-size:19px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.stat{padding:12px 15px;background:#f5f8fc;border-radius:11px;min-width:120px}.stat strong{display:block;font-size:22px}.stat span{font-size:12px;color:#66748a}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f5;font-size:13px;vertical-align:middle}th{color:#647187;font-size:11px;text-transform:uppercase;letter-spacing:.05em}td strong{display:block}.sub{font-size:11px;color:#78869a;margin-top:3px}.pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#edf2f8;color:#40536c;font-size:11px;font-weight:700}.pill.active{background:#e8f7ed;color:#16703e}.pill.locked,.pill.disabled{background:#fff0f0;color:#a02b39}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:11px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.rolelist{display:flex;gap:8px;flex-wrap:wrap}.rolelist label{font-size:12px;background:#f3f6fa;border-radius:8px;padding:8px 10px}.rolelist input{margin-right:5px}.secret{word-break:break-all;background:#f4f7fb;border-radius:9px;padding:12px;font:12px ui-monospace,monospace}.footer{font-size:11px;color:#8a96a8;text-align:center;margin:22px 0}@media(max-width:720px){.shell{padding:18px 12px}.panel{padding:16px}.grid2{grid-template-columns:1fr}.top{align-items:flex-start}.top .actions{justify-content:flex-end}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="mark">M</div><div><h1>M-Techcare Secure Access</h1><p>Administration Console · Foundation v0.5</p></div></div>
+ <div id="topActions" class="actions hidden"><button class="secondary" id="refreshBtn">Làm mới</button><button class="secondary" id="logoutBtn">Đăng xuất</button></div>
+</header>
+<section id="loginPanel" class="panel auth">
+ <h2 style="margin:0 0 5px">Đăng nhập quản trị</h2><p class="muted" style="font-size:13px;margin:0 0 18px">Xác thực mật khẩu và MFA để truy cập bảng điều khiển.</p>
+ <div id="loginAlert" class="alert hidden"></div>
+ <form id="loginForm">
+  <div class="field"><label for="username">Tài khoản hoặc email</label><input id="username" autocomplete="username" required maxlength="190"></div>
+  <div class="field"><label for="password">Mật khẩu</label><input id="password" type="password" autocomplete="current-password" required></div>
+  <button type="submit" style="width:100%">Tiếp tục</button>
+ </form>
+ <form id="mfaForm" class="hidden">
+  <div id="mfaInfo" class="alert"></div>
+  <div id="enrollSecret" class="hidden"><p class="hint">Nhập khóa này vào ứng dụng Authenticator (Google/Microsoft Authenticator), sau đó nhập mã 6 số bên dưới.</p><div id="secretValue" class="secret"></div></div>
+  <div class="field"><label for="otp">Mã xác thực 6 chữ số</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required></div>
+  <button type="submit" style="width:100%">Xác nhận MFA</button>
+  <button type="button" id="backLogin" class="secondary" style="width:100%;margin-top:8px">Quay lại</button>
+ </form>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="panel">
+  <div class="toolbar"><div><h2>Quản lý nhân viên</h2><div class="hint">Tài khoản nội bộ và vai trò truy cập nền tảng</div></div><button id="showCreate">+ Tạo nhân viên</button></div>
+  <div class="stats"><div class="stat"><strong id="totalUsers">0</strong><span>Tổng tài khoản</span></div><div class="stat"><strong id="activeUsers">0</strong><span>Đang hoạt động</span></div><div class="stat"><strong id="disabledUsers">0</strong><span>Khóa / vô hiệu hóa</span></div></div>
+  <div id="dashboardAlert" class="alert hidden"></div>
+  <div class="table-wrap"><table><thead><tr><th>Nhân viên</th><th>Vai trò</th><th>Trạng thái</th><th>Đăng nhập gần nhất</th><th>Thao tác</th></tr></thead><tbody id="userRows"><tr><td colspan="5">Đang tải...</td></tr></tbody></table></div>
+ </div>
+ <div id="createPanel" class="panel hidden" style="margin-top:16px">
+  <div class="toolbar"><h2>Tạo tài khoản nhân viên</h2><button class="secondary" id="hideCreate">Đóng</button></div>
+  <form id="createForm">
+   <div class="grid2">
+    <div class="field"><label for="newUsername">Username</label><input id="newUsername" required maxlength="100"></div>
+    <div class="field"><label for="newEmail">Email</label><input id="newEmail" type="email" required maxlength="190"></div>
+    <div class="field"><label for="newFullName">Họ và tên</label><input id="newFullName" required maxlength="190"></div>
+    <div class="field"><label for="newPassword">Mật khẩu khởi tạo (tối thiểu 14 ký tự)</label><input id="newPassword" type="password" minlength="14" required autocomplete="new-password"></div>
+   </div>
+   <div class="field"><label>Vai trò</label><div class="rolelist" id="newRoles"></div></div>
+   <div class="hint">Người dùng mới cần tự đăng nhập và thiết lập MFA trong lần đầu.</div>
+   <div id="createAlert" class="alert hidden"></div><button type="submit">Tạo tài khoản</button>
+  </form>
+ </div>
+</section>
+<div class="footer">M-Techcare Secure Access · Session-based authentication · MFA required</div>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const roleCodes = ['IT_ADMIN','IT_SYSTEM','IT_HELPDESK','ONSITE','SUPER_ADMIN'];
+let csrf = '';
+let users = [];
+let mfaMode = 'verify';
+let pending = false;
+const api = async (path, method='GET', body=null) => {
+ const options={method,credentials:'same-origin',headers:{'Accept':'application/json'}};
+ if(body!==null){options.headers['Content-Type']='application/json';options.headers['X-CSRF-Token']=csrf;options.body=JSON.stringify(body);}
+ const response=await fetch('/api/v1'+path,options);
+ const payload=await response.json().catch(()=>({success:false,error:{message:'Phản hồi máy chủ không hợp lệ.'}}));
+ if(!response.ok||payload.success===false) throw new Error(payload.error?.message||'Yêu cầu không thành công.');
+ return payload.data||{};
+};
+const show=(id,visible)=>$(id).classList.toggle('hidden',!visible);
+const alert=(id,message,type='')=>{const el=$(id);el.textContent=message;el.className='alert'+(type?' '+type:'');show(id,true);};
+const hideAlert=id=>show(id,false);
+const setCsrf=async()=>{const d=await api('/auth/csrf');csrf=d.csrf_token;};
+const roleChecks=(container,name,selected=[])=>{
+ $(container).replaceChildren();
+ roleCodes.forEach(code=>{
+  const label=document.createElement('label');const input=document.createElement('input');
+  input.type='checkbox';input.name=name;input.value=code;input.checked=selected.includes(code);
+  label.append(input,document.createTextNode(code));$(container).append(label);
+ });
+};
+const selectedRoles=(container)=>Array.from($(container).querySelectorAll('input:checked')).map(x=>x.value);
+const login=async event=>{
+ event.preventDefault();hideAlert('loginAlert');
+ try{
+  await setCsrf();
+  const d=await api('/auth/login','POST',{username:$('username').value.trim(),password:$('password').value});
+  csrf=d.csrf_token;pending=true;
+  try{
+   const enrollment=await api('/auth/mfa/enroll','POST',{});
+   csrf=enrollment.csrf_token||csrf;mfaMode='confirm';show('enrollSecret',true);
+   $('secretValue').textContent=enrollment.secret;
+   alert('mfaInfo','Đây là lần thiết lập MFA đầu tiên. Hãy lưu khóa vào Authenticator và nhập mã hiện tại.','');
+  }catch(e){
+   if(!e.message.toLowerCase().includes('already enrolled')) throw e;
+   mfaMode='verify';show('enrollSecret',false);
+   $('mfaInfo').textContent='Nhập mã 6 chữ số từ ứng dụng Authenticator của bạn.';
+  }
+  show('loginForm',false);show('mfaForm',true);$('otp').focus();
+ }catch(e){alert('loginAlert',e.message,'error');}
+};
+const verifyMfa=async event=>{
+ event.preventDefault();
+ try{
+  const d=await api(mfaMode==='confirm'?'/auth/mfa/confirm':'/auth/mfa/verify','POST',{code:$('otp').value.trim()});
+  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('topActions',true);await loadUsers();
+ }catch(e){alert('mfaInfo',e.message,'error');}
+};
+const renderUsers=()=>{
+ $('totalUsers').textContent=users.length;
+ $('activeUsers').textContent=users.filter(u=>u.status==='active').length;
+ $('disabledUsers').textContent=users.filter(u=>u.status!=='active').length;
+ const body=$('userRows');body.replaceChildren();
+ if(!users.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Chưa có tài khoản.';tr.append(td);body.append(tr);return;}
+ users.forEach(user=>{
+  const tr=document.createElement('tr');
+  const identity=document.createElement('td'),name=document.createElement('strong'),email=document.createElement('div'),username=document.createElement('div');
+  name.textContent=user.full_name;email.className='sub';email.textContent=user.email;username.className='sub';username.textContent='@'+user.username;identity.append(name,email,username);
+  const roles=document.createElement('td');(user.role_codes||'').split(',').filter(Boolean).forEach(code=>{const pill=document.createElement('span');pill.className='pill';pill.style.margin='2px';pill.textContent=code;roles.append(pill);});
+  if(!roles.childNodes.length)roles.textContent='Chưa gán';
+  const status=document.createElement('td'),badge=document.createElement('span');badge.className='pill '+user.status;badge.textContent=user.status;status.append(badge);
+  const last=document.createElement('td');last.textContent=user.last_login_at||'Chưa đăng nhập';
+  const actions=document.createElement('td'),wrap=document.createElement('div');wrap.className='actions';
+  const roleBtn=document.createElement('button');roleBtn.className='secondary';roleBtn.textContent='Vai trò';roleBtn.addEventListener('click',()=>editRoles(user));
+  const stateBtn=document.createElement('button');stateBtn.className=user.status==='active'?'danger':'secondary';stateBtn.textContent=user.status==='active'?'Vô hiệu hóa':'Kích hoạt';
+  stateBtn.addEventListener('click',()=>changeStatus(user,user.status==='active'?'disabled':'active'));
+  wrap.append(roleBtn,stateBtn);actions.append(wrap);tr.append(identity,roles,status,last,actions);body.append(tr);
+ });
+};
+const loadUsers=async()=>{
+ try{const d=await api('/users');users=d.items||[];renderUsers();hideAlert('dashboardAlert');}
+ catch(e){alert('dashboardAlert',e.message,'error');}
+};
+const editRoles=async user=>{
+ const current=(user.role_codes||'').split(',').filter(Boolean);
+ const promptText='Nhập vai trò, phân cách bằng dấu phẩy.\n'+roleCodes.join(', ')+'\n\nHiện tại: '+current.join(', ');
+ const value=window.prompt(promptText,current.join(', '));if(value===null)return;
+ const roles=value.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);
+ try{await api('/users/'+encodeURIComponent(user.id)+'/roles','POST',{roles});alert('dashboardAlert','Đã cập nhật vai trò cho '+user.full_name+'.','ok');await loadUsers();}
+ catch(e){alert('dashboardAlert',e.message,'error');}
+};
+const changeStatus=async(user,status)=>{
+ if(!window.confirm((status==='active'?'Kích hoạt':'Vô hiệu hóa')+' tài khoản '+user.username+'?'))return;
+ try{await api('/users/'+encodeURIComponent(user.id)+'/status','POST',{status});alert('dashboardAlert','Đã cập nhật trạng thái tài khoản.','ok');await loadUsers();}
+ catch(e){alert('dashboardAlert',e.message,'error');}
+};
+$('loginForm').addEventListener('submit',login);
+$('mfaForm').addEventListener('submit',verifyMfa);
+$('backLogin').addEventListener('click',()=>{show('mfaForm',false);show('loginForm',true);$('password').value='';});
+$('showCreate').addEventListener('click',()=>{roleChecks('newRoles','roles',['IT_HELPDESK']);show('createPanel',true);});
+$('hideCreate').addEventListener('click',()=>show('createPanel',false));
+$('createForm').addEventListener('submit',async event=>{
+ event.preventDefault();hideAlert('createAlert');
+ try{
+  await api('/users','POST',{username:$('newUsername').value.trim(),email:$('newEmail').value.trim(),full_name:$('newFullName').value.trim(),password:$('newPassword').value,roles:selectedRoles('newRoles')});
+  $('createForm').reset();show('createPanel',false);alert('dashboardAlert','Tạo tài khoản thành công. Nhân viên cần đăng ký MFA khi đăng nhập lần đầu.','ok');await loadUsers();
+ }catch(e){alert('createAlert',e.message,'error');}
+});
+$('refreshBtn').addEventListener('click',loadUsers);
+$('logoutBtn').addEventListener('click',async()=>{
+ try{await api('/auth/logout','POST',{});}catch(e){}
+ csrf='';users=[];show('dashboard',false);show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
+});
+})();
+</script>
+</body>
+</html>
