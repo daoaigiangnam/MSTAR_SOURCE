@@ -148,14 +148,21 @@ const renderUsers=()=>{
 };
 const loadCustomers=async()=>{
  try{
-  const d=await api('/customers');const rows=$('customerRows');rows.replaceChildren();
-  const items=d.items||[];
+  const d=await api('/customers');const rows=$('customerRows');rows.replaceChildren();const items=d.items||[];
   if(!items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Chưa có khách hàng trong phạm vi được cấp.';tr.append(td);rows.append(tr);return;}
   items.forEach(c=>{
-   const tr=document.createElement('tr'),identity=document.createElement('td'),strong=document.createElement('strong'),code=document.createElement('div');
-   strong.textContent=c.name;code.className='sub';code.textContent=c.code;identity.append(strong,code);
-   const status=document.createElement('td'),pill=document.createElement('span');pill.className='pill '+c.status;p illFix=0;
- try{const d=await api('/users');users=d.items||[];renderUsers();hideAlert('dashboardAlert');}
+   const tr=document.createElement('tr');
+   const td1=document.createElement('td'),b=document.createElement('strong'),small=document.createElement('div');b.textContent=c.name;small.className='sub';small.textContent=c.code;td1.append(b,small);
+   const td2=document.createElement('td'),badge=document.createElement('span');badge.className='pill '+c.status;badge.textContent=c.status;td2.append(badge);
+   const td3=document.createElement('td');td3.textContent=c.branch_count;
+   const td4=document.createElement('td');td4.textContent=c.member_count;
+   const td5=document.createElement('td');td5.textContent='—';tr.append(td1,td2,td3,td4,td5);rows.append(tr);
+  });
+  hideAlert('customerAlert');
+ }catch(e){alert('customerAlert',e.message,'error');}
+};
+const loadUsers=async()=>{
+try{const d=await api('/users');users=d.items||[];renderUsers();hideAlert('dashboardAlert');}
  catch(e){alert('dashboardAlert',e.message,'error');}
 };
 const editRoles=async user=>{
