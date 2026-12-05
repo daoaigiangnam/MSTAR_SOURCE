@@ -65,8 +65,8 @@ final class MfaController
             usleep(random_int(100000,250000));
             Response::json(['success'=>false,'error'=>['code'=>'INVALID_MFA_CODE','message'=>'The verification code is invalid.']],401);
         }
-        $update=$pdo->prepare('UPDATE mfa_devices SET last_counter=:counter,last_used_at=UTC_TIMESTAMP(6) WHERE id=:id AND last_counter < :counter');
-        $update->execute(['counter'=>$counter,'id'=>$device['id']]);
+        $update=$pdo->prepare('UPDATE mfa_devices SET last_counter=:new_counter,last_used_at=UTC_TIMESTAMP(6) WHERE id=:id AND last_counter < :previous_counter');
+        $update->execute(['new_counter'=>$counter,'previous_counter'=>$counter,'id'=>$device['id']]);
         if($update->rowCount()!==1) Response::json(['success'=>false,'error'=>['code'=>'MFA_CODE_REPLAYED','message'=>'The verification code has already been used.']],401);
         $limiter->clear($scope,$ip); (new AuditLogger())->record($userId,'auth.mfa.verified','success',$ip,(string)$userId);
         $this->promoteSession($userId,$ip);
