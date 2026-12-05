@@ -23,3 +23,5 @@ jobs:
         run: find secure-access -type f -name "*.php" -print0 | xargs -0 -n1 php -l
       - name: Run foundation tests
         run: php secure-access/tests/run.php
+
+# Re-run syntax and foundation checks after Login Security updates.
