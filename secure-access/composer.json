@@ -1,0 +1,23 @@
+{
+  "name": "mtechcare/secure-access",
+  "description": "M-Techcare Secure Access custom control plane",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "ext-pdo": "*",
+    "ext-json": "*",
+    "ext-openssl": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "MTechcare\\SecureAccess\\": "app/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/run.php"
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  }
+}
