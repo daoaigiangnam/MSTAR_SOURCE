@@ -32,6 +32,7 @@ final class UserController
 
     public function create(Request $request): never
     {
+        Csrf::enforce($request);
         $actorId = AccessControl::requirePermission('users.manage');
         $input = $request->input();
         $username = trim((string) ($input['username'] ?? ''));
@@ -116,6 +117,7 @@ final class UserController
 
     public function updateStatus(Request $request, array $params): never
     {
+        Csrf::enforce($request);
         $actorId = AccessControl::requirePermission('users.manage');
         $targetId = filter_var($params['id'] ?? null, FILTER_VALIDATE_INT);
         $status = (string) ($request->input()['status'] ?? '');
@@ -156,12 +158,14 @@ final class UserController
 
         $update = $pdo->prepare('UPDATE users SET status = :status WHERE id = :id');
         $update->execute(['status' => $status, 'id' => $targetId]);
-        $pdo->prepare('UPDATE mfa_devices SET status = \'revoked\' WHERE user_id = :id AND status = \'active\'')
-            ->execute(['id' => $targetId]);
-        $pdo->prepare(
-            "UPDATE access_sessions SET status = 'revoked', ended_at = UTC_TIMESTAMP(6)
-             WHERE user_id = :id AND status IN ('requested','authorized','launching','active','terminating')"
-        )->execute(['id' => $targetId]);
+        if ($status !== 'active') {
+            $pdo->prepare("UPDATE mfa_devices SET status = 'revoked' WHERE user_id = :id AND status = 'active'")
+                ->execute(['id' => $targetId]);
+            $pdo->prepare(
+                "UPDATE access_sessions SET status = 'revoked', ended_at = UTC_TIMESTAMP(6)
+                 WHERE user_id = :id AND status IN ('requested','authorized','launching','active','terminating')"
+            )->execute(['id' => $targetId]);
+        }
 
         (new AuditLogger())->record($actorId, 'users.status_changed.' . $status, 'success', $request->ip(), (string) $targetId);
         Response::json(['success' => true, 'data' => ['id' => (int) $targetId, 'status' => $status]]);
@@ -169,6 +173,7 @@ final class UserController
 
     public function assignRoles(Request $request, array $params): never
     {
+        Csrf::enforce($request);
         $actorId = AccessControl::requirePermission('users.manage');
         $targetId = filter_var($params['id'] ?? null, FILTER_VALIDATE_INT);
         $roleCodes = $request->input()['roles'] ?? null;
@@ -197,6 +202,20 @@ final class UserController
             if (!$exists->fetchColumn()) {
                 $pdo->rollBack();
                 Response::notFound();
+            }
+            $targetIsSuperAdmin = AccessControl::isSuperAdmin((int) $targetId);
+            if ($targetIsSuperAdmin && !in_array('SUPER_ADMIN', $roleCodes, true)) {
+                $activeAdmins = $pdo->query(
+                    "SELECT COUNT(*) FROM users u
+                     INNER JOIN user_roles ur ON ur.user_id = u.id
+                     INNER JOIN roles r ON r.id = ur.role_id
+                     WHERE u.status = 'active' AND r.code = 'SUPER_ADMIN'"
+                )->fetchColumn();
+                $targetStatus = $pdo->prepare('SELECT status FROM users WHERE id = :id');
+                $targetStatus->execute(['id' => $targetId]);
+                if ((string) $targetStatus->fetchColumn() === 'active' && (int) $activeAdmins <= 1) {
+                    throw new \\DomainException('Cannot remove the last active SUPER_ADMIN role.');
+                }
             }
             $resolved = [];
             foreach ($roleCodes as $code) {
