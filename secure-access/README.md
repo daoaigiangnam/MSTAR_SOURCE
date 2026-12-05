@@ -116,3 +116,27 @@ This release adds the tenant-scope foundation but is not a complete production-r
 
 
 Runtime note: the v0.6 customer controller validates UTF-8 text lengths without requiring the optional PHP `mbstring` extension; the current PHP-FPM image installs `pdo_mysql` and `opcache`.
+
+
+## Foundation v0.7 – Asset Management
+
+For an existing database, back up and verify the backup before applying migration 006:
+
+```bash
+docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/006_asset_management.sql
+```
+
+Migration 006 adds inventory metadata to assets (manufacturer, model, serial number, operating system, environment, criticality, and description) and a label/index for asset connection endpoints. It is additive; it does not delete existing inventory.
+
+Implemented:
+- Asset type catalog endpoint.
+- Tenant-scoped asset list and detail.
+- Asset creation and metadata/status update.
+- Endpoint creation/removal for HTTP, HTTPS, SSH, and RDP.
+- Customer membership and branch ownership checks at the API layer.
+- Database composite foreign keys already present in migration 001 ensure a branch and endpoint cannot be attached to an asset under a different customer.
+- Basic authenticated Asset Inventory panel in `/admin.html`.
+
+New API details and JSON examples are in [API-SPECIFICATION.md](../docs/secure-access/API-SPECIFICATION.md).
+
+The current administration panel supports basic asset creation, listing, and detail inspection. Full edit workflows, branch selection, bulk import, asset lifecycle approvals, and MySQL-backed integration tests remain future work. Endpoint records contain connection coordinates only; they do not contain passwords, private keys, or other credentials. Do not use this release to store customer secrets or enable production SSH/RDP access.
