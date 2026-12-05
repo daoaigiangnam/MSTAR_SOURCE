@@ -37,7 +37,7 @@ final class LoginRateLimiter
     }
     public function clear(string $username,string $ip): void {
         $stmt=Database::connection()->prepare('DELETE FROM auth_rate_limits WHERE scope_key=:key');
-        foreach($this->keys($username,$ip) as $key)$stmt->execute(['key'=>$key]);
+        $keys=$this->keys($username,$ip);\n        $stmt->execute(['key'=>$keys[0]]);
     }
     private function keys(string $username,string $ip): array {
         $normalized=strtolower(trim($username));
