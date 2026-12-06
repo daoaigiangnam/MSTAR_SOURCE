@@ -41,7 +41,7 @@ $suffix=bin2hex(random_bytes(4));
 $legacyAdmin=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Legacy Admin','not-a-login-hash','active',1)");
 $legacyAdmin->execute(['u'=>'legacy-'.$suffix,'e'=>'legacy-'.$suffix.'@example.invalid']);
 $legacyAdminId=(int)$pdo->lastInsertId();
-$assert(\\MTechcare\\SecureAccess\\Services\\AccessControl::isPlatformAdmin($legacyAdminId),'Legacy bootstrap administrator retains platform-wide scope');
+$assert(\MTechcare\SecureAccess\Services\AccessControl::isPlatformAdmin($legacyAdminId),'Legacy bootstrap administrator retains platform-wide scope');
 
 $pdo->beginTransaction();
 try{
