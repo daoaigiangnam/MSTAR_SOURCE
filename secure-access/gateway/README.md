@@ -1,4 +1,4 @@
-# M-Techcare SSH Gateway (v0.9.5)
+# M-Techcare SSH Gateway (v1.0)
 
 A separate Go service that accepts browser WebSocket terminal connections, redeems one-time launch tickets with the Control Plane, decrypts the Vault envelope in memory, verifies SSH host keys against a pinned `known_hosts` file, and proxies an interactive PTY. It does not expose SSH credentials to the browser.
 
@@ -18,27 +18,33 @@ Mount HMAC key, Vault KEK and known_hosts read-only. Browser traffic must use TL
 1. Browser opens `wss://<console-host>/gateway/ws` with an allowed Origin.
 2. Within eight seconds it sends one text frame: `{"ticket":"<launch-ticket>"}`.
 3. Gateway signs the canonical Control Plane request using HMAC-SHA256, timestamp and random nonce.
-4. Control Plane consumes the ticket and returns an encrypted Vault envelope.
+4. Control Plane atomically consumes the one-time ticket and returns an encrypted Vault envelope.
 5. Gateway decrypts the credential in memory, verifies the SSH host key and opens an interactive PTY.
 6. Gateway sends `{"type":"ready"}`; subsequent binary WebSocket frames carry terminal bytes. Text control frames support `{"type":"resize","cols":120,"rows":36}`.
 
 The launch ticket is not accepted in the URL or query string, avoiding common URL access-log leakage. Require HTTPS/WSS. Restrict the browser Origin to the exact console origin.
 
+## Session lifecycle and remote termination
+
+- The Gateway sends an HMAC-authenticated lifecycle callback after successful PTY startup (`active`) and when setup fails or the terminal ends (`failed` / `terminated`).
+- While a terminal is active, the Gateway calls the Control Plane heartbeat endpoint every five seconds. Each request is HMAC-SHA256 signed with a fresh timestamp and 256-bit nonce.
+- The Control Plane returns a termination decision based on the authoritative access-session state. An administrator termination, revocation, expiry, or other terminal state causes the Gateway to close the SSH session and WebSocket on the next heartbeat.
+- Two consecutive heartbeat failures cause the Gateway to close the session (fail closed). A successful heartbeat resets the failure counter.
+- The Gateway enforces a maximum session duration of 30 minutes, even if the Control Plane continues to respond.
+
+Lifecycle and heartbeat requests bind both the access-session ID and unguessable Gateway session reference. The Control Plane rejects stale timestamps, replayed nonces, and mismatched session references. These messages never include credentials or terminal contents.
+
 ## Important limits
 
-- The Gateway sends HMAC-authenticated lifecycle callbacks to move sessions from launching to active and to terminated when the PTY closes. Heartbeat-driven remote termination/revocation, session recording, clipboard/file transfer, RDP, and per-session audit streaming are not yet implemented.
-- The Go service enforces a hard maximum duration of 30 minutes. Network policy must restrict the Gateway's outbound SSH destinations to approved customer networks.
+- Heartbeats and Control Plane-driven remote termination are implemented; periodic reconciliation of sessions left stale by an ungraceful Gateway/host crash is not yet implemented.
+- Session recording, command capture, clipboard/file transfer, SSH agent forwarding, RDP, and per-session audit streaming are not implemented.
+- The WebSocket does not yet enforce a separate per-user concurrent-session quota.
+- Network policy must restrict Gateway outbound SSH destinations to approved customer networks; application-level host-key pinning is not a substitute for egress filtering.
 - Host key verification is mandatory. Provision known_hosts out of band; never use `ssh.InsecureIgnoreHostKey`.
-- Before production, add mTLS/service identity, heartbeat-driven remote termination/revocation, rate limits, concurrent session limits, hardened WebSocket origin/CSP policy, structured security audit, fuzzing and an independent penetration test.
+- Before production, complete mTLS/service identity review, rate limits, concurrent-session limits, hardened WebSocket origin/CSP policy, structured security audit, fuzzing, manual disposable-target end-to-end validation, and an independent penetration test.
 
+## Browser terminal integration
 
-## v0.9.4 lifecycle callbacks
+The Admin Console uses xterm.js 5.5.0 and FitAddon 0.10.0 to render the `/gateway/ws` protocol. The browser sends the one-time ticket as the first WebSocket message and sends terminal input as binary frames; terminal output is returned as binary frames. See [BROWSER-TERMINAL.md](../../docs/secure-access/BROWSER-TERMINAL.md).
 
-After a successful SSH PTY shell start, Gateway sends an HMAC-authenticated callback to `POST /api/v1/internal/gateway/lifecycle` with `status=active`. When the WebSocket/SSH PTY ends or the session reaches its maximum duration, Gateway sends `status=terminated`. Callback requests use the same timestamp + nonce + canonical-body HMAC scheme as ticket redemption, and the Control Plane stores the nonce to reject replay. The Control Plane matches both the access session ID and the unguessable Gateway session reference before accepting a transition. The callback never includes credentials or terminal contents.
-
-This callback currently records launch success and closure. It is not a heartbeat and does not yet support immediate remote termination while a terminal is open. Browser terminal UI and session recording remain follow-on work.
-
-
-## v0.9.5 browser terminal integration
-
-The Admin Console now uses xterm.js 5.5.0 and FitAddon 0.10.0 to render the existing `/gateway/ws` protocol. The browser sends the one-time ticket as the first WebSocket message and sends terminal input as binary frames; terminal output is returned as binary frames. The Gateway invokes the signed lifecycle callback after PTY startup and when the handler exits. See [BROWSER-TERMINAL.md](../../docs/secure-access/BROWSER-TERMINAL.md).
+For restricted/offline deployments, vendor the exact pinned xterm.js and FitAddon assets under the same-origin public directory and remove the CDN dependency before rollout.
