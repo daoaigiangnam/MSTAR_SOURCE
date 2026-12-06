@@ -280,3 +280,14 @@ The access-request inbox is tenant-scoped: ordinary users see their own requests
 See [BROWSER-TERMINAL.md](../docs/secure-access/BROWSER-TERMINAL.md).
 
 **Not production-ready:** heartbeat and administrator-initiated remote termination are not implemented; an ungraceful Gateway crash can leave a stale session. Terminal recording, concurrent-session quotas, browser compatibility testing, real SSH end-to-end testing, independent security review, and penetration testing remain outstanding.
+
+
+## v0.9.6 – SSH Session Control
+
+The Go Gateway now sends HMAC-authenticated heartbeats every five seconds while an SSH PTY is active. The Control Plane verifies timestamp and one-time nonce, updates `last_activity_at`, and signals whether the session must terminate. The Gateway closes the SSH client and WebSocket when the Control Plane requests termination. Two consecutive heartbeat failures cause fail-closed disconnection.
+
+Migration 011 adds the dedicated `access.terminate` permission for `SUPER_ADMIN` and `IT_ADMIN`. The Admin Console exposes **Ngắt phiên SSH** for active/launching sessions only when the current user has this permission and tenant scope. The API records the actor and required reason, moves the session to `terminating`, and the Gateway observes the request on its next heartbeat.
+
+A CLI reconciler is available at `bin/reconcile_gateway_sessions.php`. Schedule it once per minute: it marks active sessions with no heartbeat for 30 seconds and launching sessions with no heartbeat for 45 seconds as `failed`. This handles stale database state after an ungraceful Gateway crash; it does not itself kill a live SSH process.
+
+See [SESSION-CONTROL.md](../docs/secure-access/SESSION-CONTROL.md). Apply migration 011 manually to existing databases after a verified backup. Do not claim production readiness until an end-to-end remote-termination test has been run against a disposable SSH target.
