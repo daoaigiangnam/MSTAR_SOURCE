@@ -203,3 +203,23 @@ docker compose exec php-fpm php tests/mysql_integration.php
 The integration test applies migrations to the database named by `DB_DATABASE`; use a throwaway database only. Do not point it at an existing or production database. The test fixtures are rolled back after assertions, but migration DDL is not transactional.
 
 CI success proves the migration sequence and selected database constraints work in the ephemeral CI database. It does not replace API-level authorization tests, deployment key-escrow validation, browser testing, penetration testing, or an independent security review.
+
+
+## Foundation v0.9 – Secure Gateway Control Plane (SSH request and approval)
+
+Migration 008 adds SSH access-request metadata and approval permissions to the existing `access_sessions` table. For an existing database, back up and verify the backup, then apply it explicitly:
+
+```bash
+docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/008_access_control_plane.sql
+```
+
+New API routes:
+- `GET /api/v1/access-requests` – tenant-scoped request/session metadata.
+- `POST /api/v1/access-requests` – request SSH access with `asset_id`, `credential_id`, and a business reason.
+- `POST /api/v1/access-requests/{id}/approve` – approve a pending request; SUPER_ADMIN/IT_ADMIN only by default.
+- `POST /api/v1/access-requests/{id}/deny` – deny with a mandatory reason.
+- `POST /api/v1/access-requests/{id}/cancel` – requester cancels a request or approved launch authorization.
+
+The request endpoint verifies active customer/asset state, a registered SSH endpoint, a password or SSH-key Vault entry bound to that exact asset/customer, the caller's customer membership, the `credentials.use` permission, and an explicit per-credential `can_use` grant (except platform administrators). An explicit deny or out-of-window access policy blocks the request. Every request requires approval, expires after 15 minutes, and an approved request has a 30-minute launch window. Approval rechecks tenant membership, account state, credential state, SSH endpoint and access policy.
+
+**Important boundary:** v0.9 at this point is the Gateway Control Plane only. It does not create an SSH socket, launch a terminal, proxy SSH traffic, decrypt credentials for a browser, or provide session recording. The `authorized` status is an approval decision, not proof that a remote connection has started. The SSH Gateway Data Plane and its trusted Vault integration are a separate implementation milestone.
