@@ -34,7 +34,7 @@ Response includes `items` and `pagination` metadata. Results are ordered by even
 
 ## Migration
 
-Migration 012 adds indexes for tenant/time and action/time filtering and grants `audit.read` to the five operational roles. Apply it manually to existing databases after backup; fresh installations apply ordered migrations automatically through the documented integration/bootstrap process.
+Migration 012 adds indexes for tenant/time and action/time filtering and grants `audit.read` to the five operational roles. Apply it manually to existing databases after backup. For a fresh database, execute migrations 001 through 012 in numeric order.
 
 ## Admin Console
 
