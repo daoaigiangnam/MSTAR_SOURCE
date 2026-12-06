@@ -33,8 +33,17 @@ final class AccessSessionController
               LEFT JOIN credentials cr ON cr.id=s.credential_id AND cr.customer_id=s.customer_id
               LEFT JOIN users ap ON ap.id=s.approved_by";
         if(!AccessControl::isPlatformAdmin($uid)){
-            $sql.=" INNER JOIN customer_members cm ON cm.customer_id=s.customer_id AND cm.user_id=s.user_id";
-            $where[]='s.user_id=:requester';$params['requester']=$uid;
+            $canApprove=$pdo=Database::connection();
+            $approval=$pdo->prepare("SELECT 1 FROM user_roles ur INNER JOIN role_permissions rp ON rp.role_id=ur.role_id INNER JOIN permissions p ON p.id=rp.permission_id WHERE ur.user_id=:viewer AND p.code='access.approve' LIMIT 1");
+            $approval->execute(['viewer'=>$uid]);
+            if($approval->fetchColumn()){
+                $sql.=" LEFT JOIN customer_members viewer_cm ON viewer_cm.customer_id=s.customer_id AND viewer_cm.user_id=:viewer_member";
+                $params['viewer_member']=$uid;
+                $where[]='(s.user_id=:requester OR viewer_cm.user_id IS NOT NULL)';
+                $params['requester']=$uid;
+            }else{
+                $where[]='s.user_id=:requester';$params['requester']=$uid;
+            }
         }
         if($customerId){AccessControl::requireCustomerAccess($uid,(int)$customerId);$where[]='s.customer_id=:customer';$params['customer']=$customerId;}
         if($status!==''){$where[]='s.status=:status';$params['status']=$status;}
