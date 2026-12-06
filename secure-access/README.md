@@ -238,3 +238,16 @@ The new endpoint `POST /api/v1/access-requests/{id}/launch-ticket` is available 
 A successful response contains a random 256-bit URL-safe bearer ticket with a 30-second lifetime. The raw ticket is returned once and only its SHA-256 hash is stored in MySQL. Issuing a replacement ticket revokes previous unconsumed tickets for the same access session. Never log, persist in browser local storage, or include this token in analytics. Use HTTPS when passing it to the trusted Gateway.
 
 This milestone only issues the ticket. It does not redeem tickets, decrypt credentials for a Gateway, establish SSH, or create a browser terminal. Do not expose a public SSH Gateway or treat an `authorized` request as an active session until the Gateway redemption protocol, one-time atomic consumption, service authentication, credential delivery, session callbacks, and termination controls are implemented and tested.
+
+
+## Foundation v0.9.2 – Signed Gateway ticket redemption
+
+Apply migration 010 to an existing database after verifying a backup:
+
+```bash
+docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/010_gateway_request_nonces.sql
+```
+
+The internal endpoint `POST /api/v1/internal/gateway/redeem` authenticates the trusted Gateway using HMAC-SHA256, a 60-second timestamp window, and a one-time 256-bit nonce. It accepts a single launch-ticket field, locks and validates the ticket, rechecks account/tenant/credential/policy state, atomically consumes the ticket, and moves the access session to `launching`. The response contains the SSH endpoint and encrypted Vault envelope only; the Gateway must decrypt locally with its separately provisioned KEK. See [GATEWAY-REDEMPTION.md](GATEWAY-REDEMPTION.md) for the signing contract and deployment requirements.
+
+This is a Control Plane redemption contract, not a complete SSH Gateway. Configure `GATEWAY_HMAC_KEY_FILE` with an independently generated 32-byte key file. Keep the endpoint on a private TLS network. Implement the Gateway's local Vault decryption, SSH connection broker, lifecycle callbacks, termination/revocation handling, key rotation, and independent security review before production.
