@@ -118,10 +118,19 @@ final class AccessSessionController
             if(!$active->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'REQUESTER_UNAVAILABLE','message'=>'The requester account is unavailable.']],409);
             $member=$pdo->prepare("SELECT 1 FROM customer_members WHERE customer_id=:customer AND user_id=:user");
             if(!AccessControl::isPlatformAdmin((int)$row['user_id'])){$member->execute(['customer'=>$row['customer_id'],'user'=>$row['user_id']]);if(!$member->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'REQUESTER_TENANT_REVOKED','message'=>'The requester is no longer assigned to this customer.']],409);}
+            $assetState=$pdo->prepare("SELECT a.status asset_status,c.status customer_status FROM assets a INNER JOIN customers c ON c.id=a.customer_id WHERE a.id=:asset AND a.customer_id=:customer");
+            $assetState->execute(['asset'=>$row['asset_id'],'customer'=>$row['customer_id']]);$assetRow=$assetState->fetch(PDO::FETCH_ASSOC);
+            if(!$assetRow||$assetRow['asset_status']!=='active'||$assetRow['customer_status']!=='active')
+                Response::json(['success'=>false,'error'=>['code'=>'ASSET_UNAVAILABLE','message'=>'The customer or asset is no longer active.']],409);
             $cred=$pdo->prepare("SELECT status,expires_at FROM credentials WHERE id=:credential AND customer_id=:customer AND asset_id=:asset");
             $cred->execute(['credential'=>$row['credential_id'],'customer'=>$row['customer_id'],'asset'=>$row['asset_id']]);$cr=$cred->fetch(PDO::FETCH_ASSOC);
             if(!$cr||$cr['status']!=='active'||($cr['expires_at']!==null&&strtotime((string)$cr['expires_at'])<=time()))
                 Response::json(['success'=>false,'error'=>['code'=>'CREDENTIAL_UNAVAILABLE','message'=>'The credential is no longer active.']],409);
+            if(!AccessControl::isPlatformAdmin((int)$row['user_id'])){
+                $grant=$pdo->prepare("SELECT can_use FROM credential_user_grants WHERE credential_id=:credential AND customer_id=:customer AND user_id=:user");
+                $grant->execute(['credential'=>$row['credential_id'],'customer'=>$row['customer_id'],'user'=>$row['user_id']]);
+                if(!(bool)$grant->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'CREDENTIAL_GRANT_REVOKED','message'=>'The requester no longer has permission to use this credential.']],409);
+            }
             $endpoint=$pdo->prepare("SELECT 1 FROM asset_endpoints WHERE customer_id=:customer AND asset_id=:asset AND protocol='ssh' LIMIT 1");
             $endpoint->execute(['customer'=>$row['customer_id'],'asset'=>$row['asset_id']]);if(!$endpoint->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'SSH_ENDPOINT_MISSING','message'=>'The SSH endpoint is no longer registered.']],409);
             $policy=$pdo->prepare("SELECT is_allowed,valid_from,valid_until FROM access_policies WHERE customer_id=:customer AND user_id=:user AND asset_id=:asset AND protocol='ssh'");
