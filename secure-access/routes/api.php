@@ -8,6 +8,7 @@ use MTechcare\SecureAccess\Controllers\CustomerController;
 use MTechcare\SecureAccess\Controllers\CsrfController;
 use MTechcare\SecureAccess\Controllers\CredentialController;
 use MTechcare\SecureAccess\Controllers\HealthController;
+use MTechcare\SecureAccess\Controllers\GatewayController;
 use MTechcare\SecureAccess\Controllers\MfaController;
 use MTechcare\SecureAccess\Controllers\UserController;
 use MTechcare\SecureAccess\Core\Router;
