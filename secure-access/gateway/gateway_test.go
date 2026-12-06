@@ -102,7 +102,7 @@ func TestSendHeartbeatSignsSessionAndReadsTermination(t *testing.T) {
         body,readErr:=io.ReadAll(r.Body);if readErr!=nil { t.Errorf("read heartbeat: %v",readErr) }
         ts:=r.Header.Get("X-Gateway-Timestamp");nonce:=r.Header.Get("X-Gateway-Nonce");sig:=r.Header.Get("X-Gateway-Signature")
         sum:=sha256.Sum256(body)
-        message:="POST\\n/api/v1/internal/gateway/heartbeat\\n"+ts+"\\n"+nonce+"\\n"+hex.EncodeToString(sum[:])
+        message:="POST\n/api/v1/internal/gateway/heartbeat\n"+ts+"\n"+nonce+"\n"+hex.EncodeToString(sum[:])
         mac:=hmac.New(sha256.New,key);mac.Write([]byte(message))
         if len(nonce)!=64||!hmac.Equal([]byte(sig),[]byte(hex.EncodeToString(mac.Sum(nil)))) { t.Errorf("heartbeat HMAC is invalid") }
         var payload heartbeatMessage
