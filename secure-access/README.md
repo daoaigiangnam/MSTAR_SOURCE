@@ -307,3 +307,27 @@ See [AUDIT-MONITORING.md](../docs/secure-access/AUDIT-MONITORING.md).
 The Security Audit & Monitoring panel now supports CSV export using the currently selected date, result, and action filters. The export endpoint independently enforces `audit.read` and the same server-side tenant visibility predicate as the JSON audit listing API. It is capped at 10,000 rows, includes correlation IDs, uses UTF-8 BOM for spreadsheet compatibility, and neutralizes spreadsheet formula prefixes. See [AUDIT-MONITORING.md](../docs/secure-access/AUDIT-MONITORING.md).
 
 This is an operational export, not an immutable compliance archive. It does not replace external log shipping, protected retention, tamper-evident storage, or SIEM alerting.
+
+
+## Foundation v1.0 – SSH Gateway Data Plane
+
+The Go SSH Gateway is now implemented as a separate service under `gateway/`. It accepts browser WebSocket terminal connections through the Nginx reverse proxy, redeems one-time launch tickets over the private Control Plane network, decrypts the Vault envelope in Gateway memory, validates the SSH server host key against a curated OpenSSH `known_hosts` file, and proxies an interactive PTY. SSH passwords and private keys are never sent to the browser.
+
+### Runtime security controls
+
+- Gateway is not published directly to the host; browser traffic reaches it through the Nginx `/gateway/ws` reverse-proxy route.
+- Browser Origin must exactly match an entry in `GATEWAY_ALLOWED_ORIGINS`; wildcard origins are rejected.
+- Control Plane requests use HMAC-SHA256, timestamp freshness, and one-time nonces.
+- Launch tickets are single-use and short-lived; the raw ticket is sent only in the first WebSocket message, not in a URL.
+- Vault KEK and Gateway HMAC key are separate read-only container secrets. The Gateway decrypts the credential in memory.
+- SSH host key verification is mandatory. Provision `known_hosts` out of band from a trusted source; never trust an unverified `ssh-keyscan` result.
+- Heartbeats run every five seconds. Two consecutive heartbeat failures close the SSH connection (fail closed); Control Plane termination is observed on the next successful heartbeat.
+- Gateway enforces a maximum SSH session duration of 30 minutes.
+
+See [Gateway deployment and protocol](gateway/README.md), [browser terminal](../docs/secure-access/BROWSER-TERMINAL.md), and [session control](../docs/secure-access/SESSION-CONTROL.md).
+
+### Verification status and production boundary
+
+CI runs Go unit tests with the race detector, `go vet`, a static Gateway build, and a Gateway Docker image build. CI success does not prove connectivity to a real customer SSH host. Before production, run the documented end-to-end test against a disposable SSH target through the actual TLS reverse proxy and verify ticket replay rejection, host-key mismatch rejection, heartbeat loss, administrator termination, and stale-session reconciliation.
+
+Session recording, command capture, file transfer, RDP, distributed concurrency quotas, external immutable audit retention, and independent penetration testing are not included in this milestone. Do not enable customer production access until operational egress restrictions, service identity, monitoring, recovery procedures, and an independent security review are complete.
