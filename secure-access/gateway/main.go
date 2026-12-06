@@ -211,9 +211,8 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
 	max:=data.Limits.SessionMaxSeconds;if max<=0||max>1800{max=1800}
 	timer:=time.NewTimer(time.Duration(max)*time.Second);defer timer.Stop()
     terminateSignal:=make(chan struct{},1)
-    heartbeatStop:=make(chan struct{})
+    heartbeatCtx,cancelHeartbeat:=context.WithCancel(context.Background())
     go func(){
-        defer close(heartbeatStop)
         ticker:=time.NewTicker(5*time.Second);defer ticker.Stop()
         failures:=0
         for {
@@ -229,7 +228,7 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
                 }
                 failures=0
                 if terminate { log.Printf("Control Plane requested termination for session %s",data.AccessSessionID);select { case terminateSignal<-struct{}{}: default: };return }
-            case <-r.Context().Done(): return }
+            case <-heartbeatCtx.Done(): return }
         }
     }()
     select {
@@ -245,7 +244,7 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
     case <-r.Context().Done():
         lifecycleReason="browser_or_gateway_connection_closed"
     }
-    close(heartbeatStop)
+    cancelHeartbeat()
 }
 func main(){
 	cfg:=loadConfig()
