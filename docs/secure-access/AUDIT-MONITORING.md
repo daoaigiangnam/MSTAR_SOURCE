@@ -43,3 +43,13 @@ The Security Audit & Monitoring panel supports date range, result, and exact act
 ## Operational limitations
 
 This milestone provides a searchable event log, not a SIEM. It does not yet provide alert rules, export, tamper-evident/WORM storage, log forwarding, retention automation, or terminal recording. AuditLogger currently catches and logs write failures; therefore this dashboard must not be represented as a guaranteed immutable audit trail. Add external log shipping and protected retention before production compliance use.
+
+## CSV export (v0.9.8)
+
+The Admin Console provides **Xuất CSV** for the current audit filters. The endpoint is:
+
+`GET /api/v1/audit-logs/export`
+
+It accepts the same `customer_id`, `from`, `to`, `action`, and `result` filters as the JSON listing endpoint. The server independently validates the filters, requires `audit.read`, and applies the same platform/tenant visibility predicate. Export is capped at 10,000 rows and ordered newest first. It includes the event correlation ID for operational tracing.
+
+CSV output uses UTF-8 with BOM for spreadsheet compatibility. Cells beginning with spreadsheet formula characters are prefixed to prevent formula execution when opened in spreadsheet software. The endpoint is read-only, does not expose secret material, and sends no-store headers. Large exports beyond 10,000 matching events require narrower date/customer/action filters; pagination does not apply to the export.
