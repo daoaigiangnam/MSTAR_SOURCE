@@ -147,6 +147,64 @@ final class AccessSessionController
         }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();if($e instanceof \RuntimeException)throw $e;error_log('Access approval failed: '.$e->getMessage());Response::json(['success'=>false,'error'=>['code'=>'ACCESS_CONTROL_ERROR','message'=>'Unable to approve access request.']],503);}
     }
 
+    /**
+     * Issues a 30-second, single-use bearer ticket for the trusted Gateway.
+     * The ticket contains no credential material; only its SHA-256 hash is persisted.
+     */
+    public function launchTicket(Request $request,array $params): never
+    {
+        Csrf::enforce($request);
+        $uid=AccessControl::requirePermission('access.request');
+        AccessControl::requirePermission('credentials.use');
+        $id=(string)($params['id']??'');
+        if(!self::validUuid($id))Response::notFound();
+
+        $pdo=Database::connection();
+        $pdo->beginTransaction();
+        try{
+            $s=$pdo->prepare("SELECT * FROM access_sessions WHERE id=:id FOR UPDATE");
+            $s->execute(['id'=>$id]);$row=$s->fetch(PDO::FETCH_ASSOC);
+            if(!$row||(int)$row['user_id']!==$uid)Response::notFound();
+            AccessControl::requireCustomerAccess($uid,(int)$row['customer_id']);
+            if($row['protocol']!=='ssh'||$row['status']!=='authorized'||strtotime((string)$row['expires_at'])<=time())
+                Response::json(['success'=>false,'error'=>['code'=>'SESSION_NOT_LAUNCHABLE','message'=>'The SSH request is not authorized or its launch window has expired.']],409);
+
+            $account=$pdo->prepare("SELECT 1 FROM users WHERE id=:user AND status='active'");
+            $account->execute(['user'=>$uid]);if(!$account->fetchColumn())Response::notFound();
+            $asset=$pdo->prepare("SELECT 1 FROM assets a INNER JOIN customers c ON c.id=a.customer_id WHERE a.id=:asset AND a.customer_id=:customer AND a.status='active' AND c.status='active'");
+            $asset->execute(['asset'=>$row['asset_id'],'customer'=>$row['customer_id']]);if(!$asset->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'ASSET_UNAVAILABLE','message'=>'The asset is no longer active.']],409);
+            $endpoint=$pdo->prepare("SELECT 1 FROM asset_endpoints WHERE customer_id=:customer AND asset_id=:asset AND protocol='ssh' LIMIT 1");
+            $endpoint->execute(['customer'=>$row['customer_id'],'asset'=>$row['asset_id']]);if(!$endpoint->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'SSH_ENDPOINT_MISSING','message'=>'The SSH endpoint is no longer registered.']],409);
+            $credential=$pdo->prepare("SELECT status,expires_at,credential_type FROM credentials WHERE id=:credential AND customer_id=:customer AND asset_id=:asset");
+            $credential->execute(['credential'=>$row['credential_id'],'customer'=>$row['customer_id'],'asset'=>$row['asset_id']]);$cr=$credential->fetch(PDO::FETCH_ASSOC);
+            if(!$cr||$cr['status']!=='active'||!in_array($cr['credential_type'],['password','ssh_key'],true)||($cr['expires_at']!==null&&strtotime((string)$cr['expires_at'])<=time()))
+                Response::json(['success'=>false,'error'=>['code'=>'CREDENTIAL_UNAVAILABLE','message'=>'The credential is no longer active.']],409);
+            if(!AccessControl::isPlatformAdmin($uid)){
+                $grant=$pdo->prepare("SELECT can_use FROM credential_user_grants WHERE credential_id=:credential AND customer_id=:customer AND user_id=:user");
+                $grant->execute(['credential'=>$row['credential_id'],'customer'=>$row['customer_id'],'user'=>$uid]);
+                if(!(bool)$grant->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'CREDENTIAL_GRANT_REVOKED','message'=>'You no longer have permission to use this credential.']],403);
+            }
+            $policy=$pdo->prepare("SELECT is_allowed,valid_from,valid_until FROM access_policies WHERE customer_id=:customer AND user_id=:user AND asset_id=:asset AND protocol='ssh'");
+            $policy->execute(['customer'=>$row['customer_id'],'user'=>$uid,'asset'=>$row['asset_id']]);$p=$policy->fetch(PDO::FETCH_ASSOC);
+            if($p&&(!(bool)$p['is_allowed']||($p['valid_from']!==null&&strtotime((string)$p['valid_from'])>time())||($p['valid_until']!==null&&strtotime((string)$p['valid_until'])<=time())))
+                Response::json(['success'=>false,'error'=>['code'=>'ACCESS_POLICY_DENIED','message'=>'The current access policy denies this launch.']],403);
+
+            $pdo->prepare("UPDATE gateway_launch_tickets SET revoked_at=UTC_TIMESTAMP(6) WHERE access_session_id=:session AND consumed_at IS NULL AND revoked_at IS NULL")->execute(['session'=>$id]);
+            $token=rtrim(strtr(base64_encode(random_bytes(32)),'+/','-_'),'=');
+            $ticket=$pdo->prepare("INSERT INTO gateway_launch_tickets(access_session_id,ticket_hash,expires_at) VALUES(:session,:hash,DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 30 SECOND))");
+            $ticket->execute(['session'=>$id,'hash'=>hash('sha256',$token,true)]);
+            $pdo->commit();
+
+            (new AuditLogger())->recordResource($uid,(int)$row['customer_id'],'gateway.launch_ticket.issued','access_session','success',$request->ip(),$id);
+            Response::json(['success'=>true,'data'=>['ticket'=>$token,'expires_in_seconds'=>30,'access_session_id'=>$id]]);
+        }catch(Throwable $e){
+            if($pdo->inTransaction())$pdo->rollBack();
+            if($e instanceof \\RuntimeException)throw $e;
+            error_log('Gateway launch ticket issuance failed: '.$e->getMessage());
+            Response::json(['success'=>false,'error'=>['code'=>'GATEWAY_TICKET_ERROR','message'=>'Unable to issue a Gateway launch ticket.']],503);
+        }
+    }
+
     public function deny(Request $request,array $params): never
     {
         Csrf::enforce($request);$approver=AccessControl::requirePermission('access.approve');
