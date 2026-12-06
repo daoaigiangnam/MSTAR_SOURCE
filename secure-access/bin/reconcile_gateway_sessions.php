@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-use MTechcare\\SecureAccess\\Core\\Database;
+use MTechcare\SecureAccess\Core\Database;
 
 if(PHP_SAPI!=='cli'){
     http_response_code(404);
