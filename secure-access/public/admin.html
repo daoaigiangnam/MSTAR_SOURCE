@@ -125,6 +125,18 @@
   <div id="terminalStatus" class="hint" style="color:#b9c5d4;margin-top:8px">Chưa kết nối</div>
  </div>
 </div>
+<div class="panel hidden" id="auditPanel" style="margin-top:16px">
+ <div class="toolbar"><div><h2>Security Audit & Monitoring</h2><div class="hint">Nhật ký bảo mật và truy cập, lọc theo tenant và khoảng thời gian</div></div><button id="reloadAudit" class="secondary">Làm mới nhật ký</button></div>
+ <div id="auditAlert" class="alert hidden"></div>
+ <div class="grid2">
+  <div class="field"><label for="auditFrom">Từ ngày</label><input id="auditFrom" type="date"></div>
+  <div class="field"><label for="auditTo">Đến ngày</label><input id="auditTo" type="date"></div>
+  <div class="field"><label for="auditResult">Kết quả</label><select id="auditResult"><option value="">Tất cả</option><option value="success">Thành công</option><option value="failure">Thất bại</option></select></div>
+  <div class="field"><label for="auditAction">Action chính xác</label><input id="auditAction" maxlength="100" placeholder="VD: access.ssh.approved"></div>
+ </div>
+ <div class="toolbar"><div class="hint" id="auditSummary">Chưa tải dữ liệu</div><div class="actions"><button id="auditPrev" class="secondary">Trước</button><button id="auditNext" class="secondary">Tiếp</button></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Người thực hiện</th><th>Khách hàng</th><th>Hành động</th><th>Tài nguyên</th><th>IP nguồn</th><th>Kết quả</th></tr></thead><tbody id="auditRows"><tr><td colspan="7">Chưa tải...</td></tr></tbody></table></div>
+</div>
 <div class="footer">M-Techcare Secure Access · Session-based authentication · MFA required</div>
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css"><script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script><script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js"></script>
@@ -141,7 +153,7 @@ let accessAssets=[];
 let accessCredentials=[];
 let terminalSocket=null;
 let terminal=null;
-let terminalFit=null;
+let terminalFit=null;\nlet auditPage=1;\nlet auditPages=1;
 const api = async (path, method='GET', body=null) => {
  const options={method,credentials:'same-origin',headers:{'Accept':'application/json'}};
  if(body!==null){options.headers['Content-Type']='application/json';options.headers['X-CSRF-Token']=csrf;options.body=JSON.stringify(body);}
@@ -186,7 +198,7 @@ const verifyMfa=async event=>{
  event.preventDefault();
  try{
   const d=await api(mfaMode==='confirm'?'/auth/mfa/confirm':'/auth/mfa/verify','POST',{code:$('otp').value.trim()});
-  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('customerPanel',true);show('assetPanel',true);show('vaultPanel',true);show('accessPanel',true);show('topActions',true);await loadUsers();await loadCustomers();await loadAssetTypes();await loadAssets();await loadVault();await loadAccessOptions();await loadAccessRequests();
+  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('customerPanel',true);show('assetPanel',true);show('vaultPanel',true);show('accessPanel',true);show('topActions',true);await loadUsers();await loadCustomers();await loadAssetTypes();await loadAssets();await loadVault();await loadAccessOptions();await loadAccessRequests();show('auditPanel',true);await loadAuditLogs();
  }catch(e){alert('mfaInfo',e.message,'error');}
 };
 const renderUsers=()=>{
@@ -278,6 +290,27 @@ const updateAccessCredentials=()=>{
  const assetId=String($('accessAsset').value||'');const select=$('accessCredential');select.replaceChildren();const first=document.createElement('option');first.value='';first.textContent='Chọn credential';select.append(first);
  accessCredentials.filter(c=>String(c.asset_id)===assetId&&c.status==='active'&&['password','ssh_key'].includes(c.credential_type)).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.label+' · '+c.credential_type;select.append(o);});
 };
+const loadAuditLogs=async()=>{
+ try{
+  const q=new URLSearchParams({page:String(auditPage),per_page:'50'});
+  if($('auditFrom').value)q.set('from',$('auditFrom').value);
+  if($('auditTo').value)q.set('to',$('auditTo').value);
+  if($('auditResult').value)q.set('result',$('auditResult').value);
+  if($('auditAction').value.trim())q.set('action',$('auditAction').value.trim());
+  const d=await api('/audit-logs?'+q.toString());const rows=$('auditRows');rows.replaceChildren();
+  const items=d.items||[],p=d.pagination||{};auditPages=Math.max(1,Number(p.pages||1));
+  $('auditSummary').textContent='Tổng '+(p.total||0)+' sự kiện · Trang '+(p.page||1)+'/'+auditPages;
+  $('auditPrev').disabled=auditPage<=1;$('auditNext').disabled=auditPage>=auditPages;
+  if(!items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Không có sự kiện phù hợp.';tr.append(td);rows.append(tr);return;}
+  items.forEach(item=>{
+   const tr=document.createElement('tr');
+   const values=[item.created_at||'—',(item.full_name||item.username||'System')+(item.user_id?' · #'+item.user_id:''),item.customer_name||'Platform',item.action||'—',(item.resource_type||'')+(item.resource_id?' · '+item.resource_id:''),item.source_ip||'—',item.result||'—'];
+   values.forEach((value,index)=>{const td=document.createElement('td');td.textContent=String(value);if(index===6){const pill=document.createElement('span');pill.className='pill '+(value==='success'?'active':'disabled');pill.textContent=String(value);td.replaceChildren(pill);}tr.append(td);});
+   rows.append(tr);
+  });
+  hideAlert('auditAlert');
+ }catch(e){alert('auditAlert',e.message,'error');$('auditSummary').textContent='Không thể tải nhật ký';}
+};
 const loadAccessRequests=async()=>{
  try{
   const d=await api('/access-requests');const rows=$('accessRows');rows.replaceChildren();const items=d.items||[];
@@ -320,7 +353,7 @@ const fitTerminal=()=>{if(terminalFit&&terminalSocket&&terminalSocket.readyState
 const disconnectTerminal=()=>{if(terminalSocket){terminalSocket.close(1000,'user requested disconnect');terminalSocket=null;}show('terminalPanel',false);loadAccessRequests();};
 $('accessAsset').addEventListener('change',updateAccessCredentials);
 $('accessRequestForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/access-requests','POST',{asset_id:$('accessAsset').value,credential_id:$('accessCredential').value,reason:$('accessReason').value.trim()});$('accessReason').value='';alert('accessAlert','Đã gửi yêu cầu. Chờ người có quyền phê duyệt.','ok');await loadAccessRequests();}catch(e){alert('accessAlert',e.message,'error');}});
-$('reloadAccess').addEventListener('click',()=>{loadAccessOptions();loadAccessRequests();});
+$('reloadAccess').addEventListener('click',()=>{loadAccessOptions();loadAccessRequests();loadAuditLogs();});\n$('reloadAudit').addEventListener('click',()=>{auditPage=1;loadAuditLogs();});\n['auditFrom','auditTo','auditResult'].forEach(id=>$(id).addEventListener('change',()=>{auditPage=1;loadAuditLogs();}));\n$('auditAction').addEventListener('change',()=>{auditPage=1;loadAuditLogs();});\n$('auditPrev').addEventListener('click',()=>{if(auditPage>1){auditPage--;loadAuditLogs();}});\n$('auditNext').addEventListener('click',()=>{if(auditPage<auditPages){auditPage++;loadAuditLogs();}});
 $('terminalClose').addEventListener('click',disconnectTerminal);
 
 const loadUsers=async()=>{
@@ -362,7 +395,7 @@ $('assetForm').addEventListener('submit',async event=>{event.preventDefault();tr
 $('customerForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/customers','POST',{code:$('customerCode').value.trim(),name:$('customerName').value.trim(),contact_name:$('customerContact').value.trim(),contact_email:$('customerEmail').value.trim(),contact_phone:$('customerPhone').value.trim()});$('customerForm').reset();alert('customerAlert','Đã tạo khách hàng.','ok');await loadCustomers();}catch(e){alert('customerAlert',e.message,'error');}});
 $('logoutBtn').addEventListener('click',async()=>{
  try{await api('/auth/logout','POST',{});}catch(e){}
- csrf='';users=[];show('dashboard',false);show('customerPanel',false);show('assetPanel',false);show('vaultPanel',false);show('accessPanel',false);disconnectTerminal();show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
+ csrf='';users=[];show('dashboard',false);show('customerPanel',false);show('assetPanel',false);show('vaultPanel',false);show('accessPanel',false);show('auditPanel',false);disconnectTerminal();show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
 });
 })();
 </script>
