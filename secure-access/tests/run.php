@@ -34,7 +34,7 @@ $vaultKeyFile = tempnam(sys_get_temp_dir(), 'msa-vault-key-');
 $vaultKey = base64_encode(random_bytes(32));
 file_put_contents($vaultKeyFile, $vaultKey);
 $_ENV['VAULT_KEK_FILE'] = $vaultKeyFile;
-$vault = new \MTechcare\\SecureAccess\\Services\\VaultCrypto();
+$vault = new \MTechcare\SecureAccess\Services\VaultCrypto();
 $vaultAad = 'mtechcare-credential:v1:11:22:ssh_key:1';
 $vaultPayload = ['username'=>'vault-test-user','private_key'=>"-----BEGIN PRIVATE KEY-----\ntest-material\n-----END PRIVATE KEY-----"];
 $encryptedVault = $vault->encrypt($vaultPayload, $vaultAad);
