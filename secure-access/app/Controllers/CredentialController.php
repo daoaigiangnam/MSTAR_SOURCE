@@ -74,7 +74,7 @@ final class CredentialController
                 VALUES(:customer,:asset,:label,:type,:cipher,:nonce,:tag,:dek,:dek_nonce,:dek_tag,:kek,1,'active',:actor)");
             $s->execute(['customer'=>$customerId,'asset'=>$assetId,'label'=>$label,'type'=>$type,'cipher'=>$encrypted['secret_ciphertext'],'nonce'=>$encrypted['secret_nonce'],'tag'=>$encrypted['secret_tag'],'dek'=>$encrypted['wrapped_dek'],'dek_nonce'=>$encrypted['wrapped_dek_nonce'],'dek_tag'=>$encrypted['wrapped_dek_tag'],'kek'=>$encrypted['kek_version'],'actor'=>$uid]);
             $id=(int)$pdo->lastInsertId();
-            (new AuditLogger())->record($uid,'credentials.created','success',$request->ip(),(string)$id);
+            (new AuditLogger())->recordResource($uid,(int)$customerId,'credentials.created','credential','success',$request->ip(),(string)$id);
             Response::json(['success'=>true,'data'=>['id'=>$id,'secret_version'=>1]],201);
         }catch(Throwable $e){error_log('Credential create failed: '.$e->getMessage());Response::json(['success'=>false,'error'=>['code'=>'VAULT_UNAVAILABLE','message'=>'Credential could not be stored.']],503);}
     }
@@ -90,7 +90,7 @@ final class CredentialController
             $pdo=Database::connection();$s=$pdo->prepare("UPDATE credentials SET secret_ciphertext=:cipher,secret_nonce=:nonce,secret_tag=:tag,wrapped_dek=:dek,wrapped_dek_nonce=:dek_nonce,wrapped_dek_tag=:dek_tag,kek_version=:kek,secret_version=:version,updated_by=:actor WHERE id=:id AND status='active' AND secret_version=:old_version");
             $s->execute(['cipher'=>$encrypted['secret_ciphertext'],'nonce'=>$encrypted['secret_nonce'],'tag'=>$encrypted['secret_tag'],'dek'=>$encrypted['wrapped_dek'],'dek_nonce'=>$encrypted['wrapped_dek_nonce'],'dek_tag'=>$encrypted['wrapped_dek_tag'],'kek'=>$encrypted['kek_version'],'version'=>$version,'actor'=>$uid,'id'=>$id,'old_version'=>$row['secret_version']]);
             if($s->rowCount()!==1)Response::json(['success'=>false,'error'=>['code'=>'ROTATION_CONFLICT','message'=>'Credential changed concurrently. Reload and retry.']],409);
-            (new AuditLogger())->record($uid,'credentials.rotated','success',$request->ip(),(string)$id);
+            (new AuditLogger())->recordResource($uid,(int)$row['customer_id'],'credentials.rotated','credential','success',$request->ip(),(string)$id);
             Response::json(['success'=>true,'data'=>['id'=>(int)$id,'secret_version'=>$version]]);
         }catch(Throwable $e){error_log('Credential rotation failed: '.$e->getMessage());Response::json(['success'=>false,'error'=>['code'=>'VAULT_UNAVAILABLE','message'=>'Credential rotation failed.']],503);}
     }
@@ -102,7 +102,7 @@ final class CredentialController
         $s=$pdo->prepare("UPDATE credentials SET status='revoked',revoked_at=UTC_TIMESTAMP(6),updated_by=:actor WHERE id=:id AND status='active'");
         $s->execute(['actor'=>$uid,'id'=>$id]);
         $pdo->prepare('DELETE FROM credential_user_grants WHERE credential_id=:id')->execute(['id'=>$id]);
-        (new AuditLogger())->record($uid,'credentials.revoked','success',$request->ip(),(string)$id);
+        (new AuditLogger())->recordResource($uid,(int)$row['customer_id'],'credentials.revoked','credential','success',$request->ip(),(string)$id);
         Response::json(['success'=>true,'data'=>['id'=>(int)$id,'revoked'=>true]]);
     }
 
@@ -117,7 +117,7 @@ final class CredentialController
         $canUse=!empty($in['can_use'])?1:0;$canManage=!empty($in['can_manage'])?1:0;
         $s=$pdo->prepare('INSERT INTO credential_user_grants(credential_id,customer_id,user_id,can_view_metadata,can_use,can_manage,granted_by) VALUES(:credential,:customer,:user,1,:use,:manage,:actor) ON DUPLICATE KEY UPDATE can_view_metadata=1,can_use=VALUES(can_use),can_manage=VALUES(can_manage),granted_by=VALUES(granted_by)');
         $s->execute(['credential'=>$id,'customer'=>$row['customer_id'],'user'=>$target,'use'=>$canUse,'manage'=>$canManage,'actor'=>$uid]);
-        (new AuditLogger())->record($uid,'credentials.granted','success',$request->ip(),$id.':'.$target);
+        (new AuditLogger())->recordResource($uid,(int)$row['customer_id'],'credentials.granted','credential_grant','success',$request->ip(),$id.':'.$target);
         Response::json(['success'=>true,'data'=>['credential_id'=>(int)$id,'user_id'=>(int)$target,'can_use'=>(bool)$canUse,'can_manage'=>(bool)$canManage]]);
     }
 
