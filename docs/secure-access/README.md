@@ -36,6 +36,7 @@ When staff leave, administrators disable the portal identity and the platform re
 - [API Specification](./API-SPECIFICATION.md)
 - [Security Design](./SECURITY-DESIGN.md)
 - [MVP Roadmap and Acceptance Criteria](./MVP-PLAN.md)
+- [Production Readiness Checklist](./PRODUCTION-READINESS-CHECKLIST.md)
 
 ## Important scope clarification
 
