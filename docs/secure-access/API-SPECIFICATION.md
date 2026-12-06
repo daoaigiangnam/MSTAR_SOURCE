@@ -212,6 +212,7 @@ Migration 008 extends the existing `access_sessions` table with credential bindi
 | GET | `/api/v1/access-requests` | `access.read` | List tenant-scoped access requests |
 | POST | `/api/v1/access-requests` | `access.request` + `credentials.use` | Request SSH access |
 | POST | `/api/v1/access-requests/{id}/approve` | `access.approve` | Approve a pending request |
+| POST | `/api/v1/access-requests/{id}/launch-ticket` | Request owner + `access.request` + `credentials.use` | Issue a 30-second one-time Gateway launch ticket |
 | POST | `/api/v1/access-requests/{id}/deny` | `access.approve` | Deny a pending request with reason |
 | POST | `/api/v1/access-requests/{id}/cancel` | `access.request` | Requester cancels before Gateway launch |
 
@@ -227,6 +228,10 @@ Request body:
 
 The API accepts only an active asset with a registered SSH endpoint and an active password/SSH-key credential attached to the same asset and customer. Non-platform users must have an explicit `can_use` grant for that credential. An explicit deny or out-of-window access policy blocks the request. All requests enter `requested` and require approval; a request expires after 15 minutes. Approval revalidates the requester, account and tenant membership, active customer/asset, credential state and per-user `can_use` grant, SSH endpoint and policy, then authorizes a 30-minute launch window. Self-approval and self-denial are prohibited.
 
-The control plane does not open a network connection, execute SSH, or return credential material. `authorized` means only that the request passed approval and is eligible for a future trusted Gateway launch. Gateway data-plane integration, session start/stop callbacks, credential injection, recording, and live session heartbeats are not included in this milestone.
+After approval, the requester may call `POST /api/v1/access-requests/{id}/launch-ticket`. The API rechecks the request owner, MFA-backed session, active user/customer/asset, SSH endpoint, credential state/type/expiry, current `can_use` grant, and current access policy. It returns a cryptographically random 256-bit URL-safe bearer ticket valid for 30 seconds. Only the SHA-256 hash is persisted. Issuing a new ticket revokes any previous unconsumed ticket for that access session. The ticket contains no username, password, private key, or other credential material. It is intended to be sent directly to a trusted Gateway over TLS and must never be written to logs or analytics.
+
+The migration `009_gateway_launch_tickets.sql` creates the ticket table with expiry, consumption, and revocation fields. This API milestone issues tickets but does not yet provide the Gateway redemption endpoint or an SSH/WebSocket data plane. A ticket must not be treated as a usable SSH session until the trusted Gateway has redeemed it and the server has recorded the launch state.
+
+The control plane does not open a network connection or execute SSH. `authorized` means only that the request passed approval and is eligible for a future trusted Gateway launch. Gateway ticket redemption, credential injection, session start/stop callbacks, recording, and live session heartbeats remain subsequent milestones.
 
 All state-changing operations require the session CSRF token. Approval and denial actions are audited with customer scope. The browser must never receive decrypted Vault secrets.
