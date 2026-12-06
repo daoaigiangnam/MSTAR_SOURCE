@@ -34,19 +34,19 @@ $vaultKeyFile = tempnam(sys_get_temp_dir(), 'msa-vault-key-');
 $vaultKey = base64_encode(random_bytes(32));
 file_put_contents($vaultKeyFile, $vaultKey);
 $_ENV['VAULT_KEK_FILE'] = $vaultKeyFile;
-$vault = new \\MTechcare\\SecureAccess\\Services\\VaultCrypto();
+$vault = new \MTechcare\\SecureAccess\\Services\\VaultCrypto();
 $vaultAad = 'mtechcare-credential:v1:11:22:ssh_key:1';
-$vaultPayload = ['username'=>'vault-test-user','private_key'=>"-----BEGIN PRIVATE KEY-----\\ntest-material\\n-----END PRIVATE KEY-----"];
+$vaultPayload = ['username'=>'vault-test-user','private_key'=>"-----BEGIN PRIVATE KEY-----\ntest-material\n-----END PRIVATE KEY-----"];
 $encryptedVault = $vault->encrypt($vaultPayload, $vaultAad);
 $assert(isset($encryptedVault['secret_ciphertext'],$encryptedVault['wrapped_dek'],$encryptedVault['secret_nonce'],$encryptedVault['secret_tag']), 'Vault stores encrypted payload and wrapped data key');
 $assert($vault->decrypt($encryptedVault, $vaultAad) === $vaultPayload, 'Vault decrypts authenticated payload');
 $aadRejected = false;
-try { $vault->decrypt($encryptedVault, $vaultAad . ':tampered'); } catch (\\RuntimeException $e) { $aadRejected = true; }
+try { $vault->decrypt($encryptedVault, $vaultAad . ':tampered'); } catch (\RuntimeException $e) { $aadRejected = true; }
 $assert($aadRejected, 'Vault rejects modified associated data');
 $tamperedVault = $encryptedVault;
 $tamperedVault['secret_ciphertext'][0] = chr(ord($tamperedVault['secret_ciphertext'][0]) ^ 1);
 $tamperRejected = false;
-try { $vault->decrypt($tamperedVault, $vaultAad); } catch (\\RuntimeException $e) { $tamperRejected = true; }
+try { $vault->decrypt($tamperedVault, $vaultAad); } catch (\RuntimeException $e) { $tamperRejected = true; }
 $assert($tamperRejected, 'Vault rejects modified ciphertext');
 unlink($vaultKeyFile);
 unset($_ENV['VAULT_KEK_FILE']);
