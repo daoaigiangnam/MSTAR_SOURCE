@@ -117,9 +117,10 @@ func sshConfig(s secret)(*ssh.ClientConfig,error) {
 	return &ssh.ClientConfig{User:s.Username,Auth:auth,Timeout:8*time.Second},nil
 }
 func originAllowed(origin string,allowed []string)bool { for _,v:=range allowed { if v=="*" { return false };if v!=""&&v==origin{return true} };return false }
-var upgrader=websocket.Upgrader{ReadBufferSize:4096,WriteBufferSize:4096,CheckOrigin:func(*http.Request)bool{return false}}
+
 func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http.Request) {
 	if !originAllowed(r.Header.Get("Origin"),cfg.AllowedOrigins){http.Error(w,"origin denied",http.StatusForbidden);return}
+	upgrader:=websocket.Upgrader{ReadBufferSize:4096,WriteBufferSize:4096,CheckOrigin:func(req *http.Request)bool{return originAllowed(req.Header.Get("Origin"),cfg.AllowedOrigins)}}
 	conn,err:=upgrader.Upgrade(w,r,nil);if err!=nil{return};defer conn.Close();conn.SetReadLimit(4096)
 	_ = conn.SetReadDeadline(time.Now().Add(8*time.Second))
 	_,raw,err:=conn.ReadMessage();if err!=nil{return}
@@ -128,10 +129,14 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
 	data,err:=redeem(ctx,cfg,msg.Ticket);if err!=nil{log.Printf("gateway redemption rejected: %v",err);_=conn.WriteMessage(websocket.CloseMessage,websocket.FormatCloseMessage(websocket.ClosePolicyViolation,"access request rejected"));return}
 	sec,err:=decrypt(cfg,data.Credential);if err!=nil{log.Printf("gateway Vault decrypt failed: %v",err);_=conn.WriteMessage(websocket.CloseMessage,websocket.FormatCloseMessage(websocket.CloseInternalServerErr,"credential unavailable"));return}
 	clientCfg,err:=sshConfig(sec);if err!=nil{log.Printf("gateway SSH credential invalid: %v",err);return};clientCfg.HostKeyCallback=known
+	connectSeconds:=data.Limits.ConnectBySeconds;if connectSeconds<=0||connectSeconds>30{connectSeconds=30}
+	connectCtx,cancelConnect:=context.WithTimeout(r.Context(),time.Duration(connectSeconds)*time.Second);defer cancelConnect()
 	address:=net.JoinHostPort(data.Asset.Host,fmt.Sprint(data.Asset.Port))
 	dialer:=net.Dialer{Timeout:8*time.Second}
-	rawConn,err:=dialer.DialContext(r.Context(),"tcp",address);if err!=nil{log.Printf("SSH dial failed for session %s: %v",data.AccessSessionID,err);return}
+	rawConn,err:=dialer.DialContext(connectCtx,"tcp",address);if err!=nil{log.Printf("SSH dial failed for session %s: %v",data.AccessSessionID,err);return}
+	_ = rawConn.SetDeadline(time.Now().Add(time.Duration(connectSeconds)*time.Second))
 	sshConn,chans,reqs,err:=ssh.NewClientConn(rawConn,address,clientCfg);if err!=nil{rawConn.Close();log.Printf("SSH handshake failed for session %s: %v",data.AccessSessionID,err);return}
+	_ = rawConn.SetDeadline(time.Time{})
 	sshClient:=ssh.NewClient(sshConn,chans,reqs);defer sshClient.Close()
 	session,err:=sshClient.NewSession();if err!=nil{return};defer session.Close()
 	stdin,err:=session.StdinPipe();if err!=nil{return};stdout,err:=session.StdoutPipe();if err!=nil{return};stderr,err:=session.StderrPipe();if err!=nil{return}
