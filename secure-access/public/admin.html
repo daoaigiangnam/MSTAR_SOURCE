@@ -88,6 +88,27 @@
  <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>Tài sản</th><th>Khách hàng</th><th>Loại</th><th>IP quản trị</th><th>Mức độ</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead><tbody id="assetRows"><tr><td colspan="7">Đang tải...</td></tr></tbody></table></div>
  <div id="assetDetail" class="hint" style="white-space:pre-wrap;margin-top:12px"></div>
 </div>
+<div class="panel hidden" id="vaultPanel" style="margin-top:16px">
+ <div class="toolbar"><div><h2>Credential Vault</h2><div class="hint">Thông tin đăng nhập được mã hóa; giao diện chỉ hiển thị metadata, không đọc lại secret</div></div><button id="reloadVault" class="secondary">Tải Vault</button></div>
+ <div id="vaultAlert" class="alert hidden"></div>
+ <form id="vaultForm">
+  <div class="grid2">
+   <div class="field"><label for="vaultCustomer">Khách hàng</label><select id="vaultCustomer" required><option value="">Chọn khách hàng</option></select></div>
+   <div class="field"><label for="vaultAsset">Tài sản</label><select id="vaultAsset" required><option value="">Chọn tài sản</option></select></div>
+   <div class="field"><label for="vaultLabel">Tên credential</label><input id="vaultLabel" required maxlength="190" placeholder="VD: Administrator / SSH"></div>
+   <div class="field"><label for="vaultType">Loại credential</label><select id="vaultType"><option value="password">Username / Password</option><option value="ssh_key">SSH Private Key</option><option value="api_token">API Token</option><option value="other">Other</option></select></div>
+   <div class="field"><label for="vaultUsername">Username (nếu có)</label><input id="vaultUsername" autocomplete="off"></div>
+   <div class="field"><label for="vaultPassword">Password</label><input id="vaultPassword" type="password" autocomplete="new-password"></div>
+   <div class="field"><label for="vaultPrivateKey">SSH Private Key</label><textarea id="vaultPrivateKey" rows="4" style="width:100%;padding:10px;border:1px solid #d8e0eb;border-radius:9px"></textarea></div>
+   <div class="field"><label for="vaultPassphrase">Private Key Passphrase</label><input id="vaultPassphrase" type="password" autocomplete="new-password"></div>
+   <div class="field"><label for="vaultToken">API Token / Secret</label><input id="vaultToken" type="password" autocomplete="new-password"></div>
+   <div class="field"><label for="vaultNotes">Ghi chú bí mật (tùy chọn)</label><input id="vaultNotes" type="password" autocomplete="off"></div>
+  </div>
+  <p class="hint">Secret chỉ được gửi một lần qua HTTPS và mã hóa trước khi ghi database. Không thể xem lại trên giao diện sau khi lưu. Muốn thay secret, sử dụng quy trình rotation.</p>
+  <button type="submit">+ Lưu Credential</button>
+ </form>
+ <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>Credential</th><th>Tài sản</th><th>Loại</th><th>Version</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="vaultRows"><tr><td colspan="6">Đang tải...</td></tr></tbody></table></div>
+</div>
 <div class="footer">M-Techcare Secure Access · Session-based authentication · MFA required</div>
 </div>
 <script>
@@ -143,7 +164,7 @@ const verifyMfa=async event=>{
  event.preventDefault();
  try{
   const d=await api(mfaMode==='confirm'?'/auth/mfa/confirm':'/auth/mfa/verify','POST',{code:$('otp').value.trim()});
-  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('customerPanel',true);show('assetPanel',true);show('topActions',true);await loadUsers();await loadCustomers();await loadAssetTypes();await loadAssets();
+  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('customerPanel',true);show('assetPanel',true);show('vaultPanel',true);show('topActions',true);await loadUsers();await loadCustomers();await loadAssetTypes();await loadAssets();await loadVault();
  }catch(e){alert('mfaInfo',e.message,'error');}
 };
 const renderUsers=()=>{
@@ -169,7 +190,7 @@ const renderUsers=()=>{
 };
 const loadCustomers=async()=>{
  try{
-  const d=await api('/customers');const customerSelect=$('assetCustomer');const selected=customerSelect.value;customerSelect.replaceChildren();const first=document.createElement('option');first.value='';first.textContent='Chọn khách hàng';customerSelect.append(first);(d.items||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name+' ('+c.code+')';customerSelect.append(o);});if(selected)customerSelect.value=selected;const rows=$('customerRows');rows.replaceChildren();const items=d.items||[];
+  const d=await api('/customers');const vaultSelect=$('vaultCustomer');if(vaultSelect){const vaultSelected=vaultSelect.value;vaultSelect.replaceChildren();const vo=document.createElement('option');vo.value='';vo.textContent='Chọn khách hàng';vaultSelect.append(vo);(d.items||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name+' ('+c.code+')';vaultSelect.append(o);});if(vaultSelected)vaultSelect.value=vaultSelected;}const customerSelect=$('assetCustomer');const selected=customerSelect.value;customerSelect.replaceChildren();const first=document.createElement('option');first.value='';first.textContent='Chọn khách hàng';customerSelect.append(first);(d.items||[]).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name+' ('+c.code+')';customerSelect.append(o);});if(selected)customerSelect.value=selected;const rows=$('customerRows');rows.replaceChildren();const items=d.items||[];
   if(!items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Chưa có khách hàng trong phạm vi được cấp.';tr.append(td);rows.append(tr);return;}
   items.forEach(c=>{
    const tr=document.createElement('tr');
@@ -181,6 +202,25 @@ const loadCustomers=async()=>{
   });
   hideAlert('customerAlert');
  }catch(e){alert('customerAlert',e.message,'error');}
+};
+const loadVaultAssets=async()=>{
+ const customerId=$('vaultCustomer').value;const select=$('vaultAsset');select.replaceChildren();const first=document.createElement('option');first.value='';first.textContent='Chọn tài sản';select.append(first);if(!customerId)return;
+ const d=await api('/assets?customer_id='+encodeURIComponent(customerId));(d.items||[]).forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=a.name+' ('+(a.management_ip||a.hostname||'')+')';select.append(o);});
+};
+const loadVault=async()=>{
+ try{
+  const d=await api('/credentials');const rows=$('vaultRows');rows.replaceChildren();const items=d.items||[];
+  if(!items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Chưa có credential được cấp quyền hiển thị.';tr.append(td);rows.append(tr);return;}
+  items.forEach(c=>{
+   const tr=document.createElement('tr'),td1=document.createElement('td'),b=document.createElement('strong'),sub=document.createElement('div');b.textContent=c.label;sub.className='sub';sub.textContent='ID '+c.id;td1.append(b,sub);
+   const td2=document.createElement('td');td2.textContent=c.asset_name;
+   const td3=document.createElement('td');td3.textContent=c.credential_type;
+   const td4=document.createElement('td');td4.textContent='v'+c.secret_version;
+   const td5=document.createElement('td'),badge=document.createElement('span');badge.className='pill '+c.status;badge.textContent=c.status;td5.append(badge);
+   const td6=document.createElement('td'),btn=document.createElement('button');btn.className='danger';btn.textContent='Thu hồi';btn.addEventListener('click',async()=>{if(!window.confirm('Thu hồi credential '+c.label+'?'))return;try{await api('/credentials/'+encodeURIComponent(c.id)+'/revoke','POST',{});await loadVault();alert('vaultAlert','Đã thu hồi credential.','ok');}catch(e){alert('vaultAlert',e.message,'error');}});td6.append(btn);tr.append(td1,td2,td3,td4,td5,td6);rows.append(tr);
+  });
+  hideAlert('vaultAlert');
+ }catch(e){alert('vaultAlert',e.message,'error');}
 };
 const loadAssetTypes=async()=>{
  try{const d=await api('/asset-types');const select=$('assetType');select.replaceChildren();const first=document.createElement('option');first.value='';first.textContent='Chọn loại tài sản';select.append(first);(d.items||[]).forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.name+' ('+t.code+')';select.append(o);});}
@@ -232,14 +272,17 @@ $('createForm').addEventListener('submit',async event=>{
   $('createForm').reset();show('createPanel',false);alert('dashboardAlert','Tạo tài khoản thành công. Nhân viên cần đăng ký MFA khi đăng nhập lần đầu.','ok');await loadUsers();
  }catch(e){alert('createAlert',e.message,'error');}
 });
-$('refreshBtn').addEventListener('click',()=>{loadUsers();loadCustomers();loadAssets();});
+$('refreshBtn').addEventListener('click',()=>{loadUsers();loadCustomers();loadAssets();loadVault();});
 $('reloadCustomers').addEventListener('click',loadCustomers);
 $('reloadAssets').addEventListener('click',loadAssets);
+$('reloadVault').addEventListener('click',loadVault);
+$('vaultCustomer').addEventListener('change',()=>loadVaultAssets().catch(e=>alert('vaultAlert',e.message,'error')));
+$('vaultForm').addEventListener('submit',async event=>{event.preventDefault();const secret={};[['username','vaultUsername'],['password','vaultPassword'],['private_key','vaultPrivateKey'],['passphrase','vaultPassphrase'],['token','vaultToken'],['notes','vaultNotes']].forEach(([key,id])=>{const value=$(id).value;if(value)secret[key]=value;});try{await api('/credentials','POST',{customer_id:$('vaultCustomer').value,asset_id:$('vaultAsset').value,label:$('vaultLabel').value.trim(),credential_type:$('vaultType').value,secret});$('vaultForm').reset();$('vaultAsset').replaceChildren();['vaultPassword','vaultPrivateKey','vaultPassphrase','vaultToken','vaultNotes'].forEach(id=>$(id).value='');alert('vaultAlert','Đã mã hóa và lưu credential. Secret không được trả lại từ API.','ok');await loadVault();}catch(e){alert('vaultAlert',e.message,'error');}});
 $('assetForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/assets','POST',{customer_id:$('assetCustomer').value,type_id:$('assetType').value,name:$('assetName').value.trim(),hostname:$('assetHostname').value.trim(),management_ip:$('assetIP').value.trim(),manufacturer:$('assetManufacturer').value.trim(),model:$('assetModel').value.trim(),serial_number:$('assetSerial').value.trim(),environment:$('assetEnvironment').value||null,criticality:$('assetCriticality').value,status:'active'});$('assetForm').reset();$('assetCriticality').value='medium';alert('assetAlert','Đã tạo tài sản.','ok');await loadAssets();}catch(e){alert('assetAlert',e.message,'error');}});
 $('customerForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/customers','POST',{code:$('customerCode').value.trim(),name:$('customerName').value.trim(),contact_name:$('customerContact').value.trim(),contact_email:$('customerEmail').value.trim(),contact_phone:$('customerPhone').value.trim()});$('customerForm').reset();alert('customerAlert','Đã tạo khách hàng.','ok');await loadCustomers();}catch(e){alert('customerAlert',e.message,'error');}});
 $('logoutBtn').addEventListener('click',async()=>{
  try{await api('/auth/logout','POST',{});}catch(e){}
- csrf='';users=[];show('dashboard',false);show('customerPanel',false);show('assetPanel',false);show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
+ csrf='';users=[];show('dashboard',false);show('customerPanel',false);show('assetPanel',false);show('vaultPanel',false);show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
 });
 })();
 </script>
