@@ -116,6 +116,8 @@ final class AccessSessionController
                 Response::json(['success'=>false,'error'=>['code'=>'REQUEST_NOT_PENDING','message'=>'The request is no longer pending or has expired.']],409);
             $active=$pdo->prepare("SELECT 1 FROM users WHERE id=:user AND status='active'");$active->execute(['user'=>$row['user_id']]);
             if(!$active->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'REQUESTER_UNAVAILABLE','message'=>'The requester account is unavailable.']],409);
+            if(!$this->userHasPermission($pdo,(int)$row['user_id'],'access.request')||!$this->userHasPermission($pdo,(int)$row['user_id'],'credentials.use'))
+                Response::json(['success'=>false,'error'=>['code'=>'REQUESTER_PERMISSION_REVOKED','message'=>'The requester no longer has the required access permissions.']],409);
             $member=$pdo->prepare("SELECT 1 FROM customer_members WHERE customer_id=:customer AND user_id=:user");
             if(!AccessControl::isPlatformAdmin((int)$row['user_id'])){$member->execute(['customer'=>$row['customer_id'],'user'=>$row['user_id']]);if(!$member->fetchColumn())Response::json(['success'=>false,'error'=>['code'=>'REQUESTER_TENANT_REVOKED','message'=>'The requester is no longer assigned to this customer.']],409);}
             $assetState=$pdo->prepare("SELECT a.status asset_status,c.status customer_status FROM assets a INNER JOIN customers c ON c.id=a.customer_id WHERE a.id=:asset AND a.customer_id=:customer");
@@ -172,6 +174,20 @@ final class AccessSessionController
         $u->execute(['actor'=>$uid,'id'=>$id]);
         (new AuditLogger())->recordResource($uid,(int)$row['customer_id'],'access.ssh.cancelled','access_session','success',$request->ip(),$id);
         Response::json(['success'=>true,'data'=>['id'=>$id,'cancelled'=>$u->rowCount()===1]]);
+    }
+
+
+    private function userHasPermission(PDO $pdo,int $userId,string $permission): bool
+    {
+        $stmt=$pdo->prepare("SELECT 1 FROM users u
+            LEFT JOIN user_roles ur ON ur.user_id=u.id
+            LEFT JOIN role_permissions rp ON rp.role_id=ur.role_id
+            LEFT JOIN permissions p ON p.id=rp.permission_id AND p.code=:permission
+            WHERE u.id=:user AND u.status='active'
+              AND (u.is_admin=TRUE OR p.id IS NOT NULL)
+            LIMIT 1");
+        $stmt->execute(['permission'=>$permission,'user'=>$userId]);
+        return (bool)$stmt->fetchColumn();
     }
 
     private static function uuid(): string
