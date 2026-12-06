@@ -153,7 +153,9 @@ let accessAssets=[];
 let accessCredentials=[];
 let terminalSocket=null;
 let terminal=null;
-let terminalFit=null;\nlet auditPage=1;\nlet auditPages=1;
+let terminalFit=null;
+let auditPage=1;
+let auditPages=1;
 const api = async (path, method='GET', body=null) => {
  const options={method,credentials:'same-origin',headers:{'Accept':'application/json'}};
  if(body!==null){options.headers['Content-Type']='application/json';options.headers['X-CSRF-Token']=csrf;options.body=JSON.stringify(body);}
@@ -353,7 +355,12 @@ const fitTerminal=()=>{if(terminalFit&&terminalSocket&&terminalSocket.readyState
 const disconnectTerminal=()=>{if(terminalSocket){terminalSocket.close(1000,'user requested disconnect');terminalSocket=null;}show('terminalPanel',false);loadAccessRequests();};
 $('accessAsset').addEventListener('change',updateAccessCredentials);
 $('accessRequestForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/access-requests','POST',{asset_id:$('accessAsset').value,credential_id:$('accessCredential').value,reason:$('accessReason').value.trim()});$('accessReason').value='';alert('accessAlert','Đã gửi yêu cầu. Chờ người có quyền phê duyệt.','ok');await loadAccessRequests();}catch(e){alert('accessAlert',e.message,'error');}});
-$('reloadAccess').addEventListener('click',()=>{loadAccessOptions();loadAccessRequests();loadAuditLogs();});\n$('reloadAudit').addEventListener('click',()=>{auditPage=1;loadAuditLogs();});\n['auditFrom','auditTo','auditResult'].forEach(id=>$(id).addEventListener('change',()=>{auditPage=1;loadAuditLogs();}));\n$('auditAction').addEventListener('change',()=>{auditPage=1;loadAuditLogs();});\n$('auditPrev').addEventListener('click',()=>{if(auditPage>1){auditPage--;loadAuditLogs();}});\n$('auditNext').addEventListener('click',()=>{if(auditPage<auditPages){auditPage++;loadAuditLogs();}});
+$('reloadAccess').addEventListener('click',()=>{loadAccessOptions();loadAccessRequests();loadAuditLogs();});
+$('reloadAudit').addEventListener('click',()=>{auditPage=1;loadAuditLogs();});
+['auditFrom','auditTo','auditResult'].forEach(id=>$(id).addEventListener('change',()=>{auditPage=1;loadAuditLogs();}));
+$('auditAction').addEventListener('change',()=>{auditPage=1;loadAuditLogs();});
+$('auditPrev').addEventListener('click',()=>{if(auditPage>1){auditPage--;loadAuditLogs();}});
+$('auditNext').addEventListener('click',()=>{if(auditPage<auditPages){auditPage++;loadAuditLogs();}});
 $('terminalClose').addEventListener('click',disconnectTerminal);
 
 const loadUsers=async()=>{
