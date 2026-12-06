@@ -41,6 +41,9 @@ try{
     $insertUser=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Integration Test','not-a-login-hash','active',0)");
     $insertUser->execute(['u'=>'it-'.$suffix,'e'=>'it-'.$suffix.'@example.invalid']);
     $userId=(int)$pdo->lastInsertId();
+    $otherUser=$insertUser;
+    $otherUser->execute(['u'=>'it-other-'.$suffix,'e'=>'it-other-'.$suffix.'@example.invalid']);
+    $otherUserId=(int)$pdo->lastInsertId();
     $legacyAdmin=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Legacy Admin','not-a-login-hash','active',1)");
     $legacyAdmin->execute(['u'=>'legacy-'.$suffix,'e'=>'legacy-'.$suffix.'@example.invalid']);
     $legacyAdminId=(int)$pdo->lastInsertId();
@@ -67,7 +70,7 @@ try{
     $grant=$pdo->prepare("INSERT INTO credential_user_grants(credential_id,customer_id,user_id,can_view_metadata,can_use,can_manage,granted_by) VALUES(:credential,:customer,:user,1,1,0,:actor)");
     $grant->execute(['credential'=>$credentialId,'customer'=>$customerA,'user'=>$userId,'actor'=>$userId]);
     $crossGrantRejected=false;
-    try{$grant->execute(['credential'=>$credentialId,'customer'=>$customerB,'user'=>$userId,'actor'=>$userId]);}
+    try{$grant->execute(['credential'=>$credentialId,'customer'=>$customerB,'user'=>$otherUserId,'actor'=>$userId]);}
     catch(PDOException $e){$crossGrantRejected=true;}
     $assert($crossGrantRejected,'Composite foreign key rejects cross-customer credential grant');
 
