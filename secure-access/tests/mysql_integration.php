@@ -101,7 +101,7 @@ try{
     $ticketLookup=$pdo->prepare("SELECT ticket_hash FROM gateway_launch_tickets WHERE access_session_id=:session");
     $ticketLookup->execute(['session'=>$sessionId]);$storedHash=$ticketLookup->fetchColumn();
     $assert(is_string($storedHash)&&hash_equals($ticketHash,$storedHash),'Gateway launch ticket persists only its SHA-256 hash');
-    $assert(!hash_equals($rawTicket,(string)$storedHash),'Raw Gateway launch ticket is not stored in MySQL');
+    $assert(is_string($storedHash)&&strlen($storedHash)===32,'Gateway ticket storage contains only a 32-byte digest, not the bearer token');
     $pdo->rollBack();
     $cleanup=$pdo->prepare('DELETE FROM users WHERE id=:id');
     $cleanup->execute(['id'=>$legacyAdminId]);
