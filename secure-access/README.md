@@ -265,3 +265,18 @@ Before starting Compose, configure these additional values in `.env`:
 Provision host keys out of band from a trusted source. Do not generate trust by blindly running `ssh-keyscan` against an unverified target. The Gateway service is not published directly; only Nginx exposes the WebSocket route. See [gateway README](gateway/README.md).
 
 This is an experimental data-plane milestone. It does not yet implement Control Plane lifecycle callbacks, active-session heartbeat, central termination/revocation, recording, or production concurrency/rate limits. Do not enable production customer access until these controls and independent security testing are complete.
+
+
+## v0.9.5 – Browser SSH Terminal
+
+The Admin Console now includes an SSH Access panel to submit requests, view the caller's requests, approve requests when the current user has `access.approve` within the tenant, and launch an authorized SSH session in an embedded browser terminal. The terminal uses xterm.js 5.5.0 and FitAddon 0.10.0 from pinned jsDelivr URLs; offline deployments should vendor these assets same-origin.
+
+The browser receives only a 30-second single-use launch ticket. The Go Gateway redeems it, decrypts the Vault envelope in memory, verifies the pinned SSH host key, and proxies PTY bytes over WebSocket. Credentials are never returned to the browser.
+
+The Gateway now calls the signed lifecycle endpoint after PTY shell startup (`active`), on setup failure after redemption (`failed`), and when an active WebSocket/PTY handler exits (`terminated`). The callback uses HMAC-SHA256, a fresh nonce and a timestamp.
+
+The access-request inbox is tenant-scoped: ordinary users see their own requests; users with `access.approve` also see requests in customers where they are members; platform administrators retain platform-wide visibility. The requester cannot approve their own request.
+
+See [BROWSER-TERMINAL.md](../docs/secure-access/BROWSER-TERMINAL.md).
+
+**Not production-ready:** heartbeat and administrator-initiated remote termination are not implemented; an ungraceful Gateway crash can leave a stale session. Terminal recording, concurrent-session quotas, browser compatibility testing, real SSH end-to-end testing, independent security review, and penetration testing remain outstanding.
