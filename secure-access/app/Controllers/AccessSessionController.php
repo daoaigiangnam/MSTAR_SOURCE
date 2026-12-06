@@ -33,8 +33,8 @@ final class AccessSessionController
               LEFT JOIN credentials cr ON cr.id=s.credential_id AND cr.customer_id=s.customer_id
               LEFT JOIN users ap ON ap.id=s.approved_by";
         if(!AccessControl::isPlatformAdmin($uid)){
-            $sql.=" INNER JOIN customer_members cm ON cm.customer_id=s.customer_id";
-            $where[]='cm.user_id=:member';$params['member']=$uid;
+            $sql.=" INNER JOIN customer_members cm ON cm.customer_id=s.customer_id AND cm.user_id=s.user_id";
+            $where[]='s.user_id=:requester';$params['requester']=$uid;
         }
         if($customerId){AccessControl::requireCustomerAccess($uid,(int)$customerId);$where[]='s.customer_id=:customer';$params['customer']=$customerId;}
         if($status!==''){$where[]='s.status=:status';$params['status']=$status;}
@@ -111,6 +111,7 @@ final class AccessSessionController
             $s=$pdo->prepare("SELECT * FROM access_sessions WHERE id=:id FOR UPDATE");$s->execute(['id'=>$id]);$row=$s->fetch(PDO::FETCH_ASSOC);
             if(!$row)Response::notFound();
             AccessControl::requireCustomerAccess($approver,(int)$row['customer_id']);
+            if((int)$row['user_id']===$approver)Response::json(['success'=>false,'error'=>['code'=>'SELF_APPROVAL_FORBIDDEN','message'=>'A requester cannot approve their own SSH access request.']],403);
             if($row['status']!=='requested'||strtotime((string)$row['expires_at'])<=time())
                 Response::json(['success'=>false,'error'=>['code'=>'REQUEST_NOT_PENDING','message'=>'The request is no longer pending or has expired.']],409);
             $active=$pdo->prepare("SELECT 1 FROM users WHERE id=:user AND status='active'");$active->execute(['user'=>$row['user_id']]);
@@ -143,6 +144,8 @@ final class AccessSessionController
         if($reason===''||self::length($reason)>1000)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'A denial reason is required (maximum 1000 characters).']],422);
         $pdo=Database::connection();$find=$pdo->prepare('SELECT customer_id,status FROM access_sessions WHERE id=:id');$find->execute(['id'=>$id]);$row=$find->fetch(PDO::FETCH_ASSOC);
         if(!$row)Response::notFound();AccessControl::requireCustomerAccess($approver,(int)$row['customer_id']);
+        $requester=$pdo->prepare('SELECT user_id FROM access_sessions WHERE id=:id');$requester->execute(['id'=>$id]);
+        if((int)$requester->fetchColumn()===$approver)Response::json(['success'=>false,'error'=>['code'=>'SELF_APPROVAL_FORBIDDEN','message'=>'A requester cannot deny their own SSH access request.']],403);
         $u=$pdo->prepare("UPDATE access_sessions SET status='denied',approved_by=:approver,approved_at=UTC_TIMESTAMP(6),denial_reason=:reason WHERE id=:id AND status='requested' AND expires_at>UTC_TIMESTAMP(6)");
         $u->execute(['approver'=>$approver,'reason'=>$reason,'id'=>$id]);if($u->rowCount()!==1)Response::json(['success'=>false,'error'=>['code'=>'REQUEST_NOT_PENDING','message'=>'The request is no longer pending or has expired.']],409);
         (new AuditLogger())->recordResource($approver,(int)$row['customer_id'],'access.ssh.denied','access_session','success',$request->ip(),$id);
