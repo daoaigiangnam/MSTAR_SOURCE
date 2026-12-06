@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace MTechcare\\SecureAccess\\Controllers;
+namespace MTechcare\SecureAccess\Controllers;
 
-use MTechcare\\SecureAccess\\Core\\Database;
-use MTechcare\\SecureAccess\\Core\\Request;
-use MTechcare\\SecureAccess\\Core\\Response;
-use MTechcare\\SecureAccess\\Services\\GatewayRequestAuthenticator;
+use MTechcare\SecureAccess\Core\Database;
+use MTechcare\SecureAccess\Core\Request;
+use MTechcare\SecureAccess\Core\Response;
+use MTechcare\SecureAccess\Services\GatewayRequestAuthenticator;
 use PDO;
 use PDOException;
 use Throwable;
