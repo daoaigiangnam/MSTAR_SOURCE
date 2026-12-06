@@ -6,6 +6,7 @@ on:
       - feature/mtechcare-secure-access
     paths:
       - "secure-access/**"
+      - "docs/secure-access/**"
       - ".github/workflows/secure-access-ci.yml"
   pull_request:
     paths:
