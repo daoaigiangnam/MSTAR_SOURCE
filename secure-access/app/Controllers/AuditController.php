@@ -33,7 +33,7 @@ final class AuditController
         foreach(['from'=>$from,'to'=>$to] as $field=>$date){
             if($date!==''&&!preg_match('/^\\d{4}-\\d{2}-\\d{2}$/',$date))
                 Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Dates must use YYYY-MM-DD format.']],422);
-            if($date!==''&&DateTimeImmutable::createFromFormat('!Y-m-d',$date)===false)
+            if($date!==''&&\\DateTimeImmutable::createFromFormat('!Y-m-d',$date)===false)
                 Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Invalid calendar date.']],422);
         }
         if($from!==''&&$to!==''&&$from>$to)
