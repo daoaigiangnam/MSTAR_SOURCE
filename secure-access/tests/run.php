@@ -60,6 +60,8 @@ $gatewayMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/0
 $gatewayController = file_get_contents(dirname(__DIR__) . '/app/Controllers/GatewayController.php');
 $gatewayAuth = file_get_contents(dirname(__DIR__) . '/app/Services/GatewayRequestAuthenticator.php');
 $gatewayNonceMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/010_gateway_request_nonces.sql');
+$gatewaySessionMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/011_gateway_session_control.sql');
+$gatewayTerminationController = file_get_contents(dirname(__DIR__) . '/app/Controllers/AccessSessionTerminationController.php');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'wrapped_dek'), 'Vault schema stores envelope-encrypted data keys');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'credential_user_grants'), 'Vault schema supports per-user grants');
 $assert(is_string($vaultController) && !str_contains($vaultController, "'secret'=>\$row"), 'Credential metadata API does not return secret payload');
@@ -73,6 +75,11 @@ $assert(is_string($gatewayAuth) && str_contains($gatewayAuth, 'abs(time()-(int)$
 $assert(is_string($gatewayController) && str_contains($gatewayController, 'TICKET_REPLAY_REJECTED'), 'Gateway redemption rejects ticket replay');
 $assert(is_string($gatewayController) && str_contains($gatewayController, 'secret_ciphertext'), 'Gateway receives encrypted Vault envelope, not plaintext secrets');
 $assert(is_string($gatewayNonceMigration) && str_contains($gatewayNonceMigration, 'PRIMARY KEY'), 'Gateway service request nonces have unique storage');
+$assert(is_string($gatewaySessionMigration) && str_contains($gatewaySessionMigration, 'access.terminate'), 'Session control migration grants termination permission');
+$assert(is_string($gatewayController) && str_contains($gatewayController, 'function heartbeat'), 'Control Plane exposes authenticated Gateway heartbeat');
+$assert(is_string($gatewayController) && str_contains($gatewayController, "'terminate'=>$terminate"), 'Gateway heartbeat communicates remote termination state');
+$assert(is_string($gatewayTerminationController) && str_contains($gatewayTerminationController, "status='terminating'"), 'Admin termination changes active session state to terminating');
+$assert(is_string($gatewayTerminationController) && str_contains($gatewayTerminationController, "requirePermission('access.terminate')"), 'Admin termination requires dedicated permission');
 
 fwrite(STDOUT, sprintf("Tests: %d, Failures: %d\n", $tests, count($failures)));
 foreach ($failures as $failure) fwrite(STDERR, "FAIL: {$failure}\n");
