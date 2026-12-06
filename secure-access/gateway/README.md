@@ -1,0 +1,32 @@
+# M-Techcare SSH Gateway (v0.9.3)
+
+A separate Go service that accepts browser WebSocket terminal connections, redeems one-time launch tickets with the Control Plane, decrypts the Vault envelope in memory, verifies SSH host keys against a pinned `known_hosts` file, and proxies an interactive PTY. It does not expose SSH credentials to the browser.
+
+## Configuration
+
+- `GATEWAY_LISTEN` (default `:8081`)
+- `CONTROL_PLANE_URL` (required, internal HTTPS URL)
+- `GATEWAY_HMAC_KEY_FILE` (required, base64 32-byte HMAC key)
+- `VAULT_KEK_FILE` (required, separate base64 32-byte Vault KEK)
+- `SSH_KNOWN_HOSTS_FILE` (required, pinned OpenSSH known_hosts file)
+- `GATEWAY_ALLOWED_ORIGINS` (comma-separated exact browser origins; wildcard is rejected)
+
+Mount HMAC key, Vault KEK and known_hosts read-only. Use TLS at the reverse proxy. Do not put secrets in environment values, command arguments, logs, or images.
+
+## Browser protocol
+
+1. Browser opens `wss://<console-host>/gateway/ws` with an allowed Origin.
+2. Within eight seconds it sends one text frame: `{"ticket":"<launch-ticket>"}`.
+3. Gateway signs the canonical Control Plane request using HMAC-SHA256, timestamp and random nonce.
+4. Control Plane consumes the ticket and returns an encrypted Vault envelope.
+5. Gateway decrypts the credential in memory, verifies the SSH host key and opens an interactive PTY.
+6. Gateway sends `{"type":"ready"}`; subsequent binary WebSocket frames carry terminal bytes. Text control frames support `{"type":"resize","cols":120,"rows":36}`.
+
+The launch ticket is not accepted in the URL or query string, avoiding common URL access-log leakage. Require HTTPS/WSS. Restrict the browser Origin to the exact console origin.
+
+## Important limits
+
+- This milestone provides the SSH data path and browser PTY proxy. It does not yet implement authenticated session lifecycle callbacks (launching-to-active, heartbeat, termination/revocation), session recording, clipboard/file transfer, RDP, or per-session audit streaming.
+- The Go service enforces a hard maximum duration of 30 minutes. Network policy must restrict the Gateway's outbound SSH destinations to approved customer networks.
+- Host key verification is mandatory. Provision known_hosts out of band; never use `ssh.InsecureIgnoreHostKey`.
+- Before production, add mTLS/service identity, callback lifecycle protocol, rate limits, concurrent session limits, hardened WebSocket origin/CSP policy, structured security audit, fuzzing and an independent penetration test.
