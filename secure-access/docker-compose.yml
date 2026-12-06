@@ -17,6 +17,8 @@ services:
       context: .
       dockerfile: docker/php/Dockerfile
     env_file: .env
+    secrets:
+      - vault_kek
     depends_on:
       mysql:
         condition: service_healthy
@@ -47,6 +49,10 @@ networks:
     internal: true
   data:
     internal: true
+
+secrets:
+  vault_kek:
+    file: ${VAULT_KEK_HOST_FILE:?Set VAULT_KEK_HOST_FILE in .env}
 
 volumes:
   mysql_data:
