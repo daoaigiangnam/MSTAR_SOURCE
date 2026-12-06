@@ -123,6 +123,30 @@ func sshConfig(s secret)(*ssh.ClientConfig,error) {
 func originAllowed(origin string,allowed []string)bool { for _,v:=range allowed { if v=="*" { return false };if v!=""&&v==origin{return true} };return false }
 
 
+type heartbeatMessage struct {
+    AccessSessionID string `json:"access_session_id"`
+    GatewaySessionRef string `json:"gateway_session_ref"`
+}
+type heartbeatResponse struct {
+    Success bool `json:"success"`
+    Data struct { Terminate bool `json:"terminate"`; IntervalSeconds int `json:"interval_seconds"` } `json:"data"`
+}
+func sendHeartbeat(ctx context.Context,cfg Config,data redemption)(bool,error) {
+    key,err:=read32(cfg.HMACKeyFile);if err!=nil{return false,err}
+    path:="/api/v1/internal/gateway/heartbeat"
+    body,err:=json.Marshal(heartbeatMessage{AccessSessionID:data.AccessSessionID,GatewaySessionRef:data.GatewaySessionRef});if err!=nil{return false,err}
+    nonceBytes:=make([]byte,32);if _,err=rand.Read(nonceBytes);err!=nil{return false,err}
+    nonce:=hex.EncodeToString(nonceBytes);parts:=strings.Split(signRequest(key,path,body,time.Now().UTC(),nonce),"|")
+    req,err:=http.NewRequestWithContext(ctx,http.MethodPost,cfg.ControlPlaneURL+path,bytes.NewReader(body));if err!=nil{return false,err}
+    req.Header.Set("Content-Type","application/json");req.Header.Set("X-Gateway-Timestamp",parts[0]);req.Header.Set("X-Gateway-Nonce",parts[1]);req.Header.Set("X-Gateway-Signature",parts[2])
+    client:=&http.Client{Timeout:5*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}
+    resp,err:=client.Do(req);if err!=nil{return false,err};defer resp.Body.Close()
+    raw,err:=io.ReadAll(io.LimitReader(resp.Body,1<<16));if err!=nil{return false,err}
+    var result heartbeatResponse
+    if resp.StatusCode!=http.StatusOK||json.Unmarshal(raw,&result)!=nil||!result.Success{return false,fmt.Errorf("control plane heartbeat rejected (HTTP %d)",resp.StatusCode)}
+    return result.Data.Terminate,nil
+}
+
 type lifecycleMessage struct {
     AccessSessionID string `json:"access_session_id"`
     GatewaySessionRef string `json:"gateway_session_ref"`
@@ -186,7 +210,42 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
 	go func(){defer func(){done<-struct{}{}}();for{kind,payload,e:=conn.ReadMessage();if e!=nil{return};if kind==websocket.BinaryMessage{if _,e=stdin.Write(payload);e!=nil{return}}else if kind==websocket.TextMessage{var ctl struct{Type string `json:"type"`;Cols int `json:"cols"`;Rows int `json:"rows"`};if json.Unmarshal(payload,&ctl)==nil&&ctl.Type=="resize"&&ctl.Cols>=20&&ctl.Cols<=500&&ctl.Rows>=5&&ctl.Rows<=200{_ = session.WindowChange(ctl.Rows,ctl.Cols)}}}}()
 	max:=data.Limits.SessionMaxSeconds;if max<=0||max>1800{max=1800}
 	timer:=time.NewTimer(time.Duration(max)*time.Second);defer timer.Stop()
-	select{case <-done:case <-timer.C:log.Printf("SSH session maximum duration reached: %s",data.AccessSessionID);case <-r.Context().Done():}
+    terminateSignal:=make(chan struct{},1)
+    heartbeatStop:=make(chan struct{})
+    go func(){
+        defer close(heartbeatStop)
+        ticker:=time.NewTicker(5*time.Second);defer ticker.Stop()
+        failures:=0
+        for {
+            select { case <-ticker.C:
+                heartbeatCtx,heartbeatCancel:=context.WithTimeout(context.Background(),5*time.Second)
+                terminate,heartbeatErr:=sendHeartbeat(heartbeatCtx,cfg,data)
+                heartbeatCancel()
+                if heartbeatErr!=nil {
+                    failures++
+                    log.Printf("Gateway heartbeat failed for session %s (%d/2): %v",data.AccessSessionID,failures,heartbeatErr)
+                    if failures>=2 { select { case terminateSignal<-struct{}{}: default: }; return }
+                    continue
+                }
+                failures=0
+                if terminate { log.Printf("Control Plane requested termination for session %s",data.AccessSessionID);select { case terminateSignal<-struct{}{}: default: };return }
+            case <-r.Context().Done(): return }
+        }
+    }()
+    select {
+    case <-done:
+    case <-timer.C:
+        log.Printf("SSH session maximum duration reached: %s",data.AccessSessionID)
+        lifecycleReason="maximum_session_duration_reached"
+    case <-terminateSignal:
+        lifecycleReason="administrator_termination"
+        _=conn.WriteControl(websocket.CloseMessage,websocket.FormatCloseMessage(websocket.ClosePolicyViolation,"session terminated by administrator"),time.Now().Add(time.Second))
+        _=session.Close()
+        _=sshClient.Close()
+    case <-r.Context().Done():
+        lifecycleReason="browser_or_gateway_connection_closed"
+    }
+    close(heartbeatStop)
 }
 func main(){
 	cfg:=loadConfig()
