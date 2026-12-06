@@ -10,5 +10,6 @@ RUN apk add --no-cache ca-certificates tzdata && addgroup -S gateway && adduser 
 WORKDIR /app
 COPY --from=build /out/secure-access-gateway /usr/local/bin/secure-access-gateway
 USER gateway
+HEALTHCHECK --interval=15s --timeout=3s --retries=3 CMD wget -q -O - http://127.0.0.1:8081/healthz || exit 1
 EXPOSE 8081
 ENTRYPOINT ["/usr/local/bin/secure-access-gateway"]
