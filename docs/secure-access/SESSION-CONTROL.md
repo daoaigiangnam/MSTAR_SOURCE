@@ -25,13 +25,13 @@ It requires an authenticated MFA session, CSRF protection, the dedicated permiss
 A Gateway host/container crash can prevent a final lifecycle callback. The CLI reconciler marks active sessions without a heartbeat for 30 seconds as `failed`, and launching sessions without a heartbeat for 45 seconds as `failed`:
 
 ```bash
-docker compose exec -T php-fpm php /var/www/html/bin/reconcile_gateway_sessions.php
+docker compose exec -T php-fpm php /var/www/app/bin/reconcile_gateway_sessions.php
 ```
 
 Schedule it once per minute on the application host (adjust the container working directory/path to the deployed image):
 
 ```cron
-* * * * * cd /opt/mtechcare-secure-access && docker compose exec -T php-fpm php /var/www/html/bin/reconcile_gateway_sessions.php >> /var/log/mtechcare-gateway-reconcile.log 2>&1
+* * * * * cd /opt/mtechcare-secure-access && docker compose exec -T php-fpm php /var/www/app/bin/reconcile_gateway_sessions.php >> /var/log/mtechcare-gateway-reconcile.log 2>&1
 ```
 
 The reconciler is idempotent. It does not terminate a live connection itself; it records a stale state after heartbeat loss. The Gateway's fail-closed behavior closes the SSH connection after two consecutive heartbeat failures while the process is still running.
