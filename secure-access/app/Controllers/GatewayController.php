@@ -120,4 +120,59 @@ final class GatewayController
             Response::json(['success'=>false,'error'=>['code'=>'GATEWAY_REDEEM_UNAVAILABLE','message'=>'Gateway redemption is temporarily unavailable.']],503);
         }
     }
+
+    public function lifecycle(Request $request): never
+    {
+        $input=$request->input();
+        $sessionId=$input['access_session_id']??null;
+        $sessionRef=$input['gateway_session_ref']??null;
+        $status=$input['status']??null;
+        $reason=$input['reason']??'';
+        if(count($input)!==4||!is_string($sessionId)||!preg_match('/^[0-9a-f-]{36}$/i',$sessionId)||
+            !is_string($sessionRef)||!preg_match('/^[a-f0-9]{64}$/',$sessionRef)||
+            !in_array($status,['active','terminated','failed'],true)||!is_string($reason)||strlen($reason)>200){
+            Response::json(['success'=>false,'error'=>['code'=>'INVALID_LIFECYCLE_EVENT','message'=>'Invalid Gateway lifecycle event.']],422);
+        }
+        $path='/api/v1/internal/gateway/lifecycle';
+        $canonicalBody=json_encode([
+            'access_session_id'=>$sessionId,
+            'gateway_session_ref'=>$sessionRef,
+            'status'=>$status,
+            'reason'=>$reason
+        ],JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+        $auth=GatewayRequestAuthenticator::verify($request,$path,$canonicalBody);
+        if($auth===null) Response::json(['success'=>false,'error'=>['code'=>'GATEWAY_AUTH_FAILED','message'=>'Gateway service authentication failed.']],401);
+
+        $pdo=Database::connection();
+        try{
+            $pdo->beginTransaction();
+            $nonce=$pdo->prepare('INSERT INTO gateway_request_nonces(nonce,expires_at) VALUES(:nonce,DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 5 MINUTE))');
+            $nonce->execute(['nonce'=>hex2bin($auth['nonce'])]);
+            $find=$pdo->prepare('SELECT id,customer_id,status FROM access_sessions WHERE id=:id AND gateway_session_ref=:ref FOR UPDATE');
+            $find->execute(['id'=>$sessionId,'ref'=>$sessionRef]);
+            $row=$find->fetch(PDO::FETCH_ASSOC);
+            if(!$row){$pdo->rollBack();Response::json(['success'=>false,'error'=>['code'=>'SESSION_NOT_FOUND','message'=>'Gateway session was not found.']],404);}
+            if($status==='active'){
+                $stmt=$pdo->prepare("UPDATE access_sessions SET status='active',last_activity_at=UTC_TIMESTAMP(6) WHERE id=:id AND status='launching'");
+            }else{
+                $stmt=$pdo->prepare("UPDATE access_sessions SET status=:status,ended_at=UTC_TIMESTAMP(6),last_activity_at=UTC_TIMESTAMP(6),termination_reason=:reason WHERE id=:id AND status IN ('launching','active','terminating')");
+            }
+            $stmt->execute(['status'=>$status,'reason'=>$reason,'id'=>$sessionId]);
+            if($stmt->rowCount()===0&&!(($status==='active'&&$row['status']==='active')||($status!=='active'&&in_array($row['status'],['terminated','failed'],true)))){
+                $pdo->rollBack();
+                Response::json(['success'=>false,'error'=>['code'=>'SESSION_STATE_CONFLICT','message'=>'Gateway lifecycle transition is not allowed.']],409);
+            }
+            $pdo->commit();
+            Response::json(['success'=>true,'data'=>['accepted'=>true,'status'=>$status]]);
+        }catch(PDOException $e){
+            if($pdo->inTransaction())$pdo->rollBack();
+            if((string)$e->getCode()==='23000')Response::json(['success'=>false,'error'=>['code'=>'GATEWAY_REPLAY_REJECTED','message'=>'The signed request nonce has already been used.']],409);
+            error_log('Gateway lifecycle database failure: '.$e->getMessage());
+            Response::json(['success'=>false,'error'=>['code'=>'GATEWAY_LIFECYCLE_UNAVAILABLE','message'=>'Gateway lifecycle update is temporarily unavailable.']],503);
+        }catch(Throwable $e){
+            if($pdo->inTransaction())$pdo->rollBack();
+            error_log('Gateway lifecycle failure: '.$e->getMessage());
+            Response::json(['success'=>false,'error'=>['code'=>'GATEWAY_LIFECYCLE_UNAVAILABLE','message'=>'Gateway lifecycle update is temporarily unavailable.']],503);
+        }
+    }
 }
