@@ -251,3 +251,17 @@ docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$
 The internal endpoint `POST /api/v1/internal/gateway/redeem` authenticates the trusted Gateway using HMAC-SHA256, a 60-second timestamp window, and a one-time 256-bit nonce. It accepts a single launch-ticket field, locks and validates the ticket, rechecks account/tenant/credential/policy state, atomically consumes the ticket, and moves the access session to `launching`. The response contains the SSH endpoint and encrypted Vault envelope only; the Gateway must decrypt locally with its separately provisioned KEK. See [GATEWAY-REDEMPTION.md](GATEWAY-REDEMPTION.md) for the signing contract and deployment requirements.
 
 This is a Control Plane redemption contract, not a complete SSH Gateway. Configure `GATEWAY_HMAC_KEY_FILE` with an independently generated 32-byte key file. Keep the endpoint on a private TLS network. Implement the Gateway's local Vault decryption, SSH connection broker, lifecycle callbacks, termination/revocation handling, key rotation, and independent security review before production.
+
+
+## v0.9.3 – Go SSH Gateway (experimental)
+
+The separate Go Gateway is built from `gateway/` and is reverse-proxied by Nginx at `/gateway/ws`. It redeems the launch ticket over the isolated Docker control network, decrypts the Vault envelope in memory, validates the SSH host key using a provisioned OpenSSH `known_hosts` file, and proxies an interactive PTY over WebSocket. It does not send SSH passwords or private keys to the browser.
+
+Before starting Compose, configure these additional values in `.env`:
+- `GATEWAY_ALLOWED_ORIGINS`: exact browser origin, e.g. `https://pam.example.com` (no wildcard).
+- `SSH_KNOWN_HOSTS_HOST_FILE`: absolute host path to a curated OpenSSH known_hosts file.
+- Keep `GATEWAY_HMAC_KEY_HOST_FILE` and `VAULT_KEK_HOST_FILE` pointing to distinct protected files.
+
+Provision host keys out of band from a trusted source. Do not generate trust by blindly running `ssh-keyscan` against an unverified target. The Gateway service is not published directly; only Nginx exposes the WebSocket route. See [gateway README](gateway/README.md).
+
+This is an experimental data-plane milestone. It does not yet implement Control Plane lifecycle callbacks, active-session heartbeat, central termination/revocation, recording, or production concurrency/rate limits. Do not enable production customer access until these controls and independent security testing are complete.
