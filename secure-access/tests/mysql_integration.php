@@ -47,9 +47,9 @@ try{
     $otherUser->execute(['u'=>'it-other-'.$suffix,'e'=>'it-other-'.$suffix.'@example.invalid']);
     $otherUserId=(int)$pdo->lastInsertId();
     $legacyAdmin=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Legacy Admin','not-a-login-hash','active',1)");
-    $assert(\MTechcare\SecureAccess\Services\AccessControl::isPlatformAdmin($legacyAdminId),'Legacy bootstrap administrator retains platform-wide scope');
+    $legacyAdmin->execute(['u'=>'legacy-'.$suffix,'e'=>'legacy-'.$suffix.'@example.invalid']);
     $legacyAdminId=(int)$pdo->lastInsertId();
-    $assert(\MTechcare\\SecureAccess\\Services\\AccessControl::isPlatformAdmin($legacyAdminId),'Legacy bootstrap administrator retains platform-wide scope');
+    $assert(\MTechcare\SecureAccess\Services\AccessControl::isPlatformAdmin($legacyAdminId),'Legacy bootstrap administrator retains platform-wide scope');
     $customer=$pdo->prepare("INSERT INTO customers(code,name,status) VALUES(:code,:name,'active')");
     $customer->execute(['code'=>'IT-A-'.$suffix,'name'=>'Integration Tenant A']);$customerA=(int)$pdo->lastInsertId();
     $customer->execute(['code'=>'IT-B-'.$suffix,'name'=>'Integration Tenant B']);$customerB=(int)$pdo->lastInsertId();
