@@ -43,7 +43,12 @@ services:
       - vault_kek
     volumes:
       - ${SSH_KNOWN_HOSTS_HOST_FILE:?Set SSH_KNOWN_HOSTS_HOST_FILE in .env}:/run/ssh/known_hosts:ro
-    networks: [control]
+    networks: [control, gateway_egress]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8081/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
     restart: unless-stopped
 
   mysql:
@@ -68,6 +73,7 @@ networks:
   frontend:
   control:
     internal: true
+  gateway_egress:
   data:
     internal: true
 
