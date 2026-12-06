@@ -6,6 +6,8 @@ $port=getenv('DB_PORT') ?: '3306';
 $name=getenv('DB_DATABASE') ?: 'mtechcare_secure_access';
 $user=getenv('DB_USERNAME') ?: 'msa_app';
 $password=getenv('DB_PASSWORD') ?: '';
+require dirname(__DIR__).'/app/Core/Config.php';
+require dirname(__DIR__).'/app/Core/Database.php';
 require dirname(__DIR__).'/app/Services/AccessControl.php';
 $pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$user,$password,[
     PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,
@@ -45,7 +47,7 @@ try{
     $otherUser->execute(['u'=>'it-other-'.$suffix,'e'=>'it-other-'.$suffix.'@example.invalid']);
     $otherUserId=(int)$pdo->lastInsertId();
     $legacyAdmin=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Legacy Admin','not-a-login-hash','active',1)");
-    $legacyAdmin->execute(['u'=>'legacy-'.$suffix,'e'=>'legacy-'.$suffix.'@example.invalid']);
+    $assert(\MTechcare\SecureAccess\Services\AccessControl::isPlatformAdmin($legacyAdminId),'Legacy bootstrap administrator retains platform-wide scope');
     $legacyAdminId=(int)$pdo->lastInsertId();
     $assert(\MTechcare\\SecureAccess\\Services\\AccessControl::isPlatformAdmin($legacyAdminId),'Legacy bootstrap administrator retains platform-wide scope');
     $customer=$pdo->prepare("INSERT INTO customers(code,name,status) VALUES(:code,:name,'active')");
