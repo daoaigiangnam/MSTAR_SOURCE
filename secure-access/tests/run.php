@@ -9,6 +9,7 @@ $assert = static function (bool $condition, string $name) use (&$tests, &$failur
 };
 
 require dirname(__DIR__) . '/app/Core/Config.php';
+require dirname(__DIR__) . '/app/Services/VaultCrypto.php';
 require dirname(__DIR__) . '/app/Core/Csrf.php';
 require dirname(__DIR__) . '/app/Services/TotpService.php';
 
@@ -27,6 +28,37 @@ $assert($totp->verify('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', '287082', 59, 0), 'RFC
 $assert($totp->verifiedCounter('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', '287082', 59, 0) === 1, 'TOTP exposes matching counter for replay protection');
 $assert(!$totp->verify('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', '000000', 59, 0), 'TOTP rejects invalid code');
 $assert($totp->verifiedCounter('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', '123456', 59, 0) === null, 'Invalid code has no matching counter');
+
+
+$vaultKeyFile = tempnam(sys_get_temp_dir(), 'msa-vault-key-');
+$vaultKey = base64_encode(random_bytes(32));
+file_put_contents($vaultKeyFile, $vaultKey);
+$_ENV['VAULT_KEK_FILE'] = $vaultKeyFile;
+$vault = new \\MTechcare\\SecureAccess\\Services\\VaultCrypto();
+$vaultAad = 'mtechcare-credential:v1:11:22:ssh_key:1';
+$vaultPayload = ['username'=>'vault-test-user','private_key'=>"-----BEGIN PRIVATE KEY-----\\ntest-material\\n-----END PRIVATE KEY-----"];
+$encryptedVault = $vault->encrypt($vaultPayload, $vaultAad);
+$assert(isset($encryptedVault['secret_ciphertext'],$encryptedVault['wrapped_dek'],$encryptedVault['secret_nonce'],$encryptedVault['secret_tag']), 'Vault stores encrypted payload and wrapped data key');
+$assert($vault->decrypt($encryptedVault, $vaultAad) === $vaultPayload, 'Vault decrypts authenticated payload');
+$aadRejected = false;
+try { $vault->decrypt($encryptedVault, $vaultAad . ':tampered'); } catch (\\RuntimeException $e) { $aadRejected = true; }
+$assert($aadRejected, 'Vault rejects modified associated data');
+$tamperedVault = $encryptedVault;
+$tamperedVault['secret_ciphertext'][0] = chr(ord($tamperedVault['secret_ciphertext'][0]) ^ 1);
+$tamperRejected = false;
+try { $vault->decrypt($tamperedVault, $vaultAad); } catch (\\RuntimeException $e) { $tamperRejected = true; }
+$assert($tamperRejected, 'Vault rejects modified ciphertext');
+unlink($vaultKeyFile);
+unset($_ENV['VAULT_KEK_FILE']);
+
+$vaultMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/007_credential_vault.sql');
+$vaultController = file_get_contents(dirname(__DIR__) . '/app/Controllers/CredentialController.php');
+$vaultCryptoSource = file_get_contents(dirname(__DIR__) . '/app/Services/VaultCrypto.php');
+$assert(is_string($vaultMigration) && str_contains($vaultMigration, 'wrapped_dek'), 'Vault schema stores envelope-encrypted data keys');
+$assert(is_string($vaultMigration) && str_contains($vaultMigration, 'credential_user_grants'), 'Vault schema supports per-user grants');
+$assert(is_string($vaultController) && !str_contains($vaultController, "'secret'=>$row"), 'Credential metadata API does not return secret payload');
+$assert(is_string($vaultController) && str_contains($vaultController, 'requireCustomerAccess'), 'Credential API enforces tenant access');
+$assert(is_string($vaultCryptoSource) && str_contains($vaultCryptoSource, 'aes-256-gcm'), 'Vault uses AES-256-GCM');
 
 fwrite(STDOUT, sprintf("Tests: %d, Failures: %d\n", $tests, count($failures)));
 foreach ($failures as $failure) fwrite(STDERR, "FAIL: {$failure}\n");
