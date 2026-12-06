@@ -43,6 +43,10 @@ final class AccessControl
 
     public static function isPlatformAdmin(int $userId): bool
     {
+        // Preserve the documented legacy bootstrap-admin compatibility path.
+        $legacy=Database::connection()->prepare("SELECT 1 FROM users WHERE id=:user_id AND status='active' AND is_admin=TRUE LIMIT 1");
+        $legacy->execute(['user_id'=>$userId]);
+        if ($legacy->fetchColumn()) return true;
         if (self::isSuperAdmin($userId)) return true;
         $stmt=Database::connection()->prepare("SELECT 1 FROM user_roles ur INNER JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=:user_id AND r.code='IT_ADMIN' LIMIT 1");
         $stmt->execute(['user_id'=>$userId]); return (bool)$stmt->fetchColumn();
