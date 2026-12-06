@@ -31,7 +31,7 @@ foreach($files as $file){
         if($statement!=='')$pdo->exec($statement);
     }
 }
-$assert(count($files)>=7,'All seven ordered migrations are available and applied');
+$assert(count($files)>=8,'All seven ordered migrations are available and applied');
 $tables=$pdo->query("SHOW TABLES LIKE 'credentials'")->fetchColumn();
 $assert($tables==='credentials','Credential table exists after migrations');
 $column=$pdo->query("SHOW COLUMNS FROM credentials LIKE 'wrapped_dek'")->fetch();
