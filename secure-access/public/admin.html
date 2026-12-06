@@ -392,7 +392,7 @@ $('createForm').addEventListener('submit',async event=>{
   $('createForm').reset();show('createPanel',false);alert('dashboardAlert','Tạo tài khoản thành công. Nhân viên cần đăng ký MFA khi đăng nhập lần đầu.','ok');await loadUsers();
  }catch(e){alert('createAlert',e.message,'error');}
 });
-$('refreshBtn').addEventListener('click',()=>{loadUsers();loadCustomers();loadAssets();loadVault();loadAccessOptions();loadAccessRequests();});
+$('refreshBtn').addEventListener('click',()=>{loadUsers();loadCustomers();loadAssets();loadVault();loadAccessOptions();loadAccessRequests();loadAuditLogs();});
 $('reloadCustomers').addEventListener('click',loadCustomers);
 $('reloadAssets').addEventListener('click',loadAssets);
 $('reloadVault').addEventListener('click',loadVault);
