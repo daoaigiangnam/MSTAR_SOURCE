@@ -154,10 +154,11 @@ final class GatewayController
             if(!$row){$pdo->rollBack();Response::json(['success'=>false,'error'=>['code'=>'SESSION_NOT_FOUND','message'=>'Gateway session was not found.']],404);}
             if($status==='active'){
                 $stmt=$pdo->prepare("UPDATE access_sessions SET status='active',last_activity_at=UTC_TIMESTAMP(6) WHERE id=:id AND status='launching'");
+                $stmt->execute(['id'=>$sessionId]);
             }else{
                 $stmt=$pdo->prepare("UPDATE access_sessions SET status=:status,ended_at=UTC_TIMESTAMP(6),last_activity_at=UTC_TIMESTAMP(6),termination_reason=:reason WHERE id=:id AND status IN ('launching','active','terminating')");
+                $stmt->execute(['status'=>$status,'reason'=>$reason,'id'=>$sessionId]);
             }
-            $stmt->execute(['status'=>$status,'reason'=>$reason,'id'=>$sessionId]);
             if($stmt->rowCount()===0&&!(($status==='active'&&$row['status']==='active')||($status!=='active'&&in_array($row['status'],['terminated','failed'],true)))){
                 $pdo->rollBack();
                 Response::json(['success'=>false,'error'=>['code'=>'SESSION_STATE_CONFLICT','message'=>'Gateway lifecycle transition is not allowed.']],409);
