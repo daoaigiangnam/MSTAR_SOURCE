@@ -203,7 +203,7 @@ Generate a 32-byte random KEK, base64-encode it into a host-side file, keep it o
 
 ## Secure Gateway Control Plane v0.9
 
-Migration 008 extends the existing `access_sessions` table with credential binding, request reason, approval/denial metadata, termination metadata, and gateway correlation fields. It adds `access.approve` and `access.read` permissions. Only SUPER_ADMIN and IT_ADMIN receive approval permission by default; IT_SYSTEM receives access-read permission.
+Migration 008 extends the existing `access_sessions` table with credential binding, request reason, approval/denial metadata, termination metadata, and gateway correlation fields. It adds `access.approve` and `access.read` permissions. Only SUPER_ADMIN and IT_ADMIN receive approval permission by default; IT_SYSTEM, IT_HELPDESK and ONSITE receive access-read permission, but non-platform users can list only their own requests within active customer memberships.
 
 ### SSH access request workflow
 
