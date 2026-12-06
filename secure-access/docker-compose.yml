@@ -19,6 +19,7 @@ services:
     env_file: .env
     secrets:
       - vault_kek
+      - gateway_hmac_key
     depends_on:
       mysql:
         condition: service_healthy
@@ -53,6 +54,9 @@ networks:
 secrets:
   vault_kek:
     file: ${VAULT_KEK_HOST_FILE:?Set VAULT_KEK_HOST_FILE in .env}
+
+  gateway_hmac_key:
+    file: ${GATEWAY_HMAC_KEY_HOST_FILE:?Set GATEWAY_HMAC_KEY_HOST_FILE in .env}
 
 volumes:
   mysql_data:
