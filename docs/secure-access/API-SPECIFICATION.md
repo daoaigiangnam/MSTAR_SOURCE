@@ -158,9 +158,9 @@ Credential secrets are encrypted before database persistence using envelope encr
 | GET | `/api/v1/credentials` | `credentials.read` + tenant membership + explicit grant | List metadata |
 | GET | `/api/v1/credentials/{id}` | `credentials.read` + tenant membership + explicit grant | Read metadata only |
 | POST | `/api/v1/credentials` | `credentials.manage` + tenant scope | Create encrypted credential |
-| POST | `/api/v1/credentials/{id}/rotate` | `credentials.manage` + manage grant | Replace secret; increment version |
-| POST | `/api/v1/credentials/{id}/revoke` | `credentials.manage` + manage grant | Revoke and remove user grants |
-| POST | `/api/v1/credentials/{id}/grants` | `credentials.manage` + manage grant | Grant metadata/use/manage rights to a customer member |
+| POST | `/api/v1/credentials/{id}/rotate` | `credentials.read` + per-credential `can_manage` grant | Replace secret; increment version |
+| POST | `/api/v1/credentials/{id}/revoke` | `credentials.read` + per-credential `can_manage` grant | Revoke and remove user grants |
+| POST | `/api/v1/credentials/{id}/grants` | `credentials.read` + per-credential `can_manage` grant | Grant metadata/use/manage rights to a customer member |
 
 No public endpoint returns decrypted secret material. The `VaultCrypto` service provides authenticated decryption for a future trusted server-side Gateway integration; browser code cannot call it directly. The v0.8 console only creates, lists metadata, and revokes credentials. Secret rotation and grants are API operations at this stage.
 
@@ -194,7 +194,7 @@ Rotation increments `secret_version` and creates a new random DEK. Revoked crede
 ```json
 {"user_id": 123, "can_use": true, "can_manage": false}
 ```
-The target user must be active and assigned to the credential's customer. IT_HELPDESK and ONSITE have no default credential permissions. IT_SYSTEM has metadata/use permissions but still requires an explicit per-credential grant. Platform administrators retain platform-wide management scope.
+The target user must be active and assigned to the credential's customer. A user with `credentials.read` plus `can_manage=true` on that credential can rotate/revoke it and manage its grants; platform administrators bypass per-credential grants. IT_HELPDESK and ONSITE have no default credential permissions. IT_SYSTEM has metadata/use permissions but still requires an explicit per-credential grant. Platform administrators retain platform-wide management scope.
 
 ### Key custody and operational warning
 
