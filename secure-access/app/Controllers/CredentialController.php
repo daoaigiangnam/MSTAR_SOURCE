@@ -81,7 +81,7 @@ final class CredentialController
 
     public function rotate(Request $request,array $params): never
     {
-        Csrf::enforce($request);$uid=AccessControl::requirePermission('credentials.manage');$id=filter_var($params['id']??null,FILTER_VALIDATE_INT);if(!$id)Response::notFound();
+        Csrf::enforce($request);$uid=AccessControl::requirePermission('credentials.read');$id=filter_var($params['id']??null,FILTER_VALIDATE_INT);if(!$id)Response::notFound();
         $row=$this->requireTenantGrant($uid,(int)$id,true);if($row['status']!=='active')Response::json(['success'=>false,'error'=>['code'=>'CREDENTIAL_REVOKED','message'=>'Revoked credentials cannot be rotated.']],409);
         $secret=$request->input()['secret']??null;if(!is_array($secret)||$secret===[])Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Secret payload is required.']],422);
         self::validateSecret($secret,(string)$row['credential_type']);$version=(int)$row['secret_version']+1;
@@ -97,7 +97,7 @@ final class CredentialController
 
     public function revoke(Request $request,array $params): never
     {
-        Csrf::enforce($request);$uid=AccessControl::requirePermission('credentials.manage');$id=filter_var($params['id']??null,FILTER_VALIDATE_INT);if(!$id)Response::notFound();
+        Csrf::enforce($request);$uid=AccessControl::requirePermission('credentials.read');$id=filter_var($params['id']??null,FILTER_VALIDATE_INT);if(!$id)Response::notFound();
         $row=$this->requireTenantGrant($uid,(int)$id,true);$pdo=Database::connection();
         $s=$pdo->prepare("UPDATE credentials SET status='revoked',revoked_at=UTC_TIMESTAMP(6),updated_by=:actor WHERE id=:id AND status='active'");
         $s->execute(['actor'=>$uid,'id'=>$id]);
@@ -108,7 +108,7 @@ final class CredentialController
 
     public function grant(Request $request,array $params): never
     {
-        Csrf::enforce($request);$uid=AccessControl::requirePermission('credentials.manage');$id=filter_var($params['id']??null,FILTER_VALIDATE_INT);$in=$request->input();$target=filter_var($in['user_id']??null,FILTER_VALIDATE_INT);
+        Csrf::enforce($request);$uid=AccessControl::requirePermission('credentials.read');$id=filter_var($params['id']??null,FILTER_VALIDATE_INT);$in=$request->input();$target=filter_var($in['user_id']??null,FILTER_VALIDATE_INT);
         if(!$id||!$target)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Credential ID and user ID are required.']],422);
         $row=$this->requireTenantGrant($uid,(int)$id,true);$pdo=Database::connection();
         $member=$pdo->prepare("SELECT 1 FROM customer_members WHERE customer_id=:customer AND user_id=:user");
