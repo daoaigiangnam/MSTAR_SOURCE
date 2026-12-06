@@ -38,6 +38,11 @@ jobs:
       DB_PASSWORD: app-ci-password
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Admin UI JavaScript syntax
+        run: node -e "const fs=require('fs');const h=fs.readFileSync('secure-access/public/admin.html','utf8');const m=[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];if(!m.length)throw new Error('inline script not found');fs.writeFileSync('/tmp/admin-ui.js',m[m.length-1][1]);" && node --check /tmp/admin-ui.js
       - name: Install MySQL PDO extension
         run: docker-php-ext-install pdo_mysql
       - name: PHP syntax check
