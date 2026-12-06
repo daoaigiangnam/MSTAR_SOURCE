@@ -10,6 +10,7 @@ $assert = static function (bool $condition, string $name) use (&$tests, &$failur
 
 require dirname(__DIR__) . '/app/Core/Config.php';
 require dirname(__DIR__) . '/app/Services/VaultCrypto.php';
+require dirname(__DIR__) . '/app/Services/GatewayRequestAuthenticator.php';
 require dirname(__DIR__) . '/app/Core/Csrf.php';
 require dirname(__DIR__) . '/app/Services/TotpService.php';
 
@@ -56,6 +57,9 @@ $vaultController = file_get_contents(dirname(__DIR__) . '/app/Controllers/Creden
 $vaultCryptoSource = file_get_contents(dirname(__DIR__) . '/app/Services/VaultCrypto.php');
 $accessSessionController = file_get_contents(dirname(__DIR__) . '/app/Controllers/AccessSessionController.php');
 $gatewayMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/009_gateway_launch_tickets.sql');
+$gatewayController = file_get_contents(dirname(__DIR__) . '/app/Controllers/GatewayController.php');
+$gatewayAuth = file_get_contents(dirname(__DIR__) . '/app/Services/GatewayRequestAuthenticator.php');
+$gatewayNonceMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/010_gateway_request_nonces.sql');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'wrapped_dek'), 'Vault schema stores envelope-encrypted data keys');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'credential_user_grants'), 'Vault schema supports per-user grants');
 $assert(is_string($vaultController) && !str_contains($vaultController, "'secret'=>\$row"), 'Credential metadata API does not return secret payload');
@@ -64,6 +68,11 @@ $assert(is_string($vaultCryptoSource) && str_contains($vaultCryptoSource, 'aes-2
 $assert(is_string($accessSessionController) && str_contains($accessSessionController, 'function launchTicket'), 'SSH access controller issues Gateway launch tickets');
 $assert(is_string($accessSessionController) && str_contains($accessSessionController, 'hash(\'sha256\',$token,true)'), 'Gateway launch ticket is stored as a hash');
 $assert(is_string($gatewayMigration) && str_contains($gatewayMigration, 'consumed_at'), 'Gateway launch tickets support one-time consumption');
+$assert(is_string($gatewayAuth) && str_contains($gatewayAuth, 'hash_hmac(\'sha256\''), 'Gateway service requests use HMAC-SHA256 authentication');
+$assert(is_string($gatewayAuth) && str_contains($gatewayAuth, 'abs(time()-(int)$timestamp)>60'), 'Gateway service requests enforce timestamp freshness');
+$assert(is_string($gatewayController) && str_contains($gatewayController, 'TICKET_REPLAY_REJECTED'), 'Gateway redemption rejects ticket replay');
+$assert(is_string($gatewayController) && str_contains($gatewayController, 'secret_ciphertext'), 'Gateway receives encrypted Vault envelope, not plaintext secrets');
+$assert(is_string($gatewayNonceMigration) && str_contains($gatewayNonceMigration, 'PRIMARY KEY'), 'Gateway service request nonces have unique storage');
 
 fwrite(STDOUT, sprintf("Tests: %d, Failures: %d\n", $tests, count($failures)));
 foreach ($failures as $failure) fwrite(STDERR, "FAIL: {$failure}\n");
