@@ -58,11 +58,11 @@ $accessSessionController = file_get_contents(dirname(__DIR__) . '/app/Controller
 $gatewayMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/009_gateway_launch_tickets.sql');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'wrapped_dek'), 'Vault schema stores envelope-encrypted data keys');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'credential_user_grants'), 'Vault schema supports per-user grants');
-$assert(is_string($vaultController) && !str_contains($vaultController, "'secret'=>$row"), 'Credential metadata API does not return secret payload');
+$assert(is_string($vaultController) && !str_contains($vaultController, "'secret'=>\$row"), 'Credential metadata API does not return secret payload');
 $assert(is_string($vaultController) && str_contains($vaultController, 'requireCustomerAccess'), 'Credential API enforces tenant access');
 $assert(is_string($vaultCryptoSource) && str_contains($vaultCryptoSource, 'aes-256-gcm'), 'Vault uses AES-256-GCM');
 $assert(is_string($accessSessionController) && str_contains($accessSessionController, 'function launchTicket'), 'SSH access controller issues Gateway launch tickets');
-$assert(is_string($accessSessionController) && str_contains($accessSessionController, "hash('sha256',$token,true)"), 'Gateway launch ticket is stored as a hash');
+$assert(is_string($accessSessionController) && str_contains($accessSessionController, 'hash(\'sha256\',$token,true)'), 'Gateway launch ticket is stored as a hash');
 $assert(is_string($gatewayMigration) && str_contains($gatewayMigration, 'consumed_at'), 'Gateway launch tickets support one-time consumption');
 
 fwrite(STDOUT, sprintf("Tests: %d, Failures: %d\n", $tests, count($failures)));
