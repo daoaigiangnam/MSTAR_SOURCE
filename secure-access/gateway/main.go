@@ -120,7 +120,7 @@ func originAllowed(origin string,allowed []string)bool { for _,v:=range allowed 
 var upgrader=websocket.Upgrader{ReadBufferSize:4096,WriteBufferSize:4096,CheckOrigin:func(*http.Request)bool{return false}}
 func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http.Request) {
 	if !originAllowed(r.Header.Get("Origin"),cfg.AllowedOrigins){http.Error(w,"origin denied",http.StatusForbidden);return}
-	conn,err:=upgrader.Upgrade(w,r,nil);if err!=nil{return};defer conn.Close()
+	conn,err:=upgrader.Upgrade(w,r,nil);if err!=nil{return};defer conn.Close();conn.SetReadLimit(4096)
 	_ = conn.SetReadDeadline(time.Now().Add(8*time.Second))
 	_,raw,err:=conn.ReadMessage();if err!=nil{return}
 	var msg ticketMessage;if json.Unmarshal(raw,&msg)!=nil||len(msg.Ticket)!=43 { _=conn.WriteMessage(websocket.CloseMessage,websocket.FormatCloseMessage(websocket.ClosePolicyViolation,"invalid launch ticket"));return }
