@@ -279,7 +279,7 @@ The access-request inbox is tenant-scoped: ordinary users see their own requests
 
 See [BROWSER-TERMINAL.md](../docs/secure-access/BROWSER-TERMINAL.md).
 
-**Not production-ready:** heartbeat and administrator-initiated remote termination are not implemented; an ungraceful Gateway crash can leave a stale session. Terminal recording, concurrent-session quotas, browser compatibility testing, real SSH end-to-end testing, independent security review, and penetration testing remain outstanding.
+**Not production-ready:** heartbeat, administrator-initiated remote termination, and stale-session reconciliation are implemented and covered by CI. Real SSH end-to-end testing, terminal recording, concurrent-session quotas, browser compatibility testing, independent security review, external audit-log shipping, and penetration testing remain outstanding.
 
 
 ## v0.9.6 – SSH Session Control
@@ -291,3 +291,12 @@ Migration 011 adds the dedicated `access.terminate` permission for `SUPER_ADMIN`
 A CLI reconciler is available at `bin/reconcile_gateway_sessions.php`. Schedule it once per minute: it marks active sessions with no heartbeat for 30 seconds and launching sessions with no heartbeat for 45 seconds as `failed`. This handles stale database state after an ungraceful Gateway crash; it does not itself kill a live SSH process.
 
 See [SESSION-CONTROL.md](../docs/secure-access/SESSION-CONTROL.md). Apply migration 011 manually to existing databases after a verified backup. Do not claim production readiness until an end-to-end remote-termination test has been run against a disposable SSH target.
+
+
+## v0.9.7 – Security Audit & Monitoring
+
+The Admin Console now includes a searchable Security Audit & Monitoring panel. The API `GET /api/v1/audit-logs` supports date range, exact action, result, customer, and pagination filters. All filters are validated server-side; the tenant predicate applies to both count and data queries. Platform admins retain platform scope; operational roles see their own events and events for assigned customers only. The response contains event metadata, never Vault secret material or authentication tokens.
+
+Migration 012 adds tenant/time and action/time indexes and grants `audit.read` to operational roles. Apply migration 012 manually to an existing database after backup. This is an audit viewer, not a SIEM or immutable compliance archive: alerting, log forwarding, retention automation, and tamper-evident storage remain future work.
+
+See [AUDIT-MONITORING.md](../docs/secure-access/AUDIT-MONITORING.md).
