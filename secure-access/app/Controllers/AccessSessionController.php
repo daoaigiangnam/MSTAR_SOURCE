@@ -199,7 +199,7 @@ final class AccessSessionController
             Response::json(['success'=>true,'data'=>['ticket'=>$token,'expires_in_seconds'=>30,'access_session_id'=>$id]]);
         }catch(Throwable $e){
             if($pdo->inTransaction())$pdo->rollBack();
-            if($e instanceof \\RuntimeException)throw $e;
+            if($e instanceof \RuntimeException)throw $e;
             error_log('Gateway launch ticket issuance failed: '.$e->getMessage());
             Response::json(['success'=>false,'error'=>['code'=>'GATEWAY_TICKET_ERROR','message'=>'Unable to issue a Gateway launch ticket.']],503);
         }
