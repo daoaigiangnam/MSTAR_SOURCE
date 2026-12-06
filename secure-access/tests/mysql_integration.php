@@ -37,9 +37,14 @@ $assert($tables==='credentials','Credential table exists after migrations');
 $column=$pdo->query("SHOW COLUMNS FROM credentials LIKE 'wrapped_dek'")->fetch();
 $assert((bool)$column,'Wrapped DEK column exists');
 
+$suffix=bin2hex(random_bytes(4));
+$legacyAdmin=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Legacy Admin','not-a-login-hash','active',1)");
+$legacyAdmin->execute(['u'=>'legacy-'.$suffix,'e'=>'legacy-'.$suffix.'@example.invalid']);
+$legacyAdminId=(int)$pdo->lastInsertId();
+$assert(\\MTechcare\\SecureAccess\\Services\\AccessControl::isPlatformAdmin($legacyAdminId),'Legacy bootstrap administrator retains platform-wide scope');
+
 $pdo->beginTransaction();
 try{
-    $suffix=bin2hex(random_bytes(4));
     $insertUser=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Integration Test','not-a-login-hash','active',0)");
     $insertUser->execute(['u'=>'it-'.$suffix,'e'=>'it-'.$suffix.'@example.invalid']);
     $userId=(int)$pdo->lastInsertId();
@@ -80,8 +85,11 @@ try{
     $grantLookup->execute(['credential'=>$credentialId,'customer'=>$customerA,'user'=>$userId]);
     $assert((bool)$grantLookup->fetchColumn(),'Credential grant persists for the matching customer');
     $pdo->rollBack();
+    $cleanup=$pdo->prepare('DELETE FROM users WHERE id=:id');
+    $cleanup->execute(['id'=>$legacyAdminId]);
 }catch(Throwable $e){
     if($pdo->inTransaction())$pdo->rollBack();
+    if(isset($legacyAdminId)){$cleanup=$pdo->prepare('DELETE FROM users WHERE id=:id');$cleanup->execute(['id'=>$legacyAdminId]);}
     fwrite(STDERR,'MySQL integration error: '.$e->getMessage().PHP_EOL);
     exit(1);
 }
