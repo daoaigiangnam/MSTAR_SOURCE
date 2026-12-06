@@ -10,6 +10,7 @@ import (
 	"encoding/hex"
 	"context"
 	"net/http"
+	"io"
 	"net/http/httptest"
 	"os"
 	"strconv"
@@ -86,4 +87,33 @@ func TestNotifyLifecycleSignsAndSendsSessionTransition(t *testing.T) {
 	data:=redemption{AccessSessionID:"00000000-0000-4000-8000-000000000000",GatewaySessionRef:strings.Repeat("b",64)}
 	if err:=notifyLifecycle(context.Background(),cfg,data,"active","");err!=nil { t.Fatalf("notifyLifecycle: %v",err) }
 	if !seen { t.Fatal("lifecycle callback was not sent") }
+}
+
+func TestSendHeartbeatSignsSessionAndReadsTermination(t *testing.T) {
+    key:=[]byte("01234567890123456789012345678901")
+    keyFile,err:=os.CreateTemp(t.TempDir(),"gateway-heartbeat-key-")
+    if err!=nil { t.Fatal(err) }
+    if _,err=keyFile.WriteString(base64.StdEncoding.EncodeToString(key));err!=nil { t.Fatal(err) }
+    if err=keyFile.Close();err!=nil { t.Fatal(err) }
+    seen:=false
+    server:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+        seen=true
+        if r.Method!="POST"||r.URL.Path!="/api/v1/internal/gateway/heartbeat" { t.Errorf("unexpected heartbeat route: %s %s",r.Method,r.URL.Path) }
+        body,readErr:=io.ReadAll(r.Body);if readErr!=nil { t.Errorf("read heartbeat: %v",readErr) }
+        ts:=r.Header.Get("X-Gateway-Timestamp");nonce:=r.Header.Get("X-Gateway-Nonce");sig:=r.Header.Get("X-Gateway-Signature")
+        sum:=sha256.Sum256(body)
+        message:="POST\\n/api/v1/internal/gateway/heartbeat\\n"+ts+"\\n"+nonce+"\\n"+hex.EncodeToString(sum[:])
+        mac:=hmac.New(sha256.New,key);mac.Write([]byte(message))
+        if len(nonce)!=64||!hmac.Equal([]byte(sig),[]byte(hex.EncodeToString(mac.Sum(nil)))) { t.Errorf("heartbeat HMAC is invalid") }
+        var payload heartbeatMessage
+        if err:=json.Unmarshal(body,&payload);err!=nil { t.Errorf("invalid heartbeat JSON: %v",err) }
+        if payload.AccessSessionID!="00000000-0000-4000-8000-000000000000"||payload.GatewaySessionRef!=strings.Repeat("c",64) { t.Errorf("unexpected heartbeat payload: %+v",payload) }
+        w.WriteHeader(http.StatusOK);_,_=w.Write([]byte(`{"success":true,"data":{"terminate":true,"interval_seconds":5}}`))
+    }))
+    defer server.Close()
+    cfg:=Config{ControlPlaneURL:server.URL,HMACKeyFile:keyFile.Name()}
+    data:=redemption{AccessSessionID:"00000000-0000-4000-8000-000000000000",GatewaySessionRef:strings.Repeat("c",64)}
+    terminate,err:=sendHeartbeat(context.Background(),cfg,data)
+    if err!=nil { t.Fatalf("sendHeartbeat: %v",err) }
+    if !seen||!terminate { t.Fatal("heartbeat should be sent and return terminate=true") }
 }
