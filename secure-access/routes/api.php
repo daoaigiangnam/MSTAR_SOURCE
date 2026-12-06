@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use MTechcare\SecureAccess\Controllers\AssetController;
+use MTechcare\SecureAccess\Controllers\AuditController;
 use MTechcare\SecureAccess\Controllers\AccessSessionController;
 use MTechcare\SecureAccess\Controllers\AccessSessionTerminationController;
 use MTechcare\SecureAccess\Controllers\AuthController;
