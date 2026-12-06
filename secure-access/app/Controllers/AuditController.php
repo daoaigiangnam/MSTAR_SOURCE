@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace MTechcare\\SecureAccess\\Controllers;
+namespace MTechcare\SecureAccess\Controllers;
 
-use MTechcare\\SecureAccess\\Core\\Database;
-use MTechcare\\SecureAccess\\Core\\Response;
-use MTechcare\\SecureAccess\\Services\\AccessControl;
+use MTechcare\SecureAccess\Core\Database;
+use MTechcare\SecureAccess\Core\Response;
+use MTechcare\SecureAccess\Services\AccessControl;
 use PDO;
 
 final class AuditController
@@ -31,9 +31,9 @@ final class AuditController
         $from=trim((string)($_GET['from']??''));
         $to=trim((string)($_GET['to']??''));
         foreach(['from'=>$from,'to'=>$to] as $field=>$date){
-            if($date!==''&&!preg_match('/^\\d{4}-\\d{2}-\\d{2}$/',$date))
+            if($date!==''&&!preg_match('/^\d{4}-\d{2}-\d{2}$/',$date))
                 Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Dates must use YYYY-MM-DD format.']],422);
-            if($date!==''&&\\DateTimeImmutable::createFromFormat('!Y-m-d',$date)===false)
+            if($date!==''&&\DateTimeImmutable::createFromFormat('!Y-m-d',$date)===false)
                 Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Invalid calendar date.']],422);
         }
         if($from!==''&&$to!==''&&$from>$to)
@@ -51,7 +51,7 @@ final class AuditController
         if($result!==''){$where[]='al.result=:result';$params['result']=$result;}
         if($action!==''){$where[]='al.action=:action';$params['action']=$action;}
         if($from!==''){$where[]='al.created_at>=:from_date';$params['from_date']=$from.' 00:00:00.000000';}
-        if($to!==''){$where[]='al.created_at<:to_exclusive';$params['to_exclusive']=(new \\DateTimeImmutable($to))->modify('+1 day')->format('Y-m-d').' 00:00:00.000000';}
+        if($to!==''){$where[]='al.created_at<:to_exclusive';$params['to_exclusive']=(new \DateTimeImmutable($to))->modify('+1 day')->format('Y-m-d').' 00:00:00.000000';}
         $clause=$where?' WHERE '.implode(' AND ',$where):'';
         $pdo=Database::connection();
         $count=$pdo->prepare('SELECT COUNT(*) FROM audit_logs al'.$clause);$count->execute($params);
