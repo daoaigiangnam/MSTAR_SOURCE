@@ -199,3 +199,34 @@ The target user must be active and assigned to the credential's customer. A user
 ### Key custody and operational warning
 
 Generate a 32-byte random KEK, base64-encode it into a host-side file, keep it outside source control and database backups, and mount it read-only into the PHP-FPM container as `/run/secrets/vault_kek`. The file path is supplied through `VAULT_KEK_HOST_FILE`; the container path is `VAULT_KEK_FILE`. Losing the KEK makes all stored Vault entries unrecoverable. This release does not yet implement KEK rotation, recovery escrow, HSM/KMS integration, or automated secret delivery to a Gateway. Do not store production credentials until key backup/recovery and operational controls have been tested.
+
+
+## Secure Gateway Control Plane v0.9
+
+Migration 008 extends the existing `access_sessions` table with credential binding, request reason, approval/denial metadata, termination metadata, and gateway correlation fields. It adds `access.approve` and `access.read` permissions. Only SUPER_ADMIN and IT_ADMIN receive approval permission by default; IT_SYSTEM receives access-read permission.
+
+### SSH access request workflow
+
+| Method | Endpoint | Permission | Purpose |
+|---|---|---|---|
+| GET | `/api/v1/access-requests` | `access.read` | List tenant-scoped access requests |
+| POST | `/api/v1/access-requests` | `access.request` + `credentials.use` | Request SSH access |
+| POST | `/api/v1/access-requests/{id}/approve` | `access.approve` | Approve a pending request |
+| POST | `/api/v1/access-requests/{id}/deny` | `access.approve` | Deny a pending request with reason |
+| POST | `/api/v1/access-requests/{id}/cancel` | `access.request` | Requester cancels before Gateway launch |
+
+Request body:
+
+```json
+{
+  "asset_id": 21,
+  "credential_id": 54,
+  "reason": "Monthly Linux security patching"
+}
+```
+
+The API accepts only an active asset with a registered SSH endpoint and an active password/SSH-key credential attached to the same asset and customer. Non-platform users must have an explicit `can_use` grant for that credential. An explicit deny or out-of-window access policy blocks the request. All requests enter `requested` and require approval; a request expires after 15 minutes. Approval revalidates the requester, tenant membership, credential, endpoint and policy, then authorizes a 30-minute launch window.
+
+The control plane does not open a network connection, execute SSH, or return credential material. `authorized` means only that the request passed approval and is eligible for a future trusted Gateway launch. Gateway data-plane integration, session start/stop callbacks, credential injection, recording, and live session heartbeats are not included in this milestone.
+
+All state-changing operations require the session CSRF token. Approval and denial actions are audited with customer scope. The browser must never receive decrypted Vault secrets.
