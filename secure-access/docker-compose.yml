@@ -43,8 +43,6 @@ services:
       - vault_kek
     volumes:
       - ${SSH_KNOWN_HOSTS_HOST_FILE:?Set SSH_KNOWN_HOSTS_HOST_FILE in .env}:/run/ssh/known_hosts:ro
-    depends_on:
-      - nginx
     networks: [control]
     restart: unless-stopped
 
