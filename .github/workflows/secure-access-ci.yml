@@ -17,11 +17,32 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: php:8.3-cli
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root-ci-password
+          MYSQL_DATABASE: mtechcare_secure_access
+          MYSQL_USER: msa_app
+          MYSQL_PASSWORD: app-ci-password
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot-ci-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: mtechcare_secure_access
+      DB_USERNAME: msa_app
+      DB_PASSWORD: app-ci-password
     steps:
       - uses: actions/checkout@v4
+      - name: Install MySQL PDO extension
+        run: docker-php-ext-install pdo_mysql
       - name: PHP syntax check
         run: find secure-access -type f -name "*.php" -print0 | xargs -0 -n1 php -l
       - name: Run foundation tests
         run: php secure-access/tests/run.php
-
-# Validate PHP syntax and foundation tests after namespace corrections.
+      - name: Run MySQL migration and tenant integration tests
+        run: php secure-access/tests/mysql_integration.php
