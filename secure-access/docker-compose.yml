@@ -9,6 +9,7 @@ services:
       - "8080:8080"
     depends_on:
       - php-fpm
+      - ssh-gateway
     networks: [frontend, control]
     restart: unless-stopped
 
@@ -24,6 +25,27 @@ services:
       mysql:
         condition: service_healthy
     networks: [control, data]
+    restart: unless-stopped
+
+  ssh-gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    environment:
+      GATEWAY_LISTEN: :8081
+      CONTROL_PLANE_URL: http://nginx:8080
+      GATEWAY_HMAC_KEY_FILE: /run/secrets/gateway_hmac_key
+      VAULT_KEK_FILE: /run/secrets/vault_kek
+      SSH_KNOWN_HOSTS_FILE: /run/ssh/known_hosts
+      GATEWAY_ALLOWED_ORIGINS: ${GATEWAY_ALLOWED_ORIGINS:?Set GATEWAY_ALLOWED_ORIGINS in .env}
+    secrets:
+      - gateway_hmac_key
+      - vault_kek
+    volumes:
+      - ${SSH_KNOWN_HOSTS_HOST_FILE:?Set SSH_KNOWN_HOSTS_HOST_FILE in .env}:/run/ssh/known_hosts:ro
+    depends_on:
+      - nginx
+    networks: [control]
     restart: unless-stopped
 
   mysql:
