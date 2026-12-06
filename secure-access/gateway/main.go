@@ -86,9 +86,12 @@ func redeem(ctx context.Context,cfg Config,ticket string) (redemption,error) {
 	return result.Data,nil
 }
 func decrypt(cfg Config,e envelope)(secret,error) {
+	kek,err:=read32(cfg.VaultKEKFile);if err!=nil{return secret{},err}
+	return decryptWithKEK(kek,e)
+}
+func decryptWithKEK(kek []byte,e envelope)(secret,error) {
 	var out secret
-	if e.KEKVersion!="vault-kek-v1" { return out,errors.New("unsupported Vault KEK version") }
-	kek,err:=read32(cfg.VaultKEKFile);if err!=nil{return out,err}
+	if len(kek)!=32||e.KEKVersion!="vault-kek-v1" { return out,errors.New("unsupported Vault KEK version") }
 	wrapped,err:=base64.StdEncoding.DecodeString(e.WrappedDEK);if err!=nil{return out,err}
 	wn,err:=base64.StdEncoding.DecodeString(e.WrappedDEKNonce);if err!=nil{return out,err}
 	wt,err:=base64.StdEncoding.DecodeString(e.WrappedDEKTag);if err!=nil{return out,err}
