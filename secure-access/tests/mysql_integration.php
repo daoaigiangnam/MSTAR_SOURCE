@@ -31,11 +31,18 @@ foreach($files as $file){
         if($statement!=='')$pdo->exec($statement);
     }
 }
-$assert(count($files)>=8,'All seven ordered migrations are available and applied');
+$assert(count($files)>=8,'All eight ordered migrations are available and applied');
 $tables=$pdo->query("SHOW TABLES LIKE 'credentials'")->fetchColumn();
 $assert($tables==='credentials','Credential table exists after migrations');
 $column=$pdo->query("SHOW COLUMNS FROM credentials LIKE 'wrapped_dek'")->fetch();
 $assert((bool)$column,'Wrapped DEK column exists');
+$sessionReason=$pdo->query("SHOW COLUMNS FROM access_sessions LIKE 'requested_reason'")->fetch();
+$assert((bool)$sessionReason,'SSH access request reason column exists after migration 008');
+$sessionCredential=$pdo->query("SHOW COLUMNS FROM access_sessions LIKE 'credential_id'")->fetch();
+$assert((bool)$sessionCredential,'SSH access credential binding exists after migration 008');
+$approvalPermission=$pdo->query("SELECT 1 FROM permissions WHERE code='access.approve'")->fetchColumn();
+$assert((bool)$approvalPermission,'SSH access approval permission is seeded');
+
 
 $suffix=bin2hex(random_bytes(4));
 $legacyAdmin=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Legacy Admin','not-a-login-hash','active',1)");
@@ -89,6 +96,6 @@ try{
     fwrite(STDERR,'MySQL integration error: '.$e->getMessage().PHP_EOL);
     exit(1);
 }
-fwrite(STDOUT,sprintf("MySQL integration tests: %d, Failures: %d\\n",$tests,count($failures)));
+fwrite(STDOUT,sprintf("MySQL integration tests: %d, Failures: %d\n",$tests,count($failures)));
 foreach($failures as $failure)fwrite(STDERR,'FAIL: '.$failure.PHP_EOL);
 exit($failures===[]?0:1);
