@@ -122,6 +122,26 @@ func sshConfig(s secret)(*ssh.ClientConfig,error) {
 }
 func originAllowed(origin string,allowed []string)bool { for _,v:=range allowed { if v=="*" { return false };if v!=""&&v==origin{return true} };return false }
 
+
+type lifecycleMessage struct {
+    AccessSessionID string `json:"access_session_id"`
+    GatewaySessionRef string `json:"gateway_session_ref"`
+    Status string `json:"status"`
+    Reason string `json:"reason"`
+}
+func notifyLifecycle(ctx context.Context,cfg Config,data redemption,status,reason string) error {
+    key,err:=read32(cfg.HMACKeyFile);if err!=nil{return err}
+    path:="/api/v1/internal/gateway/lifecycle"
+    body,err:=json.Marshal(lifecycleMessage{AccessSessionID:data.AccessSessionID,GatewaySessionRef:data.GatewaySessionRef,Status:status,Reason:reason});if err!=nil{return err}
+    nonceBytes:=make([]byte,32);if _,err=rand.Read(nonceBytes);err!=nil{return err}
+    nonce:=hex.EncodeToString(nonceBytes);parts:=strings.Split(signRequest(key,path,body,time.Now().UTC(),nonce),"|")
+    req,err:=http.NewRequestWithContext(ctx,http.MethodPost,cfg.ControlPlaneURL+path,bytes.NewReader(body));if err!=nil{return err}
+    req.Header.Set("Content-Type","application/json");req.Header.Set("X-Gateway-Timestamp",parts[0]);req.Header.Set("X-Gateway-Nonce",parts[1]);req.Header.Set("X-Gateway-Signature",parts[2])
+    client:=&http.Client{Timeout:5*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}
+    resp,err:=client.Do(req);if err!=nil{return err};defer resp.Body.Close()
+    if resp.StatusCode!=http.StatusOK{return fmt.Errorf("lifecycle callback rejected (HTTP %d)",resp.StatusCode)}
+    return nil
+}
 func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http.Request) {
 	if !originAllowed(r.Header.Get("Origin"),cfg.AllowedOrigins){http.Error(w,"origin denied",http.StatusForbidden);return}
 	upgrader:=websocket.Upgrader{ReadBufferSize:4096,WriteBufferSize:4096,CheckOrigin:func(req *http.Request)bool{return originAllowed(req.Header.Get("Origin"),cfg.AllowedOrigins)}}
