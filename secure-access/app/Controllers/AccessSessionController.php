@@ -25,7 +25,7 @@ final class AccessSessionController
         $sql="SELECT s.id,s.user_id,u.username,u.full_name,s.customer_id,c.code customer_code,c.name customer_name,
                      s.asset_id,a.name asset_name,s.protocol,s.credential_id,cr.label credential_label,
                      s.status,s.requested_reason,s.approved_by,ap.full_name approver_name,s.approved_at,
-                     s.denial_reason,s.termination_reason,s.expires_at,s.created_at,s.started_at,s.ended_at
+                     s.denial_reason,s.termination_reason,s.expires_at,s.created_at,s.started_at,s.last_activity_at,s.ended_at
               FROM access_sessions s
               INNER JOIN users u ON u.id=s.user_id
               INNER JOIN customers c ON c.id=s.customer_id
@@ -49,7 +49,12 @@ final class AccessSessionController
         if($status!==''){$where[]='s.status=:status';$params['status']=$status;}
         $sql.=($where?' WHERE '.implode(' AND ',$where):'').' ORDER BY s.created_at DESC LIMIT 500';
         $stmt=Database::connection()->prepare($sql);$stmt->execute($params);
-        Response::json(['success'=>true,'data'=>['items'=>$stmt->fetchAll(PDO::FETCH_ASSOC)]]);
+        $items=$stmt->fetchAll(PDO::FETCH_ASSOC);
+        $terminatePermission=Database::connection()->prepare("SELECT 1 FROM users u LEFT JOIN user_roles ur ON ur.user_id=u.id LEFT JOIN role_permissions rp ON rp.role_id=ur.role_id LEFT JOIN permissions p ON p.id=rp.permission_id AND p.code='access.terminate' WHERE u.id=:user AND u.status='active' AND (u.is_admin=TRUE OR p.id IS NOT NULL) LIMIT 1");
+        $terminatePermission->execute(['user'=>$uid]);$canTerminate=(bool)$terminatePermission->fetchColumn();
+        foreach($items as &$item)$item['can_terminate']=$canTerminate;
+        unset($item);
+        Response::json(['success'=>true,'data'=>['items'=>$items]]);
     }
 
     public function request(Request $request): never
