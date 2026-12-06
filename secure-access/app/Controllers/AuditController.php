@@ -83,8 +83,8 @@ final class AuditController
             if($date!==''&&!preg_match('/^\\d{4}-\\d{2}-\\d{2}$/',$date))
                 Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Dates must use YYYY-MM-DD format.']],422);
             if($date!==''){
-                $parsed=\\DateTimeImmutable::createFromFormat('!Y-m-d',$date);
-                $errors=\\DateTimeImmutable::getLastErrors();
+                $parsed=\DateTimeImmutable::createFromFormat('!Y-m-d',$date);
+                $errors=\DateTimeImmutable::getLastErrors();
                 if($parsed===false||($errors!==false&&($errors['warning_count']>0||$errors['error_count']>0))||$parsed->format('Y-m-d')!==$date)
                     Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Invalid calendar date.']],422);
             }
@@ -100,7 +100,7 @@ final class AuditController
         if($result!==''){$where[]='al.result=:result';$params['result']=$result;}
         if($action!==''){$where[]='al.action=:action';$params['action']=$action;}
         if($from!==''){$where[]='al.created_at>=:from_date';$params['from_date']=$from.' 00:00:00.000000';}
-        if($to!==''){$where[]='al.created_at<:to_exclusive';$params['to_exclusive']=(new \\DateTimeImmutable($to))->modify('+1 day')->format('Y-m-d').' 00:00:00.000000';}
+        if($to!==''){$where[]='al.created_at<:to_exclusive';$params['to_exclusive']=(new \DateTimeImmutable($to))->modify('+1 day')->format('Y-m-d').' 00:00:00.000000';}
         $clause=$where?' WHERE '.implode(' AND ',$where):'';
         $sql='SELECT al.created_at,u.username,u.full_name,c.code customer_code,c.name customer_name,al.action,al.resource_type,al.resource_id,al.source_ip,al.result,al.correlation_id FROM audit_logs al LEFT JOIN users u ON u.id=al.user_id LEFT JOIN customers c ON c.id=al.customer_id'.$clause.' ORDER BY al.created_at DESC,al.id DESC LIMIT 10000';
         $stmt=Database::connection()->prepare($sql);$stmt->execute($params);
@@ -110,7 +110,7 @@ final class AuditController
         header('X-Content-Type-Options: nosniff');
         $out=fopen('php://output','wb');
         if($out===false)Response::json(['success'=>false,'error'=>['code'=>'EXPORT_FAILED','message'=>'Unable to create audit export.']],503);
-        fwrite($out,"\\xEF\\xBB\\xBF");
+        fwrite($out,"\xEF\xBB\xBF");
         fputcsv($out,['created_at','username','full_name','customer_code','customer_name','action','resource_type','resource_id','source_ip','result','correlation_id']);
         while($row=$stmt->fetch(PDO::FETCH_NUM)){
             $safe=array_map(static function($value): string {
