@@ -27,4 +27,4 @@ WHERE r.code IN ('SUPER_ADMIN','IT_ADMIN')
 
 INSERT IGNORE INTO role_permissions(role_id,permission_id)
 SELECT r.id,p.id FROM roles r JOIN permissions p
-WHERE r.code='IT_SYSTEM' AND p.code='access.read';
+WHERE r.code IN ('IT_SYSTEM','IT_HELPDESK','ONSITE') AND p.code='access.read';
