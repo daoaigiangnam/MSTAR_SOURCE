@@ -62,6 +62,8 @@ $gatewayAuth = file_get_contents(dirname(__DIR__) . '/app/Services/GatewayReques
 $gatewayNonceMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/010_gateway_request_nonces.sql');
 $gatewaySessionMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/011_gateway_session_control.sql');
 $gatewayTerminationController = file_get_contents(dirname(__DIR__) . '/app/Controllers/AccessSessionTerminationController.php');
+$auditController = file_get_contents(dirname(__DIR__) . '/app/Controllers/AuditController.php');
+$auditMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/012_audit_monitoring.sql');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'wrapped_dek'), 'Vault schema stores envelope-encrypted data keys');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'credential_user_grants'), 'Vault schema supports per-user grants');
 $assert(is_string($vaultController) && !str_contains($vaultController, "'secret'=>\$row"), 'Credential metadata API does not return secret payload');
@@ -76,6 +78,10 @@ $assert(is_string($gatewayController) && str_contains($gatewayController, 'TICKE
 $assert(is_string($gatewayController) && str_contains($gatewayController, 'secret_ciphertext'), 'Gateway receives encrypted Vault envelope, not plaintext secrets');
 $assert(is_string($gatewayNonceMigration) && str_contains($gatewayNonceMigration, 'PRIMARY KEY'), 'Gateway service request nonces have unique storage');
 $assert(is_string($gatewaySessionMigration) && str_contains($gatewaySessionMigration, 'access.terminate'), 'Session control migration grants termination permission');
+$assert(is_string($auditController) && str_contains($auditController, "requirePermission('audit.read')"), 'Audit API requires explicit audit permission');
+$assert(is_string($auditController) && str_contains($auditController, 'customer_members cm'), 'Audit API enforces customer membership scope');
+$assert(is_string($auditController) && str_contains($auditController, 'LIMIT \' . (int)$perPage), 'Audit API applies bounded pagination');
+$assert(is_string($auditMigration) && str_contains($auditMigration, 'idx_audit_customer_created_id'), 'Audit migration adds tenant/time index');
 $assert(is_string($gatewayController) && str_contains($gatewayController, 'function heartbeat'), 'Control Plane exposes authenticated Gateway heartbeat');
 $assert(is_string($gatewayController) && str_contains($gatewayController, "'terminate'=>$terminate"), 'Gateway heartbeat communicates remote termination state');
 $assert(is_string($gatewayTerminationController) && str_contains($gatewayTerminationController, "status='terminating'"), 'Admin termination changes active session state to terminating');
