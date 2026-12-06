@@ -8,6 +8,11 @@ import (
 	"encoding/json"
 	"crypto/sha256"
 	"encoding/hex"
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -51,4 +56,34 @@ func TestDecryptVaultEnvelopeMatchesPHPAESGCMLayout(t *testing.T) {
 	if got.Username!="ops"||got.Password!="not-for-logs"{t.Fatal("decrypted credential did not match input")}
 	env.AAD="tampered-context"
 	if _,err=decryptWithKEK(kek,env);err==nil{t.Fatal("tampered AAD must fail authentication")}
+}
+
+func TestNotifyLifecycleSignsAndSendsSessionTransition(t *testing.T) {
+	key:=[]byte("01234567890123456789012345678901")
+	keyFile,err:=os.CreateTemp(t.TempDir(),"gateway-hmac-")
+	if err!=nil { t.Fatal(err) }
+	if _,err=keyFile.WriteString(base64.StdEncoding.EncodeToString(key));err!=nil { t.Fatal(err) }
+	if err=keyFile.Close();err!=nil { t.Fatal(err) }
+	seen:=false
+	server:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+		seen=true
+		if r.Method!="POST"||r.URL.Path!="/api/v1/internal/gateway/lifecycle" { t.Errorf("unexpected callback route: %s %s",r.Method,r.URL.Path) }
+		body:=make([]byte,4096);n,_:=r.Body.Read(body);body=body[:n]
+		ts:=r.Header.Get("X-Gateway-Timestamp");nonce:=r.Header.Get("X-Gateway-Nonce");sig:=r.Header.Get("X-Gateway-Signature")
+		if len(nonce)!=64||len(sig)!=64 { t.Errorf("missing signed request headers") }
+		sum:=sha256.Sum256(body)
+		message:="POST\n/api/v1/internal/gateway/lifecycle\n"+ts+"\n"+nonce+"\n"+hex.EncodeToString(sum[:])
+		m:=hmac.New(sha256.New,key);m.Write([]byte(message))
+		if !hmac.Equal([]byte(sig),[]byte(hex.EncodeToString(m.Sum(nil)))) { t.Errorf("callback HMAC mismatch") }
+		var payload lifecycleMessage
+		if err:=json.Unmarshal(body,&payload);err!=nil { t.Errorf("invalid callback body: %v",err) }
+		if payload.AccessSessionID!="00000000-0000-4000-8000-000000000000"||payload.GatewaySessionRef!=strings.Repeat("b",64)||payload.Status!="active" { t.Errorf("unexpected lifecycle payload: %+v",payload) }
+		if _,err:=strconv.ParseInt(ts,10,64);err!=nil { t.Errorf("invalid timestamp: %v",err) }
+		w.WriteHeader(http.StatusOK);_,_=w.Write([]byte(`{"success":true}`))
+	}))
+	defer server.Close()
+	cfg:=Config{ControlPlaneURL:server.URL,HMACKeyFile:keyFile.Name()}
+	data:=redemption{AccessSessionID:"00000000-0000-4000-8000-000000000000",GatewaySessionRef:strings.Repeat("b",64)}
+	if err:=notifyLifecycle(context.Background(),cfg,data,"active","");err!=nil { t.Fatalf("notifyLifecycle: %v",err) }
+	if !seen { t.Fatal("lifecycle callback was not sent") }
 }
