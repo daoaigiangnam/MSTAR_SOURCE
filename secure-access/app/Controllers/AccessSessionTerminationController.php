@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace MTechcare\\SecureAccess\\Controllers;
+namespace MTechcare\SecureAccess\Controllers;
 
-use MTechcare\\SecureAccess\\Core\\Csrf;
-use MTechcare\\SecureAccess\\Core\\Database;
-use MTechcare\\SecureAccess\\Core\\Request;
-use MTechcare\\SecureAccess\\Core\\Response;
-use MTechcare\\SecureAccess\\Services\\AccessControl;
-use MTechcare\\SecureAccess\\Services\\AuditLogger;
+use MTechcare\SecureAccess\Core\Csrf;
+use MTechcare\SecureAccess\Core\Database;
+use MTechcare\SecureAccess\Core\Request;
+use MTechcare\SecureAccess\Core\Response;
+use MTechcare\SecureAccess\Services\AccessControl;
+use MTechcare\SecureAccess\Services\AuditLogger;
 use PDO;
 use Throwable;
 
@@ -21,7 +21,7 @@ final class AccessSessionTerminationController
         $id=(string)($params['id']??'');
         if(!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i',$id))Response::notFound();
         $input=$request->input();$reason=trim((string)($input['reason']??'Administrator terminated session'));
-        if($reason===''||mb_strlen($reason)>500)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'A termination reason is required (maximum 500 characters).']],422);
+        if($reason===''||strlen($reason)>500)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'A termination reason is required (maximum 500 characters).']],422);
         $pdo=Database::connection();
         try{
             $pdo->beginTransaction();
