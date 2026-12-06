@@ -33,7 +33,7 @@ final class AccessSessionController
               LEFT JOIN credentials cr ON cr.id=s.credential_id AND cr.customer_id=s.customer_id
               LEFT JOIN users ap ON ap.id=s.approved_by";
         if(!AccessControl::isPlatformAdmin($uid)){
-            $canApprove=$pdo=Database::connection();
+            $pdo=Database::connection();
             $approval=$pdo->prepare("SELECT 1 FROM user_roles ur INNER JOIN role_permissions rp ON rp.role_id=ur.role_id INNER JOIN permissions p ON p.id=rp.permission_id WHERE ur.user_id=:viewer AND p.code='access.approve' LIMIT 1");
             $approval->execute(['viewer'=>$uid]);
             if($approval->fetchColumn()){
