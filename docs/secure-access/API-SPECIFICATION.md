@@ -140,3 +140,62 @@ The update endpoint accepts the same core asset metadata fields as creation, plu
 - Other roles can read only assets belonging to customers assigned in `customer_members`.
 - Asset create/update/endpoint mutations additionally require `assets.manage`; the seeded default grants this to SUPER_ADMIN and IT_ADMIN.
 - No credential values or secrets are stored in asset endpoint records. SSH/RDP gateway credential handling is a later milestone.
+
+
+## Credential Vault v0.8
+
+Credential secrets are encrypted before database persistence using envelope encryption:
+- A random 256-bit Data Encryption Key (DEK) encrypts each secret payload with AES-256-GCM.
+- The DEK is wrapped with the Vault Key Encryption Key (KEK), also using AES-256-GCM.
+- The KEK is loaded only from the mounted file configured by `VAULT_KEK_FILE`; it is not stored in MySQL or exposed to the browser.
+- AAD binds the encrypted payload to customer ID, asset ID, credential type, and secret version.
+- Secret payload size is limited to 64 KiB. Allowed fields: `username`, `password`, `private_key`, `passphrase`, `token`, and `notes`.
+
+### Endpoints
+
+| Method | Endpoint | Permission | Purpose |
+|---|---|---|---|
+| GET | `/api/v1/credentials` | `credentials.read` + tenant membership + explicit grant | List metadata |
+| GET | `/api/v1/credentials/{id}` | `credentials.read` + tenant membership + explicit grant | Read metadata only |
+| POST | `/api/v1/credentials` | `credentials.manage` + tenant scope | Create encrypted credential |
+| POST | `/api/v1/credentials/{id}/rotate` | `credentials.manage` + manage grant | Replace secret; increment version |
+| POST | `/api/v1/credentials/{id}/revoke` | `credentials.manage` + manage grant | Revoke and remove user grants |
+| POST | `/api/v1/credentials/{id}/grants` | `credentials.manage` + manage grant | Grant metadata/use/manage rights to a customer member |
+
+No public endpoint returns decrypted secret material. The `VaultCrypto` service provides authenticated decryption for a future trusted server-side Gateway integration; browser code cannot call it directly. The v0.8 console only creates, lists metadata, and revokes credentials. Secret rotation and grants are API operations at this stage.
+
+### Create credential
+
+```json
+{
+  "customer_id": 10,
+  "asset_id": 21,
+  "label": "Linux administrator",
+  "credential_type": "password",
+  "secret": {
+    "username": "administrator",
+    "password": "REPLACE_WITH_SECRET"
+  }
+}
+```
+
+For `ssh_key`, `secret.private_key` is required. For `api_token`, `secret.token` is required. For `password`, `secret.password` is required. Secret fields are never included in API responses or audit records.
+
+### Rotate credential
+
+```json
+{"secret":{"username":"administrator","password":"NEW_SECRET_VALUE"}}
+```
+
+Rotation increments `secret_version` and creates a new random DEK. Revoked credentials cannot be rotated.
+
+### Grant a customer member
+
+```json
+{"user_id": 123, "can_use": true, "can_manage": false}
+```
+The target user must be active and assigned to the credential's customer. IT_HELPDESK and ONSITE have no default credential permissions. IT_SYSTEM has metadata/use permissions but still requires an explicit per-credential grant. Platform administrators retain platform-wide management scope.
+
+### Key custody and operational warning
+
+Generate a 32-byte random KEK, base64-encode it into a host-side file, keep it outside source control and database backups, and mount it read-only into the PHP-FPM container as `/run/secrets/vault_kek`. The file path is supplied through `VAULT_KEK_HOST_FILE`; the container path is `VAULT_KEK_FILE`. Losing the KEK makes all stored Vault entries unrecoverable. This release does not yet implement KEK rotation, recovery escrow, HSM/KMS integration, or automated secret delivery to a Gateway. Do not store production credentials until key backup/recovery and operational controls have been tested.
