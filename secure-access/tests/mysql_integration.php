@@ -6,6 +6,7 @@ $port=getenv('DB_PORT') ?: '3306';
 $name=getenv('DB_DATABASE') ?: 'mtechcare_secure_access';
 $user=getenv('DB_USERNAME') ?: 'msa_app';
 $password=getenv('DB_PASSWORD') ?: '';
+require dirname(__DIR__).'/app/Services/AccessControl.php';
 $pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$user,$password,[
     PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,
@@ -40,6 +41,10 @@ try{
     $insertUser=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Integration Test','not-a-login-hash','active',0)");
     $insertUser->execute(['u'=>'it-'.$suffix,'e'=>'it-'.$suffix.'@example.invalid']);
     $userId=(int)$pdo->lastInsertId();
+    $legacyAdmin=$pdo->prepare("INSERT INTO users(username,email,full_name,password_hash,status,is_admin) VALUES(:u,:e,'Legacy Admin','not-a-login-hash','active',1)");
+    $legacyAdmin->execute(['u'=>'legacy-'.$suffix,'e'=>'legacy-'.$suffix.'@example.invalid']);
+    $legacyAdminId=(int)$pdo->lastInsertId();
+    $assert(\\MTechcare\\SecureAccess\\Services\\AccessControl::isPlatformAdmin($legacyAdminId),'Legacy bootstrap administrator retains platform-wide scope');
     $customer=$pdo->prepare("INSERT INTO customers(code,name,status) VALUES(:code,:name,'active')");
     $customer->execute(['code'=>'IT-A-'.$suffix,'name'=>'Integration Tenant A']);$customerA=(int)$pdo->lastInsertId();
     $customer->execute(['code'=>'IT-B-'.$suffix,'name'=>'Integration Tenant B']);$customerB=(int)$pdo->lastInsertId();
