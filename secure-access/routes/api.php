@@ -42,7 +42,8 @@ return static function (Router $router): void {
     $router->post('/api/v1/credentials/{id}/rotate',[$credentials,'rotate']);
     $router->post('/api/v1/credentials/{id}/revoke',[$credentials,'revoke']);
     $router->post('/api/v1/credentials/{id}/grants',[$credentials,'grant']);
-    $router->get('/api/v1/audit-logs',[$audit,'index' ]); 
+    $router->get('/api/v1/audit-logs',[$audit,'index']);
+    $router->get('/api/v1/audit-logs/export',[$audit,'exportCsv']); 
     $router->get('/api/v1/access-requests',[$accessSessions,'index']);
     $router->post('/api/v1/access-requests',[$accessSessions,'request']);
     $router->post('/api/v1/access-requests/{id}/approve',[$accessSessions,'approve']);
