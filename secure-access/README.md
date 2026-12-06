@@ -223,3 +223,18 @@ New API routes:
 The request endpoint verifies active customer/asset state, a registered SSH endpoint, a password or SSH-key Vault entry bound to that exact asset/customer, the caller's customer membership, the `credentials.use` permission, and an explicit per-credential `can_use` grant (except platform administrators). An explicit deny or out-of-window access policy blocks the request. Every request requires approval, expires after 15 minutes, and an approved request has a 30-minute launch window. Approval rechecks tenant membership, account state, active customer/asset, credential state and the requester's per-credential use grant, SSH endpoint and access policy. Requesters cannot approve or deny their own requests.
 
 **Important boundary:** v0.9 at this point is the Gateway Control Plane only. It does not create an SSH socket, launch a terminal, proxy SSH traffic, decrypt credentials for a browser, or provide session recording. The `authorized` status is an approval decision, not proof that a remote connection has started. The SSH Gateway Data Plane and its trusted Vault integration are a separate implementation milestone.
+
+
+## Foundation v0.9.1 – Gateway launch ticket broker
+
+Apply migration 009 to an existing database only after taking and verifying a backup. Confirm migrations 001–008 have already been applied:
+
+```bash
+docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/009_gateway_launch_tickets.sql
+```
+
+The new endpoint `POST /api/v1/access-requests/{id}/launch-ticket` is available only to the authenticated requester with completed MFA, `access.request`, and `credentials.use`. It accepts no request body. It checks that the SSH request is still authorized and within its launch window, the requester remains active and assigned to the customer, the asset and SSH endpoint remain active, the credential is still active and attached to the same asset/customer, the current per-user `can_use` grant remains valid, and the access policy still allows the connection.
+
+A successful response contains a random 256-bit URL-safe bearer ticket with a 30-second lifetime. The raw ticket is returned once and only its SHA-256 hash is stored in MySQL. Issuing a replacement ticket revokes previous unconsumed tickets for the same access session. Never log, persist in browser local storage, or include this token in analytics. Use HTTPS when passing it to the trusted Gateway.
+
+This milestone only issues the ticket. It does not redeem tickets, decrypt credentials for a Gateway, establish SSH, or create a browser terminal. Do not expose a public SSH Gateway or treat an `authorized` request as an active session until the Gateway redemption protocol, one-time atomic consumption, service authentication, credential delivery, session callbacks, and termination controls are implemented and tested.
