@@ -300,3 +300,10 @@ The Admin Console now includes a searchable Security Audit & Monitoring panel. T
 Migration 012 adds tenant/time and action/time indexes and grants `audit.read` to operational roles. Apply migration 012 manually to an existing database after backup. This is an audit viewer, not a SIEM or immutable compliance archive: alerting, log forwarding, retention automation, and tamper-evident storage remain future work.
 
 See [AUDIT-MONITORING.md](../docs/secure-access/AUDIT-MONITORING.md).
+
+
+## v0.9.8 – Tenant-scoped Audit CSV Export
+
+The Security Audit & Monitoring panel now supports CSV export using the currently selected date, result, and action filters. The export endpoint independently enforces `audit.read` and the same server-side tenant visibility predicate as the JSON audit listing API. It is capped at 10,000 rows, includes correlation IDs, uses UTF-8 BOM for spreadsheet compatibility, and neutralizes spreadsheet formula prefixes. See [AUDIT-MONITORING.md](../docs/secure-access/AUDIT-MONITORING.md).
+
+This is an operational export, not an immutable compliance archive. It does not replace external log shipping, protected retention, tamper-evident storage, or SIEM alerting.
