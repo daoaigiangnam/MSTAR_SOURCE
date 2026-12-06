@@ -225,7 +225,7 @@ Request body:
 }
 ```
 
-The API accepts only an active asset with a registered SSH endpoint and an active password/SSH-key credential attached to the same asset and customer. Non-platform users must have an explicit `can_use` grant for that credential. An explicit deny or out-of-window access policy blocks the request. All requests enter `requested` and require approval; a request expires after 15 minutes. Approval revalidates the requester, tenant membership, credential, endpoint and policy, then authorizes a 30-minute launch window.
+The API accepts only an active asset with a registered SSH endpoint and an active password/SSH-key credential attached to the same asset and customer. Non-platform users must have an explicit `can_use` grant for that credential. An explicit deny or out-of-window access policy blocks the request. All requests enter `requested` and require approval; a request expires after 15 minutes. Approval revalidates the requester, account and tenant membership, active customer/asset, credential state and per-user `can_use` grant, SSH endpoint and policy, then authorizes a 30-minute launch window. Self-approval and self-denial are prohibited.
 
 The control plane does not open a network connection, execute SSH, or return credential material. `authorized` means only that the request passed approval and is eligible for a future trusted Gateway launch. Gateway data-plane integration, session start/stop callbacks, credential injection, recording, and live session heartbeats are not included in this milestone.
 
