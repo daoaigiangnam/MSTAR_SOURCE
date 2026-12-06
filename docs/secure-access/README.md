@@ -37,6 +37,7 @@ When staff leave, administrators disable the portal identity and the platform re
 - [Security Design](./SECURITY-DESIGN.md)
 - [MVP Roadmap and Acceptance Criteria](./MVP-PLAN.md)
 - [Production Readiness Checklist](./PRODUCTION-READINESS-CHECKLIST.md)
+- [SSH Gateway Security Validation](./SSH-GATEWAY-SECURITY-VALIDATION.md)
 
 ## Important scope clarification
 
