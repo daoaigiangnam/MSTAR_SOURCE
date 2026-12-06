@@ -126,7 +126,7 @@
  </div>
 </div>
 <div class="panel hidden" id="auditPanel" style="margin-top:16px">
- <div class="toolbar"><div><h2>Security Audit & Monitoring</h2><div class="hint">Nhật ký bảo mật và truy cập, lọc theo tenant và khoảng thời gian</div></div><button id="reloadAudit" class="secondary">Làm mới nhật ký</button></div>
+ <div class="toolbar"><div><h2>Security Audit & Monitoring</h2><div class="hint">Nhật ký bảo mật và truy cập, lọc theo tenant và khoảng thời gian</div></div><div class="actions"><button id="exportAudit" class="secondary">Xuất CSV (tối đa 10.000 dòng)</button><button id="reloadAudit" class="secondary">Làm mới nhật ký</button></div></div>
  <div id="auditAlert" class="alert hidden"></div>
  <div class="grid2">
   <div class="field"><label for="auditFrom">Từ ngày</label><input id="auditFrom" type="date"></div>
@@ -357,6 +357,14 @@ $('accessAsset').addEventListener('change',updateAccessCredentials);
 $('accessRequestForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/access-requests','POST',{asset_id:$('accessAsset').value,credential_id:$('accessCredential').value,reason:$('accessReason').value.trim()});$('accessReason').value='';alert('accessAlert','Đã gửi yêu cầu. Chờ người có quyền phê duyệt.','ok');await loadAccessRequests();}catch(e){alert('accessAlert',e.message,'error');}});
 $('reloadAccess').addEventListener('click',()=>{loadAccessOptions();loadAccessRequests();loadAuditLogs();});
 $('reloadAudit').addEventListener('click',()=>{auditPage=1;loadAuditLogs();});
+$('exportAudit').addEventListener('click',()=>{
+ const q=new URLSearchParams();
+ if($('auditFrom').value)q.set('from',$('auditFrom').value);
+ if($('auditTo').value)q.set('to',$('auditTo').value);
+ if($('auditResult').value)q.set('result',$('auditResult').value);
+ if($('auditAction').value.trim())q.set('action',$('auditAction').value.trim());
+ window.open('/api/v1/audit-logs/export?'+q.toString(),'_blank','noopener');
+});
 ['auditFrom','auditTo','auditResult'].forEach(id=>$(id).addEventListener('change',()=>{auditPage=1;loadAuditLogs();}));
 $('auditAction').addEventListener('change',()=>{auditPage=1;loadAuditLogs();});
 $('auditPrev').addEventListener('click',()=>{if(auditPage>1){auditPage--;loadAuditLogs();}});
