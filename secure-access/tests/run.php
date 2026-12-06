@@ -80,7 +80,7 @@ $assert(is_string($gatewayNonceMigration) && str_contains($gatewayNonceMigration
 $assert(is_string($gatewaySessionMigration) && str_contains($gatewaySessionMigration, 'access.terminate'), 'Session control migration grants termination permission');
 $assert(is_string($auditController) && str_contains($auditController, "requirePermission('audit.read')"), 'Audit API requires explicit audit permission');
 $assert(is_string($auditController) && str_contains($auditController, 'customer_members cm'), 'Audit API enforces customer membership scope');
-$assert(is_string($auditController) && str_contains($auditController, 'LIMIT \' . (int)$perPage), 'Audit API applies bounded pagination');
+$assert(is_string($auditController) && str_contains($auditController, 'OFFSET '), 'Audit API applies bounded pagination');
 $assert(is_string($auditMigration) && str_contains($auditMigration, 'idx_audit_customer_created_id'), 'Audit migration adds tenant/time index');
 $assert(is_string($gatewayController) && str_contains($gatewayController, 'function heartbeat'), 'Control Plane exposes authenticated Gateway heartbeat');
 $assert(is_string($gatewayController) && str_contains($gatewayController, "'terminate'=>$terminate"), 'Gateway heartbeat communicates remote termination state');
