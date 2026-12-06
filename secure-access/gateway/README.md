@@ -5,13 +5,13 @@ A separate Go service that accepts browser WebSocket terminal connections, redee
 ## Configuration
 
 - `GATEWAY_LISTEN` (default `:8081`)
-- `CONTROL_PLANE_URL` (required, internal HTTPS URL)
+- `CONTROL_PLANE_URL` (required, internal Control Plane URL; Compose uses the isolated `control` network)
 - `GATEWAY_HMAC_KEY_FILE` (required, base64 32-byte HMAC key)
 - `VAULT_KEK_FILE` (required, separate base64 32-byte Vault KEK)
 - `SSH_KNOWN_HOSTS_FILE` (required, pinned OpenSSH known_hosts file)
 - `GATEWAY_ALLOWED_ORIGINS` (comma-separated exact browser origins; wildcard is rejected)
 
-Mount HMAC key, Vault KEK and known_hosts read-only. Use TLS at the reverse proxy. Do not put secrets in environment values, command arguments, logs, or images.
+Mount HMAC key, Vault KEK and known_hosts read-only. Browser traffic must use TLS/WSS at the public reverse proxy. Compose keeps Gateway-to-Control-Plane HTTP on the isolated internal Docker network and additionally signs each request with HMAC. Do not publish port 8081 directly. Do not put secrets in environment values, command arguments, logs, or images.
 
 ## Browser protocol
 
