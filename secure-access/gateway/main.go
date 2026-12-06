@@ -100,7 +100,8 @@ func decryptWithKEK(kek []byte,e envelope)(secret,error) {
 	ct,err:=base64.StdEncoding.DecodeString(e.Ciphertext);if err!=nil{return out,err}
 	n,err:=base64.StdEncoding.DecodeString(e.Nonce);if err!=nil{return out,err}
 	tag,err:=base64.StdEncoding.DecodeString(e.Tag);if err!=nil{return out,err}
-	plain,err:=gcm.Open(nil,n,append(ct,tag...),[]byte(e.AAD));if err!=nil{return out,errors.New("Vault secret authentication failed")}
+	dekBlock,err:=aes.NewCipher(dek);if err!=nil{return out,err};dekGCM,err:=cipher.NewGCM(dekBlock);if err!=nil{return out,err}
+	plain,err:=dekGCM.Open(nil,n,append(ct,tag...),[]byte(e.AAD));if err!=nil{return out,errors.New("Vault secret authentication failed")}
 	if err=json.Unmarshal(plain,&out);err!=nil{return out,errors.New("Vault secret payload is invalid")}
 	if out.Username=="" { return out,errors.New("SSH credential username is missing") }
 	if e.Type=="password"&&out.Password=="" { return out,errors.New("SSH password is missing") }
@@ -147,12 +148,12 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
 	if err=session.RequestPty("xterm-256color",24,80,modes);err!=nil{return}
 	if err=session.Shell();err!=nil{return}
 	_ = conn.SetReadDeadline(time.Time{})
-	if writeMessage(websocket.TextMessage,[]byte(`{"type":"ready"}`))!=nil{return}
 	done:=make(chan struct{},3)
 	var writeMu sync.Mutex
 	writeMessage:=func(kind int,payload []byte)error{writeMu.Lock();defer writeMu.Unlock();_ = conn.SetWriteDeadline(time.Now().Add(10*time.Second));return conn.WriteMessage(kind,payload)}
+	if writeMessage(websocket.TextMessage,[]byte(`{"type":"ready"}`))!=nil{return}
 	go func(){defer func(){done<-struct{}{}}();buf:=make([]byte,4096);for{n,e:=stdout.Read(buf);if n>0{if writeMessage(websocket.BinaryMessage,buf[:n])!=nil{return}};if e!=nil{return}}}()
-	go func(){defer func(){done<-struct{}{}}();buf:=make([]byte,2048);for{n,e:=stderr.Read(buf);if n>0{_ = conn.SetWriteDeadline(time.Now().Add(10*time.Second));if conn.WriteMessage(websocket.BinaryMessage,buf[:n])!=nil{return}};if e!=nil{return}}}()
+	go func(){defer func(){done<-struct{}{}}();buf:=make([]byte,2048);for{n,e:=stderr.Read(buf);if n>0{if writeMessage(websocket.BinaryMessage,buf[:n])!=nil{return}};if e!=nil{return}}}()
 	go func(){defer func(){done<-struct{}{}}();for{kind,payload,e:=conn.ReadMessage();if e!=nil{return};if kind==websocket.BinaryMessage{if _,e=stdin.Write(payload);e!=nil{return}}else if kind==websocket.TextMessage{var ctl struct{Type string `json:"type"`;Cols int `json:"cols"`;Rows int `json:"rows"`};if json.Unmarshal(payload,&ctl)==nil&&ctl.Type=="resize"&&ctl.Cols>=20&&ctl.Cols<=500&&ctl.Rows>=5&&ctl.Rows<=200{_ = session.WindowChange(ctl.Rows,ctl.Cols)}}}}()
 	max:=data.Limits.SessionMaxSeconds;if max<=0||max>1800{max=1800}
 	timer:=time.NewTimer(time.Duration(max)*time.Second);defer timer.Stop()
