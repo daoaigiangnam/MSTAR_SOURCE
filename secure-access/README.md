@@ -140,3 +140,48 @@ Implemented:
 New API details and JSON examples are in [API-SPECIFICATION.md](../docs/secure-access/API-SPECIFICATION.md).
 
 The current administration panel supports basic asset creation, listing, and detail inspection. Full edit workflows, branch selection, bulk import, asset lifecycle approvals, and MySQL-backed integration tests remain future work. Endpoint records contain connection coordinates only; they do not contain passwords, private keys, or other credentials. Do not use this release to store customer secrets or enable production SSH/RDP access.
+
+
+## Foundation v0.8 – Credential Vault
+
+Migration 007 creates encrypted credential records and per-user grants. Back up MySQL before applying it to an existing database:
+
+```bash
+docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/007_credential_vault.sql
+```
+
+### Provision the Vault KEK
+
+Generate a unique 32-byte key on the deployment host. Never paste the key into Git, chat, the database, or a browser:
+
+```bash
+sudo install -d -o 10001 -g 10001 -m 0700 /etc/mtechcare
+sudo sh -c 'umask 077; php -r "echo base64_encode(random_bytes(32)), PHP_EOL;" > /etc/mtechcare/vault-kek'
+sudo chown 10001:10001 /etc/mtechcare/vault-kek
+sudo chmod 0400 /etc/mtechcare/vault-kek
+```
+
+Set these values in the deployment `.env` (not in Git):
+
+```dotenv
+VAULT_KEK_HOST_FILE=/etc/mtechcare/vault-kek
+VAULT_KEK_FILE=/run/secrets/vault_kek
+```
+
+The Compose stack mounts the host file as a container secret for PHP-FPM only. Recreate PHP-FPM after provisioning. The MySQL container does not receive the KEK. Back up the KEK separately using the organization's approved encrypted key-escrow process; a database backup without its KEK cannot restore credentials.
+
+### Cryptographic design
+
+Each credential receives a random 256-bit DEK. AES-256-GCM encrypts the JSON secret payload; the DEK is separately wrapped with the KEK. The authenticated additional data binds the ciphertext to customer, asset, credential type, and secret version. Rotation creates a new DEK and increments the secret version. Tampering or changing the associated tenant/asset context causes decryption to fail.
+
+The API returns metadata only. There is deliberately no browser-facing secret reveal endpoint. The server-side `VaultCrypto` service is intended for a future trusted Gateway integration. Secret values are never written to audit logs.
+
+### Permission model
+
+- SUPER_ADMIN and IT_ADMIN receive Vault read/use/manage permissions.
+- IT_SYSTEM receives read/use permissions but requires an explicit per-credential user grant.
+- IT_HELPDESK and ONSITE receive no default Vault permission.
+- Customer membership and per-credential grants are checked server-side.
+- The current console supports credential creation, metadata listing, and revocation. Rotation and grants are API-only for this milestone.
+
+Do not use production customer credentials until KEK recovery/escrow, MySQL integration tests, key rotation design, operational monitoring, and an independent security review have been completed. No SSH/RDP Gateway is enabled by v0.8.
