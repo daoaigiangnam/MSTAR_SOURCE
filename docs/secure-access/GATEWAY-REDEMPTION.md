@@ -6,13 +6,16 @@ This milestone adds the Control Plane redemption endpoint and signed Gateway ser
 
 ## Provisioning
 
-Generate two independent 32-byte keys on the deployment host:
+Generate two independent 32-byte keys on the deployment host (run once per environment):
 
 ```bash
-php -r 'echo base64_encode(random_bytes(32)), PHP_EOL;'
+sudo install -d -m 0700 /etc/mtechcare
+sudo sh -c 'umask 077; php -r "echo base64_encode(random_bytes(32)), PHP_EOL;" > /etc/mtechcare/gateway-hmac-key'
+sudo chmod 0400 /etc/mtechcare/gateway-hmac-key
+# .env: GATEWAY_HMAC_KEY_HOST_FILE=/etc/mtechcare/gateway-hmac-key
 ```
 
-- HMAC key: store as a base64 single-line file readable only by the PHP-FPM service and trusted Gateway service. Configure Control Plane `GATEWAY_HMAC_KEY_FILE`.
+- HMAC key: store as a base64 single-line file readable only by the PHP-FPM service and trusted Gateway service. Configure `GATEWAY_HMAC_KEY_HOST_FILE` to the host path and `GATEWAY_HMAC_KEY_FILE=/run/secrets/gateway_hmac_key` in the Control Plane `.env`. Compose mounts it as a read-only secret into PHP-FPM. Mount the same key file read-only into the separate trusted Gateway deployment.
 - Vault KEK: keep the existing Vault key file separate. The trusted Gateway needs its own protected read-only KEK mount to unwrap the DEK; never reuse the HMAC key as a KEK.
 - Configure Gateway-to-Control-Plane traffic over a private network and TLS. HMAC is an additional application-layer authentication control, not a replacement for TLS or network isolation.
 
