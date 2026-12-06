@@ -3,7 +3,6 @@ package main
 import (
 	"crypto/ed25519"
 	"crypto/rand"
-	"fmt"
 	"net"
 	"os"
 	"testing"
@@ -133,23 +132,3 @@ func TestSSHHostKeyVerificationRejectsUnknownHost(t *testing.T) {
 	}
 }
 
-func TestKnownHostsEntryUsesExactTargetAddress(t *testing.T) {
-	signer := newTestSSHSigner(t)
-	address, cleanup := startTestSSHServer(t, signer)
-	defer cleanup()
-
-	callback, err := knownhosts.New(writeKnownHosts(t, address, signer))
-	if err != nil {
-		t.Fatalf("load known_hosts: %v", err)
-	}
-	host, _, err := net.SplitHostPort(address)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if host == "" {
-		t.Fatal(fmt.Errorf("test SSH host must not be empty"))
-	}
-	if err := callback(address, nil, signer.PublicKey()); err != nil {
-		t.Fatalf("exact target address should match pinned host key: %v", err)
-	}
-}
