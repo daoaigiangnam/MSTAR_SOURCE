@@ -185,3 +185,21 @@ The API returns metadata only. There is deliberately no browser-facing secret re
 - The current console supports credential creation, metadata listing, and revocation. Rotation and grants are API-only for this milestone.
 
 Do not use production customer credentials until KEK recovery/escrow, MySQL integration tests, key rotation design, operational monitoring, and an independent security review have been completed. No SSH/RDP Gateway is enabled by v0.8.
+
+
+## Foundation v0.8.1 – Security hardening and MySQL integration tests
+
+The CI workflow now starts an ephemeral MySQL 8 service, installs `pdo_mysql`, applies migrations 001–007 in order to an isolated CI database, and verifies the Vault schema and tenant ownership constraints. The integration suite checks that a credential cannot reference an asset owned by another customer and that a credential grant cannot be attached under a different customer ID. It also checks the legacy active `is_admin=1` bootstrap administrator retains platform-wide scope.
+
+The application change in this hardening pass makes `AccessControl::isPlatformAdmin()` explicitly honor an active legacy bootstrap administrator. This keeps the tenant-scope behavior consistent with the existing compatibility contract rather than relying only on migration 004 to have assigned a SUPER_ADMIN role.
+
+Run the same checks locally against a disposable MySQL 8 database:
+
+```bash
+docker compose exec php-fpm php tests/run.php
+docker compose exec php-fpm php tests/mysql_integration.php
+```
+
+The integration test applies migrations to the database named by `DB_DATABASE`; use a throwaway database only. Do not point it at an existing or production database. The test fixtures are rolled back after assertions, but migration DDL is not transactional.
+
+CI success proves the migration sequence and selected database constraints work in the ephemeral CI database. It does not replace API-level authorization tests, deployment key-escrow validation, browser testing, penetration testing, or an independent security review.
