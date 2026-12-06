@@ -63,3 +63,5 @@ jobs:
         run: go test -v ./...
       - name: Build Gateway
         run: CGO_ENABLED=0 go build -trimpath -o /tmp/secure-access-gateway .
+      - name: Build Gateway Docker image
+        run: docker build -t mtechcare/secure-access-gateway:ci -f Dockerfile .
