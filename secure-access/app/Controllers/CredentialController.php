@@ -67,7 +67,7 @@ final class CredentialController
         AccessControl::requireCustomerAccess($uid,(int)$customerId);
         $pdo=Database::connection();$asset=$pdo->prepare("SELECT id FROM assets WHERE id=:asset AND customer_id=:customer AND status='active'");
         $asset->execute(['asset'=>$assetId,'customer'=>$customerId]);if(!$asset->fetchColumn())Response::notFound();
-        self::validateSecret($secret);
+        self::validateSecret($secret,$type);
         try{
             $encrypted=(new VaultCrypto())->encrypt($secret,self::aad((int)$customerId,(int)$assetId,$type,1));
             $s=$pdo->prepare("INSERT INTO credentials(customer_id,asset_id,label,credential_type,secret_ciphertext,secret_nonce,secret_tag,wrapped_dek,wrapped_dek_nonce,wrapped_dek_tag,kek_version,secret_version,status,created_by)
@@ -84,7 +84,7 @@ final class CredentialController
         Csrf::enforce($request);$uid=AccessControl::requirePermission('credentials.manage');$id=filter_var($params['id']??null,FILTER_VALIDATE_INT);if(!$id)Response::notFound();
         $row=$this->requireTenantGrant($uid,(int)$id,true);if($row['status']!=='active')Response::json(['success'=>false,'error'=>['code'=>'CREDENTIAL_REVOKED','message'=>'Revoked credentials cannot be rotated.']],409);
         $secret=$request->input()['secret']??null;if(!is_array($secret)||$secret===[])Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Secret payload is required.']],422);
-        self::validateSecret($secret);$version=(int)$row['secret_version']+1;
+        self::validateSecret($secret,(string)$row['credential_type']);$version=(int)$row['secret_version']+1;
         try{
             $encrypted=(new VaultCrypto())->encrypt($secret,self::aad((int)$row['customer_id'],(int)$row['asset_id'],(string)$row['credential_type'],$version));
             $pdo=Database::connection();$s=$pdo->prepare("UPDATE credentials SET secret_ciphertext=:cipher,secret_nonce=:nonce,secret_tag=:tag,wrapped_dek=:dek,wrapped_dek_nonce=:dek_nonce,wrapped_dek_tag=:dek_tag,kek_version=:kek,secret_version=:version,updated_by=:actor WHERE id=:id AND status='active' AND secret_version=:old_version");
@@ -121,11 +121,13 @@ final class CredentialController
         Response::json(['success'=>true,'data'=>['credential_id'=>(int)$id,'user_id'=>(int)$target,'can_use'=>(bool)$canUse,'can_manage'=>(bool)$canManage]]);
     }
 
-    private static function validateSecret(array $secret): void
+    private static function validateSecret(array $secret,string $type): void
     {
         $allowed=['username','password','private_key','passphrase','token','notes'];$total=0;
         foreach($secret as $key=>$value){if(!in_array($key,$allowed,true)||!is_string($value))Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Secret payload contains unsupported fields.']],422);$total+=strlen($value);}
         if($total<1||$total>65536)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Secret payload is empty or exceeds 64 KB.']],422);
+        $required=match($type){'password'=>['password'],'ssh_key'=>['private_key'],'api_token'=>['token'],default=>[]};
+        foreach($required as $field){if(!isset($secret[$field])||trim($secret[$field])==='')Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'Required secret field is missing for this credential type.']],422);}
     }
     private static function aad(int $customerId,int $assetId,string $type,int $version): string
     {
