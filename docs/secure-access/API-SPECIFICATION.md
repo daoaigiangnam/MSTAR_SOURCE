@@ -235,3 +235,12 @@ The migration `009_gateway_launch_tickets.sql` creates the ticket table with exp
 The control plane does not open a network connection or execute SSH. `authorized` means only that the request passed approval and is eligible for a future trusted Gateway launch. Gateway ticket redemption, credential injection, session start/stop callbacks, recording, and live session heartbeats remain subsequent milestones.
 
 All state-changing operations require the session CSRF token. Approval and denial actions are audited with customer scope. The browser must never receive decrypted Vault secrets.
+
+
+## Audit log search
+
+### GET /api/v1/audit-logs
+
+Requires MFA-authenticated session and `audit.read` permission. Optional query parameters: `customer_id`, `from` and `to` (inclusive `YYYY-MM-DD` dates), exact `action`, `result` (`success|failure`), `page` (default 1), and `per_page` (1–100, default 25). The response returns event metadata and pagination. Platform administrators have platform-wide scope; other operational users are restricted to their own events and customer memberships. A supplied customer ID is separately checked by `requireCustomerAccess`. Both the count and result queries use the same tenant predicate.
+
+The endpoint does not return secrets, credential ciphertext, MFA data, or session tokens. See [AUDIT-MONITORING.md](AUDIT-MONITORING.md) for the monitoring model and limitations.
