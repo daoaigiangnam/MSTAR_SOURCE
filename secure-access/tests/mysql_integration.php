@@ -31,7 +31,7 @@ foreach($files as $file){
         if($statement!=='')$pdo->exec($statement);
     }
 }
-$assert(count($files)>=9,'All nine ordered migrations are available and applied');
+$assert(count($files)>=10,'All ten ordered migrations are available and applied');
 $tables=$pdo->query("SHOW TABLES LIKE 'credentials'")->fetchColumn();
 $assert($tables==='credentials','Credential table exists after migrations');
 $column=$pdo->query("SHOW COLUMNS FROM credentials LIKE 'wrapped_dek'")->fetch();
@@ -42,6 +42,8 @@ $sessionCredential=$pdo->query("SHOW COLUMNS FROM access_sessions LIKE 'credenti
 $assert((bool)$sessionCredential,'SSH access credential binding exists after migration 008');
 $approvalPermission=$pdo->query("SELECT 1 FROM permissions WHERE code='access.approve'")->fetchColumn();
 $assert((bool)$approvalPermission,'SSH access approval permission is seeded');
+$nonceTable=$pdo->query("SHOW TABLES LIKE 'gateway_request_nonces'")->fetchColumn();
+$assert($nonceTable==='gateway_request_nonces','Gateway signed-request replay nonce table exists after migration 010');
 $ticketTable=$pdo->query("SHOW TABLES LIKE 'gateway_launch_tickets'")->fetchColumn();
 $assert($ticketTable==='gateway_launch_tickets','One-time Gateway launch ticket table exists after migration 009');
 
