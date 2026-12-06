@@ -45,6 +45,7 @@ return static function (Router $router): void {
     $router->post('/api/v1/access-requests/{id}/approve',[$accessSessions,'approve']);
     $router->post('/api/v1/access-requests/{id}/launch-ticket',[$accessSessions,'launchTicket']);
     $router->post('/api/v1/internal/gateway/redeem',[$gateway,'redeem']);
+    $router->post('/api/v1/internal/gateway/lifecycle',[$gateway,'lifecycle']);
     $router->post('/api/v1/access-requests/{id}/deny',[$accessSessions,'deny']);
     $router->post('/api/v1/access-requests/{id}/cancel',[$accessSessions,'cancel']);
 };
