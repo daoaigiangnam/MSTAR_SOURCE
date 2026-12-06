@@ -109,8 +109,25 @@
  </form>
  <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>Credential</th><th>Tài sản</th><th>Loại</th><th>Version</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="vaultRows"><tr><td colspan="6">Đang tải...</td></tr></tbody></table></div>
 </div>
+<div class="panel hidden" id="accessPanel" style="margin-top:16px">
+ <div class="toolbar"><div><h2>SSH Access Requests</h2><div class="hint">Yêu cầu truy cập, phê duyệt và mở SSH Terminal trên trình duyệt</div></div><button id="reloadAccess" class="secondary">Làm mới phiên</button></div>
+ <div id="accessAlert" class="alert hidden"></div>
+ <form id="accessRequestForm" class="grid2">
+  <div class="field"><label for="accessAsset">Tài sản SSH</label><select id="accessAsset" required><option value="">Chọn tài sản</option></select></div>
+  <div class="field"><label for="accessCredential">Credential được cấp</label><select id="accessCredential" required><option value="">Chọn credential</option></select></div>
+  <div class="field" style="grid-column:1/-1"><label for="accessReason">Lý do truy cập</label><input id="accessReason" required maxlength="1000" placeholder="Mô tả công việc cần thực hiện"></div>
+  <div class="field"><button type="submit">Gửi yêu cầu truy cập</button></div>
+ </form>
+ <div class="table-wrap"><table><thead><tr><th>Thời gian / Người yêu cầu</th><th>Khách hàng / Tài sản</th><th>Lý do</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="accessRows"><tr><td colspan="5">Đang tải...</td></tr></tbody></table></div>
+ <div id="terminalPanel" class="hidden" style="margin-top:18px;background:#101820;border-radius:12px;padding:12px;color:#e7edf5">
+  <div class="toolbar"><div><strong id="terminalTitle">SSH Terminal</strong><div class="hint" style="color:#b9c5d4">Kết nối mã hóa qua WebSocket · Credential không gửi đến trình duyệt</div></div><button id="terminalClose" class="danger">Ngắt phiên</button></div>
+  <div id="terminalHost" style="height:420px;max-height:65vh;background:#080d12;border-radius:8px;padding:6px"></div>
+  <div id="terminalStatus" class="hint" style="color:#b9c5d4;margin-top:8px">Chưa kết nối</div>
+ </div>
+</div>
 <div class="footer">M-Techcare Secure Access · Session-based authentication · MFA required</div>
 </div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css"><script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script><script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js"></script>
 <script>
 (() => {
 'use strict';
@@ -120,6 +137,11 @@ let csrf = '';
 let users = [];
 let mfaMode = 'verify';
 let pending = false;
+let accessAssets=[];
+let accessCredentials=[];
+let terminalSocket=null;
+let terminal=null;
+let terminalFit=null;
 const api = async (path, method='GET', body=null) => {
  const options={method,credentials:'same-origin',headers:{'Accept':'application/json'}};
  if(body!==null){options.headers['Content-Type']='application/json';options.headers['X-CSRF-Token']=csrf;options.body=JSON.stringify(body);}
@@ -164,7 +186,7 @@ const verifyMfa=async event=>{
  event.preventDefault();
  try{
   const d=await api(mfaMode==='confirm'?'/auth/mfa/confirm':'/auth/mfa/verify','POST',{code:$('otp').value.trim()});
-  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('customerPanel',true);show('assetPanel',true);show('vaultPanel',true);show('topActions',true);await loadUsers();await loadCustomers();await loadAssetTypes();await loadAssets();await loadVault();
+  csrf=d.csrf_token||csrf;pending=false;show('loginPanel',false);show('dashboard',true);show('customerPanel',true);show('assetPanel',true);show('vaultPanel',true);show('accessPanel',true);show('topActions',true);await loadUsers();await loadCustomers();await loadAssetTypes();await loadAssets();await loadVault();await loadAccessOptions();await loadAccessRequests();
  }catch(e){alert('mfaInfo',e.message,'error');}
 };
 const renderUsers=()=>{
@@ -243,6 +265,63 @@ const loadAssets=async()=>{
   hideAlert('assetAlert');
  }catch(e){alert('assetAlert',e.message,'error');}
 };
+const loadAccessOptions=async()=>{
+ try{
+  const [assets,credentials]=await Promise.all([api('/assets'),api('/credentials')]);
+  accessAssets=assets.items||[];accessCredentials=credentials.items||[];
+  const assetSelect=$('accessAsset');assetSelect.replaceChildren();const first=document.createElement('option');first.value='';first.textContent='Chọn tài sản';assetSelect.append(first);
+  accessAssets.filter(a=>a.status==='active').forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=a.customer_name+' · '+a.name;assetSelect.append(o);});
+  updateAccessCredentials();
+ }catch(e){alert('accessAlert',e.message,'error');}
+};
+const updateAccessCredentials=()=>{
+ const assetId=String($('accessAsset').value||'');const select=$('accessCredential');select.replaceChildren();const first=document.createElement('option');first.value='';first.textContent='Chọn credential';select.append(first);
+ accessCredentials.filter(c=>String(c.asset_id)===assetId&&c.status==='active'&&['password','ssh_key'].includes(c.credential_type)).forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.label+' · '+c.credential_type;select.append(o);});
+};
+const loadAccessRequests=async()=>{
+ try{
+  const d=await api('/access-requests');const rows=$('accessRows');rows.replaceChildren();const items=d.items||[];
+  if(!items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Chưa có yêu cầu truy cập.';tr.append(td);rows.append(tr);return;}
+  items.forEach(s=>{
+   const tr=document.createElement('tr');
+   const who=document.createElement('td');who.textContent=(s.full_name||s.username)+' · '+(s.created_at||'');
+   const asset=document.createElement('td');asset.textContent=(s.customer_name||'')+' · '+(s.asset_name||'');
+   const reason=document.createElement('td');reason.textContent=s.requested_reason||'—';
+   const state=document.createElement('td'),pill=document.createElement('span');pill.className='pill '+s.status;pill.textContent=s.status;state.append(pill);
+   const actions=document.createElement('td'),wrap=document.createElement('div');wrap.className='actions';
+   if(s.status==='requested'){const approve=document.createElement('button');approve.textContent='Phê duyệt';approve.addEventListener('click',async()=>{try{await api('/access-requests/'+encodeURIComponent(s.id)+'/approve','POST',{});await loadAccessRequests();alert('accessAlert','Đã phê duyệt yêu cầu.','ok');}catch(e){alert('accessAlert',e.message,'error');}});wrap.append(approve);}
+   if(s.status==='authorized'&&s.protocol==='ssh'){const launch=document.createElement('button');launch.textContent='Launch SSH';launch.addEventListener('click',()=>launchSSH(s));wrap.append(launch);}
+   if(s.status==='active'){const close=document.createElement('button');close.className='danger';close.textContent='Đóng terminal';close.addEventListener('click',()=>disconnectTerminal());wrap.append(close);}
+   if(!wrap.childNodes.length)wrap.textContent='—';actions.append(wrap);tr.append(who,asset,reason,state,actions);rows.append(tr);
+  });
+  hideAlert('accessAlert');
+ }catch(e){alert('accessAlert',e.message,'error');}
+};
+const launchSSH=async session=>{
+ try{
+  const ticket=await api('/access-requests/'+encodeURIComponent(session.id)+'/launch-ticket','POST',{});
+  show('terminalPanel',true);$('terminalTitle').textContent='SSH · '+session.asset_name;$('terminalStatus').textContent='Đang kết nối Gateway…';
+  if(!window.Terminal||!window.FitAddon)throw new Error('Không tải được thư viện terminal. Kiểm tra kết nối Internet/CDN.');
+  if(terminal){terminal.dispose();terminal=null;}
+  $('terminalHost').replaceChildren();terminal=new window.Terminal({cursorBlink:true,convertEol:true,scrollback:3000,fontSize:13,theme:{background:'#080d12',foreground:'#e7edf5'}});
+  terminalFit=new window.FitAddon.FitAddon();terminal.loadAddon(terminalFit);terminal.open($('terminalHost'));terminalFit.fit();
+  const scheme=location.protocol==='https:'?'wss:':'ws:';terminalSocket=new WebSocket(scheme+'//'+location.host+'/gateway/ws');terminalSocket.binaryType='arraybuffer';
+  terminalSocket.onopen=()=>terminalSocket.send(JSON.stringify({ticket:ticket.ticket}));
+  terminalSocket.onmessage=event=>{if(typeof event.data==='string'){let m={};try{m=JSON.parse(event.data)}catch(_){}if(m.type==='ready'){$('terminalStatus').textContent='Đã kết nối SSH · '+session.asset_name;terminal.focus();}else terminal.write(event.data);}else terminal.write(new Uint8Array(event.data));};
+  terminalSocket.onerror=()=>{$('terminalStatus').textContent='Lỗi kết nối WebSocket Gateway.';};
+  terminalSocket.onclose=()=>{$('terminalStatus').textContent='Phiên SSH đã đóng.';loadAccessRequests();};
+  terminal.onData(data=>{if(terminalSocket&&terminalSocket.readyState===WebSocket.OPEN)terminalSocket.send(new TextEncoder().encode(data));});
+  terminal.onResize(size=>{if(terminalSocket&&terminalSocket.readyState===WebSocket.OPEN)terminalSocket.send(JSON.stringify({type:'resize',cols:size.cols,rows:size.rows}));});
+  window.addEventListener('resize',fitTerminal);
+ }catch(e){alert('accessAlert',e.message,'error');}
+};
+const fitTerminal=()=>{if(terminalFit&&terminalSocket&&terminalSocket.readyState===WebSocket.OPEN){terminalFit.fit();}};
+const disconnectTerminal=()=>{if(terminalSocket){terminalSocket.close(1000,'user requested disconnect');terminalSocket=null;}show('terminalPanel',false);loadAccessRequests();};
+$('accessAsset').addEventListener('change',updateAccessCredentials);
+$('accessRequestForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/access-requests','POST',{asset_id:$('accessAsset').value,credential_id:$('accessCredential').value,reason:$('accessReason').value.trim()});$('accessReason').value='';alert('accessAlert','Đã gửi yêu cầu. Chờ người có quyền phê duyệt.','ok');await loadAccessRequests();}catch(e){alert('accessAlert',e.message,'error');}});
+$('reloadAccess').addEventListener('click',()=>{loadAccessOptions();loadAccessRequests();});
+$('terminalClose').addEventListener('click',disconnectTerminal);
+
 const loadUsers=async()=>{
 try{const d=await api('/users');users=d.items||[];renderUsers();hideAlert('dashboardAlert');}
  catch(e){alert('dashboardAlert',e.message,'error');}
@@ -272,7 +351,7 @@ $('createForm').addEventListener('submit',async event=>{
   $('createForm').reset();show('createPanel',false);alert('dashboardAlert','Tạo tài khoản thành công. Nhân viên cần đăng ký MFA khi đăng nhập lần đầu.','ok');await loadUsers();
  }catch(e){alert('createAlert',e.message,'error');}
 });
-$('refreshBtn').addEventListener('click',()=>{loadUsers();loadCustomers();loadAssets();loadVault();});
+$('refreshBtn').addEventListener('click',()=>{loadUsers();loadCustomers();loadAssets();loadVault();loadAccessOptions();loadAccessRequests();});
 $('reloadCustomers').addEventListener('click',loadCustomers);
 $('reloadAssets').addEventListener('click',loadAssets);
 $('reloadVault').addEventListener('click',loadVault);
@@ -282,7 +361,7 @@ $('assetForm').addEventListener('submit',async event=>{event.preventDefault();tr
 $('customerForm').addEventListener('submit',async event=>{event.preventDefault();try{await api('/customers','POST',{code:$('customerCode').value.trim(),name:$('customerName').value.trim(),contact_name:$('customerContact').value.trim(),contact_email:$('customerEmail').value.trim(),contact_phone:$('customerPhone').value.trim()});$('customerForm').reset();alert('customerAlert','Đã tạo khách hàng.','ok');await loadCustomers();}catch(e){alert('customerAlert',e.message,'error');}});
 $('logoutBtn').addEventListener('click',async()=>{
  try{await api('/auth/logout','POST',{});}catch(e){}
- csrf='';users=[];show('dashboard',false);show('customerPanel',false);show('assetPanel',false);show('vaultPanel',false);show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
+ csrf='';users=[];show('dashboard',false);show('customerPanel',false);show('assetPanel',false);show('vaultPanel',false);show('accessPanel',false);disconnectTerminal();show('topActions',false);show('loginPanel',true);show('loginForm',true);show('mfaForm',false);$('password').value='';$('otp').value='';hideAlert('loginAlert');
 });
 })();
 </script>
