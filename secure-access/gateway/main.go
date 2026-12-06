@@ -151,6 +151,9 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
 	var msg ticketMessage;if json.Unmarshal(raw,&msg)!=nil||len(msg.Ticket)!=43 { _=conn.WriteMessage(websocket.CloseMessage,websocket.FormatCloseMessage(websocket.ClosePolicyViolation,"invalid launch ticket"));return }
 	ctx,cancel:=context.WithTimeout(r.Context(),8*time.Second);defer cancel()
 	data,err:=redeem(ctx,cfg,msg.Ticket);if err!=nil{log.Printf("gateway redemption rejected: %v",err);_=conn.WriteMessage(websocket.CloseMessage,websocket.FormatCloseMessage(websocket.ClosePolicyViolation,"access request rejected"));return}
+	lifecycleStatus:="failed"
+	lifecycleReason:="gateway_session_setup_failed"
+	defer func(){callbackCtx,cancel:=context.WithTimeout(context.Background(),5*time.Second);defer cancel();if callbackErr:=notifyLifecycle(callbackCtx,cfg,data,lifecycleStatus,lifecycleReason);callbackErr!=nil{log.Printf("Gateway lifecycle callback failed for session %s: %v",data.AccessSessionID,callbackErr)}}()
 	sec,err:=decrypt(cfg,data.Credential);if err!=nil{log.Printf("gateway Vault decrypt failed: %v",err);_=conn.WriteMessage(websocket.CloseMessage,websocket.FormatCloseMessage(websocket.CloseInternalServerErr,"credential unavailable"));return}
 	clientCfg,err:=sshConfig(sec);if err!=nil{log.Printf("gateway SSH credential invalid: %v",err);return};clientCfg.HostKeyCallback=known
 	connectSeconds:=data.Limits.ConnectBySeconds;if connectSeconds<=0||connectSeconds>30{connectSeconds=30}
@@ -167,6 +170,12 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
 	modes:=ssh.TerminalModes{ssh.ECHO:1,ssh.TTY_OP_ISPEED:14400,ssh.TTY_OP_OSPEED:14400}
 	if err=session.RequestPty("xterm-256color",24,80,modes);err!=nil{return}
 	if err=session.Shell();err!=nil{return}
+	activeCtx,activeCancel:=context.WithTimeout(context.Background(),5*time.Second)
+	activeErr:=notifyLifecycle(activeCtx,cfg,data,"active","")
+	activeCancel()
+	if activeErr!=nil{log.Printf("Gateway active lifecycle callback failed for session %s: %v",data.AccessSessionID,activeErr);return}
+	lifecycleStatus="terminated"
+	lifecycleReason="gateway_session_closed"
 	_ = conn.SetReadDeadline(time.Time{})
 	done:=make(chan struct{},3)
 	var writeMu sync.Mutex
