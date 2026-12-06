@@ -46,3 +46,22 @@ jobs:
         run: php secure-access/tests/run.php
       - name: Run MySQL migration and tenant integration tests
         run: php secure-access/tests/mysql_integration.php
+
+  go-gateway:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: secure-access/gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: true
+          cache-dependency-path: secure-access/gateway/go.sum
+      - name: Download Go dependencies
+        run: go mod tidy
+      - name: Run Gateway unit tests
+        run: go test -v ./...
+      - name: Build Gateway
+        run: CGO_ENABLED=0 go build -trimpath -o /tmp/secure-access-gateway .
