@@ -19,6 +19,7 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gorilla/websocket"
@@ -138,10 +139,11 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
 	if err=session.RequestPty("xterm-256color",24,80,modes);err!=nil{return}
 	if err=session.Shell();err!=nil{return}
 	_ = conn.SetReadDeadline(time.Time{})
-	_ = conn.SetWriteDeadline(time.Now().Add(10*time.Second))
-	_ = conn.WriteMessage(websocket.TextMessage,[]byte(`{"type":"ready"}`))
+	if writeMessage(websocket.TextMessage,[]byte(`{"type":"ready"}`))!=nil{return}
 	done:=make(chan struct{},3)
-	go func(){defer func(){done<-struct{}{}}();buf:=make([]byte,4096);for{n,e:=stdout.Read(buf);if n>0{_ = conn.SetWriteDeadline(time.Now().Add(10*time.Second));if conn.WriteMessage(websocket.BinaryMessage,buf[:n])!=nil{return}};if e!=nil{return}}}()
+	var writeMu sync.Mutex
+	writeMessage:=func(kind int,payload []byte)error{writeMu.Lock();defer writeMu.Unlock();_ = conn.SetWriteDeadline(time.Now().Add(10*time.Second));return conn.WriteMessage(kind,payload)}
+	go func(){defer func(){done<-struct{}{}}();buf:=make([]byte,4096);for{n,e:=stdout.Read(buf);if n>0{if writeMessage(websocket.BinaryMessage,buf[:n])!=nil{return}};if e!=nil{return}}}()
 	go func(){defer func(){done<-struct{}{}}();buf:=make([]byte,2048);for{n,e:=stderr.Read(buf);if n>0{_ = conn.SetWriteDeadline(time.Now().Add(10*time.Second));if conn.WriteMessage(websocket.BinaryMessage,buf[:n])!=nil{return}};if e!=nil{return}}}()
 	go func(){defer func(){done<-struct{}{}}();for{kind,payload,e:=conn.ReadMessage();if e!=nil{return};if kind==websocket.BinaryMessage{if _,e=stdin.Write(payload);e!=nil{return}}else if kind==websocket.TextMessage{var ctl struct{Type string `json:"type"`;Cols int `json:"cols"`;Rows int `json:"rows"`};if json.Unmarshal(payload,&ctl)==nil&&ctl.Type=="resize"&&ctl.Cols>=20&&ctl.Cols<=500&&ctl.Rows>=5&&ctl.Rows<=200{_ = session.WindowChange(ctl.Rows,ctl.Cols)}}}}()
 	max:=data.Limits.SessionMaxSeconds;if max<=0||max>1800{max=1800}
