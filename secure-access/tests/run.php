@@ -81,6 +81,10 @@ $assert(is_string($gatewaySessionMigration) && str_contains($gatewaySessionMigra
 $assert(is_string($auditController) && str_contains($auditController, "requirePermission('audit.read')"), 'Audit API requires explicit audit permission');
 $assert(is_string($auditController) && str_contains($auditController, 'customer_members cm'), 'Audit API enforces customer membership scope');
 $assert(is_string($auditController) && str_contains($auditController, 'OFFSET '), 'Audit API applies bounded pagination');
+$assert(is_string($auditController) && str_contains($auditController, 'function exportCsv'), 'Audit API exposes CSV export');
+$assert(is_string($auditController) && str_contains($auditController, 'LIMIT 10000'), 'Audit CSV export has a hard row limit');
+$assert(is_string($auditController) && str_contains($auditController, 'customer_members cm'), 'Audit CSV export enforces tenant membership scope');
+$assert(is_string($auditController) && str_contains($auditController, "preg_match('/^[\\\\s]*[=+@\\\\-]/u'"), 'Audit CSV export neutralizes spreadsheet formula prefixes');
 $assert(is_string($auditMigration) && str_contains($auditMigration, 'idx_audit_customer_created_id'), 'Audit migration adds tenant/time index');
 $assert(is_string($gatewayController) && str_contains($gatewayController, 'function heartbeat'), 'Control Plane exposes authenticated Gateway heartbeat');
 $assert(is_string($gatewayController) && str_contains($gatewayController, "'terminate'=>$terminate"), 'Gateway heartbeat communicates remote termination state');
