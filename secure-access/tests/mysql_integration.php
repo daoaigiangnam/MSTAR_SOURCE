@@ -31,7 +31,7 @@ foreach($files as $file){
         if($statement!=='')$pdo->exec($statement);
     }
 }
-$assert(count($files)>=11,'All eleven ordered migrations are available and applied');
+$assert(count($files)>=12,'All twelve ordered migrations are available and applied');
 $tables=$pdo->query("SHOW TABLES LIKE 'credentials'")->fetchColumn();
 $assert($tables==='credentials','Credential table exists after migrations');
 $column=$pdo->query("SHOW COLUMNS FROM credentials LIKE 'wrapped_dek'")->fetch();
@@ -48,6 +48,10 @@ $terminatePermission=$pdo->query("SELECT 1 FROM permissions WHERE code='access.t
 $assert((bool)$terminatePermission,'Administrator session termination permission is seeded by migration 011');
 $heartbeatIndex=$pdo->query("SHOW INDEX FROM access_sessions WHERE Key_name='idx_access_sessions_gateway_heartbeat'")->fetch();
 $assert((bool)$heartbeatIndex,'Gateway heartbeat state index exists after migration 011');
+$auditPermission=$pdo->query("SELECT 1 FROM permissions WHERE code='audit.read'")->fetchColumn();
+$assert((bool)$auditPermission,'Tenant-scoped audit permission is seeded by migration 012');
+$auditIndex=$pdo->query("SHOW INDEX FROM audit_logs WHERE Key_name='idx_audit_customer_created_id'")->fetch();
+$assert((bool)$auditIndex,'Audit monitoring tenant/date index exists after migration 012');
 $ticketTable=$pdo->query("SHOW TABLES LIKE 'gateway_launch_tickets'")->fetchColumn();
 $assert($ticketTable==='gateway_launch_tickets','One-time Gateway launch ticket table exists after migration 009');
 
@@ -69,6 +73,16 @@ try{
     $customer=$pdo->prepare("INSERT INTO customers(code,name,status) VALUES(:code,:name,'active')");
     $customer->execute(['code'=>'IT-A-'.$suffix,'name'=>'Integration Tenant A']);$customerA=(int)$pdo->lastInsertId();
     $customer->execute(['code'=>'IT-B-'.$suffix,'name'=>'Integration Tenant B']);$customerB=(int)$pdo->lastInsertId();
+    $member=$pdo->prepare('INSERT INTO customer_members(customer_id,user_id) VALUES(:customer,:user)');
+    $member->execute(['customer'=>$customerA,'user'=>$userId]);
+    $auditInsert=$pdo->prepare("INSERT INTO audit_logs(user_id,customer_id,action,resource_type,resource_id,result,correlation_id) VALUES(:user,:customer,:action,'integration_test',:resource,'success',:correlation)");
+    $auditInsert->execute(['user'=>$otherUserId,'customer'=>$customerA,'action'=>'integration.tenant-a','resource'=>'A-'.$suffix,'correlation'=>sprintf('%08x-%04x-4%03x-8%03x-%012x',random_int(0,0xffffffff),random_int(0,0xffff),random_int(0,0xfff),random_int(0,0xfff),random_int(0,0xffffffffffff))]);
+    $auditInsert->execute(['user'=>$otherUserId,'customer'=>$customerB,'action'=>'integration.tenant-b','resource'=>'B-'.$suffix,'correlation'=>sprintf('%08x-%04x-4%03x-8%03x-%012x',random_int(0,0xffffffff),random_int(0,0xffff),random_int(0,0xfff),random_int(0,0xfff),random_int(0,0xffffffffffff))]);
+    $auditScope=$pdo->prepare("SELECT al.customer_id FROM audit_logs al WHERE al.resource_type='integration_test' AND (al.user_id=:viewer OR EXISTS (SELECT 1 FROM customer_members cm WHERE cm.customer_id=al.customer_id AND cm.user_id=:member))");
+    $auditScope->execute(['viewer'=>$userId,'member'=>$userId]);
+    $visibleAuditCustomers=array_map('intval',$auditScope->fetchAll(PDO::FETCH_COLUMN));
+    $assert(count($visibleAuditCustomers)===1&&$visibleAuditCustomers[0]===$customerA,'Audit query scope exposes assigned tenant events and excludes other tenants');
+
     $typeId=(int)$pdo->query("SELECT id FROM asset_types WHERE code='SERVER'")->fetchColumn();
     $asset=$pdo->prepare("INSERT INTO assets(customer_id,type_id,name,status) VALUES(:customer,:type,:name,'active')");
     $asset->execute(['customer'=>$customerA,'type'=>$typeId,'name'=>'Tenant A server']);$assetA=(int)$pdo->lastInsertId();
