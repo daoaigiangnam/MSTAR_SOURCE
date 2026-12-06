@@ -31,7 +31,7 @@ foreach($files as $file){
         if($statement!=='')$pdo->exec($statement);
     }
 }
-$assert(count($files)>=8,'All eight ordered migrations are available and applied');
+$assert(count($files)>=9,'All nine ordered migrations are available and applied');
 $tables=$pdo->query("SHOW TABLES LIKE 'credentials'")->fetchColumn();
 $assert($tables==='credentials','Credential table exists after migrations');
 $column=$pdo->query("SHOW COLUMNS FROM credentials LIKE 'wrapped_dek'")->fetch();
@@ -42,6 +42,8 @@ $sessionCredential=$pdo->query("SHOW COLUMNS FROM access_sessions LIKE 'credenti
 $assert((bool)$sessionCredential,'SSH access credential binding exists after migration 008');
 $approvalPermission=$pdo->query("SELECT 1 FROM permissions WHERE code='access.approve'")->fetchColumn();
 $assert((bool)$approvalPermission,'SSH access approval permission is seeded');
+$ticketTable=$pdo->query("SHOW TABLES LIKE 'gateway_launch_tickets'")->fetchColumn();
+$assert($ticketTable==='gateway_launch_tickets','One-time Gateway launch ticket table exists after migration 009');
 
 
 $suffix=bin2hex(random_bytes(4));
@@ -86,7 +88,20 @@ try{
 
     $grantLookup=$pdo->prepare('SELECT can_use FROM credential_user_grants WHERE credential_id=:credential AND customer_id=:customer AND user_id=:user');
     $grantLookup->execute(['credential'=>$credentialId,'customer'=>$customerA,'user'=>$userId]);
+
     $assert((bool)$grantLookup->fetchColumn(),'Credential grant persists for the matching customer');
+
+    $sessionId=sprintf('%08x-%04x-4%03x-8%03x-%012x',random_int(0,0xffffffff),random_int(0,0xffff),random_int(0,0xfff),random_int(0,0xfff),random_int(0,0xffffffffffff));
+    $session=$pdo->prepare("INSERT INTO access_sessions(id,user_id,customer_id,asset_id,protocol,credential_id,requested_reason,status,expires_at) VALUES(:id,:user,:customer,:asset,'ssh',:credential,'Integration test','authorized',DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 5 MINUTE))");
+    $session->execute(['id'=>$sessionId,'user'=>$userId,'customer'=>$customerA,'asset'=>$assetA,'credential'=>$credentialId]);
+    $rawTicket=rtrim(strtr(base64_encode(random_bytes(32)),'+/','-_'),'=');
+    $ticketHash=hash('sha256',$rawTicket,true);
+    $ticketInsert=$pdo->prepare("INSERT INTO gateway_launch_tickets(access_session_id,ticket_hash,expires_at) VALUES(:session,:hash,DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 30 SECOND))");
+    $ticketInsert->execute(['session'=>$sessionId,'hash'=>$ticketHash]);
+    $ticketLookup=$pdo->prepare("SELECT ticket_hash FROM gateway_launch_tickets WHERE access_session_id=:session");
+    $ticketLookup->execute(['session'=>$sessionId]);$storedHash=$ticketLookup->fetchColumn();
+    $assert(is_string($storedHash)&&hash_equals($ticketHash,$storedHash),'Gateway launch ticket persists only its SHA-256 hash');
+    $assert(!hash_equals($rawTicket,(string)$storedHash),'Raw Gateway launch ticket is not stored in MySQL');
     $pdo->rollBack();
     $cleanup=$pdo->prepare('DELETE FROM users WHERE id=:id');
     $cleanup->execute(['id'=>$legacyAdminId]);
