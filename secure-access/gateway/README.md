@@ -26,7 +26,7 @@ The launch ticket is not accepted in the URL or query string, avoiding common UR
 
 ## Important limits
 
-- This milestone provides the SSH data path and browser PTY proxy. It does not yet implement authenticated session lifecycle callbacks (launching-to-active, heartbeat, termination/revocation), session recording, clipboard/file transfer, RDP, or per-session audit streaming.
+- The Gateway sends HMAC-authenticated lifecycle callbacks to move sessions from launching to active and to terminated when the PTY closes. Heartbeat-driven remote termination/revocation, session recording, clipboard/file transfer, RDP, and per-session audit streaming are not yet implemented.
 - The Go service enforces a hard maximum duration of 30 minutes. Network policy must restrict the Gateway's outbound SSH destinations to approved customer networks.
 - Host key verification is mandatory. Provision known_hosts out of band; never use `ssh.InsecureIgnoreHostKey`.
 - Before production, add mTLS/service identity, callback lifecycle protocol, rate limits, concurrent session limits, hardened WebSocket origin/CSP policy, structured security audit, fuzzing and an independent penetration test.
