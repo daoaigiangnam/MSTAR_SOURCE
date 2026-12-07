@@ -9,6 +9,7 @@ $password=getenv('DB_PASSWORD') ?: '';
 require dirname(__DIR__).'/app/Core/Config.php';
 require dirname(__DIR__).'/app/Core/Database.php';
 require dirname(__DIR__).'/app/Services/AccessControl.php';
+require dirname(__DIR__).'/app/Services/ApiRateLimiter.php';
 $pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$user,$password,[
     PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,
@@ -31,7 +32,7 @@ foreach($files as $file){
         if($statement!=='')$pdo->exec($statement);
     }
 }
-$assert(count($files)>=12,'All twelve ordered migrations are available and applied');
+$assert(count($files)>=13,'All thirteen ordered migrations are available and applied');
 $tables=$pdo->query("SHOW TABLES LIKE 'credentials'")->fetchColumn();
 $assert($tables==='credentials','Credential table exists after migrations');
 $column=$pdo->query("SHOW COLUMNS FROM credentials LIKE 'wrapped_dek'")->fetch();
@@ -54,6 +55,17 @@ $auditIndex=$pdo->query("SHOW INDEX FROM audit_logs WHERE Key_name='idx_audit_cu
 $assert((bool)$auditIndex,'Audit monitoring tenant/date index exists after migration 012');
 $ticketTable=$pdo->query("SHOW TABLES LIKE 'gateway_launch_tickets'")->fetchColumn();
 $assert($ticketTable==='gateway_launch_tickets','One-time Gateway launch ticket table exists after migration 009');
+$rateLimitTable=$pdo->query("SHOW TABLES LIKE 'api_rate_limits'")->fetchColumn();
+$assert($rateLimitTable==='api_rate_limits','Persistent API rate-limit table exists after migration 013');
+$limiter=new \\MTechcare\\SecureAccess\\Services\\ApiRateLimiter();
+$rateIdentity='integration:'.bin2hex(random_bytes(8));
+$firstRate=$limiter->consume('integration.api.rate',$rateIdentity,2,60);
+$secondRate=$limiter->consume('integration.api.rate',$rateIdentity,2,60);
+$thirdRate=$limiter->consume('integration.api.rate',$rateIdentity,2,60);
+$assert($firstRate['allowed']&&$secondRate['allowed'],'API rate limiter permits requests within configured window');
+$assert(!$thirdRate['allowed']&&$thirdRate['retry_after']>0,'API rate limiter blocks requests exceeding configured window');
+$rateKey=hash('sha256','integration.api.rate|'.$rateIdentity);
+$pdo->prepare('DELETE FROM api_rate_limits WHERE scope_key=:key')->execute(['key'=>$rateKey]);
 
 
 $suffix=bin2hex(random_bytes(4));
