@@ -37,7 +37,7 @@ services:
       GATEWAY_HMAC_KEY_FILE: /run/secrets/gateway_hmac_key
       VAULT_KEK_FILE: /run/secrets/vault_kek
       SSH_KNOWN_HOSTS_FILE: /run/ssh/known_hosts
-      GATEWAY_ALLOWED_ORIGINS: ${GATEWAY_ALLOWED_ORIGINS:?Set GATEWAY_ALLOWED_ORIGINS in .env}
+      GATEWAY_ALLOWED_ORIGINS: ${GATEWAY_ALLOWED_ORIGINS:-${APP_URL:?Set APP_URL in .env}}
     secrets:
       - gateway_hmac_key
       - vault_kek
