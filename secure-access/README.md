@@ -330,7 +330,7 @@ See [Gateway deployment and protocol](gateway/README.md), [browser terminal](../
 
 CI runs Go unit tests with the race detector, `go vet`, a static Gateway build, and a Gateway Docker image build. CI success does not prove connectivity to a real customer SSH host. Before production, run the documented end-to-end test against a disposable SSH target through the actual TLS reverse proxy and verify ticket replay rejection, host-key mismatch rejection, heartbeat loss, administrator termination, and stale-session reconciliation.
 
-Session recording, command capture, file transfer, RDP, distributed concurrency quotas, external immutable audit retention, and independent penetration testing are not included in this milestone. Do not enable customer production access until operational egress restrictions, service identity, monitoring, recovery procedures, and an independent security review are complete.
+Session recording, command capture, file transfer, RDP, external immutable audit retention, independent penetration testing, and live SSH end-to-end validation remain outside this code milestone. The Gateway now has an explicit destination CIDR allowlist, distributed per-user/per-customer concurrency quotas, and a Compose-managed 60-second session reconciler. Production still requires host firewall enforcement, TLS/service-identity review, log shipping/alerting, recovery drills, and independent security review.
 
 
 ## Dynamic public domain and HTTPS reverse-proxy configuration
