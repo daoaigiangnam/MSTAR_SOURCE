@@ -331,3 +331,12 @@ See [Gateway deployment and protocol](gateway/README.md), [browser terminal](../
 CI runs Go unit tests with the race detector, `go vet`, a static Gateway build, and a Gateway Docker image build. CI success does not prove connectivity to a real customer SSH host. Before production, run the documented end-to-end test against a disposable SSH target through the actual TLS reverse proxy and verify ticket replay rejection, host-key mismatch rejection, heartbeat loss, administrator termination, and stale-session reconciliation.
 
 Session recording, command capture, file transfer, RDP, distributed concurrency quotas, external immutable audit retention, and independent penetration testing are not included in this milestone. Do not enable customer production access until operational egress restrictions, service identity, monitoring, recovery procedures, and an independent security review are complete.
+
+
+## Dynamic public domain and HTTPS reverse-proxy configuration
+
+The public domain is not compiled into the application or Gateway. Set `APP_URL` to the deployment's canonical public URL in the server-side `.env` file. Unless explicitly overridden, Docker Compose uses that URL as the Gateway's exact allowed browser Origin. For multiple front-end origins, set `GATEWAY_ALLOWED_ORIGINS` to a comma-separated list of exact origins (scheme + host + optional port); wildcards are rejected.
+
+When HTTPS terminates at an upstream reverse proxy and the internal Nginx/PHP-FPM hop is HTTP, set `FORCE_SECURE_COOKIES=true`. This explicitly enables the PHP session cookie's `Secure` attribute. The application does not trust arbitrary `X-Forwarded-Proto` values, because PHP-FPM cannot independently identify the original edge proxy behind the internal Nginx hop. Keep the application port reachable only from the trusted reverse proxy/firewall; do not expose the internal HTTP listener directly to the Internet.
+
+For a new domain, update only `APP_URL` (and, if needed, `GATEWAY_ALLOWED_ORIGINS`) in the deployment `.env`, configure the TLS certificate at the edge proxy, then recreate the stack. No source-code change or rebuild is required solely for a domain change.
