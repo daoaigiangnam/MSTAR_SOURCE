@@ -62,7 +62,7 @@ final class AccessSessionController
     {
         Csrf::enforce($request);
         $uid=AccessControl::requirePermission('access.request');
-        ApiRateLimiter::enforce('ssh.request',$uid,$request->ip(),10,60);
+        ApiRateLimiter::enforce('ssh.request',$uid,10,60);
         AccessControl::requirePermission('credentials.use');
         $in=$request->input();
         $assetId=filter_var($in['asset_id']??null,FILTER_VALIDATE_INT);
@@ -110,7 +110,7 @@ final class AccessSessionController
         $insert=$pdo->prepare("INSERT INTO access_sessions(id,user_id,customer_id,asset_id,protocol,credential_id,status,requested_reason,expires_at)
             VALUES(:id,:user,:customer,:asset,'ssh',:credential,'requested',:reason,DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 15 MINUTE))");
         $insert->execute(['id'=>$id,'user'=>$uid,'customer'=>$customerId,'asset'=>$assetId,'credential'=>$credentialId,'reason'=>$reason]);
-        (new AuditLogger())->recordResource($uid,$customerId,'access.ssh.requested','access_session','success',$request->ip(),$id);
+        (new AuditLogger())->recordResource($uid,$customerId,'access.ssh.requested','access_session','success',$id);
         Response::json(['success'=>true,'data'=>['id'=>$id,'status'=>'requested','approval_required'=>true,'expires_in_seconds'=>900]],201);
     }
 
@@ -118,7 +118,7 @@ final class AccessSessionController
     {
         Csrf::enforce($request);
         $approver=AccessControl::requirePermission('access.approve');
-        ApiRateLimiter::enforce('ssh.approve',$approver,$request->ip(),20,60);
+        ApiRateLimiter::enforce('ssh.approve',$approver,20,60);
         $id=(string)($params['id']??'');
         if(!self::validUuid($id))Response::notFound();
         $in=$request->input();$reason=trim((string)($in['reason']??''));
@@ -159,7 +159,7 @@ final class AccessSessionController
             $u=$pdo->prepare("UPDATE access_sessions SET status='authorized',approved_by=:approver,approved_at=UTC_TIMESTAMP(6),expires_at=DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 30 MINUTE),denial_reason=NULL WHERE id=:id AND status='requested'");
             $u->execute(['approver'=>$approver,'id'=>$id]);if($u->rowCount()!==1)Response::json(['success'=>false,'error'=>['code'=>'REQUEST_CONFLICT','message'=>'The request changed while being approved.']],409);
             $pdo->commit();
-            (new AuditLogger())->recordResource($approver,(int)$row['customer_id'],'access.ssh.approved','access_session','success',$request->ip(),$id);
+            (new AuditLogger())->recordResource($approver,(int)$row['customer_id'],'access.ssh.approved','access_session','success',$id);
             Response::json(['success'=>true,'data'=>['id'=>$id,'status'=>'authorized','expires_in_seconds'=>1800]]);
         }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();if($e instanceof \RuntimeException)throw $e;error_log('Access approval failed: '.$e->getMessage());Response::json(['success'=>false,'error'=>['code'=>'ACCESS_CONTROL_ERROR','message'=>'Unable to approve access request.']],503);}
     }
@@ -172,7 +172,7 @@ final class AccessSessionController
     {
         Csrf::enforce($request);
         $uid=AccessControl::requirePermission('access.request');
-        ApiRateLimiter::enforce('ssh.launch_ticket',$uid,$request->ip(),5,60);
+        ApiRateLimiter::enforce('ssh.launch_ticket',$uid,5,60);
         AccessControl::requirePermission('credentials.use');
         $id=(string)($params['id']??'');
         if(!self::validUuid($id))Response::notFound();
@@ -213,7 +213,7 @@ final class AccessSessionController
             $ticket->execute(['session'=>$id,'hash'=>hash('sha256',$token,true)]);
             $pdo->commit();
 
-            (new AuditLogger())->recordResource($uid,(int)$row['customer_id'],'gateway.launch_ticket.issued','access_session','success',$request->ip(),$id);
+            (new AuditLogger())->recordResource($uid,(int)$row['customer_id'],'gateway.launch_ticket.issued','access_session','success',$id);
             Response::json(['success'=>true,'data'=>['ticket'=>$token,'expires_in_seconds'=>30,'access_session_id'=>$id]]);
         }catch(Throwable $e){
             if($pdo->inTransaction())$pdo->rollBack();
@@ -225,7 +225,7 @@ final class AccessSessionController
     public function deny(Request $request,array $params): never
     {
         Csrf::enforce($request);$approver=AccessControl::requirePermission('access.approve');
-        ApiRateLimiter::enforce('ssh.deny',$approver,$request->ip(),20,60);
+        ApiRateLimiter::enforce('ssh.deny',$approver,20,60);
         $id=(string)($params['id']??'');if(!self::validUuid($id))Response::notFound();
         $reason=trim((string)($request->input()['reason']??''));
         if($reason===''||self::length($reason)>1000)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'A denial reason is required (maximum 1000 characters).']],422);
@@ -235,21 +235,21 @@ final class AccessSessionController
         if((int)$requester->fetchColumn()===$approver)Response::json(['success'=>false,'error'=>['code'=>'SELF_APPROVAL_FORBIDDEN','message'=>'A requester cannot deny their own SSH access request.']],403);
         $u=$pdo->prepare("UPDATE access_sessions SET status='denied',approved_by=:approver,approved_at=UTC_TIMESTAMP(6),denial_reason=:reason WHERE id=:id AND status='requested' AND expires_at>UTC_TIMESTAMP(6)");
         $u->execute(['approver'=>$approver,'reason'=>$reason,'id'=>$id]);if($u->rowCount()!==1)Response::json(['success'=>false,'error'=>['code'=>'REQUEST_NOT_PENDING','message'=>'The request is no longer pending or has expired.']],409);
-        (new AuditLogger())->recordResource($approver,(int)$row['customer_id'],'access.ssh.denied','access_session','success',$request->ip(),$id);
+        (new AuditLogger())->recordResource($approver,(int)$row['customer_id'],'access.ssh.denied','access_session','success',$id);
         Response::json(['success'=>true,'data'=>['id'=>$id,'status'=>'denied']]);
     }
 
     public function cancel(Request $request,array $params): never
     {
         Csrf::enforce($request);$uid=AccessControl::requirePermission('access.request');
-        ApiRateLimiter::enforce('ssh.cancel',$uid,$request->ip(),20,60);
+        ApiRateLimiter::enforce('ssh.cancel',$uid,20,60);
         $id=(string)($params['id']??'');if(!self::validUuid($id))Response::notFound();
         $pdo=Database::connection();$find=$pdo->prepare('SELECT user_id,customer_id,status FROM access_sessions WHERE id=:id');$find->execute(['id'=>$id]);$row=$find->fetch(PDO::FETCH_ASSOC);
         if(!$row)Response::notFound();
         if((int)$row['user_id']!==$uid&&!AccessControl::isPlatformAdmin($uid))Response::notFound();
         $u=$pdo->prepare("UPDATE access_sessions SET status='revoked',terminated_by=:actor,termination_reason='Cancelled before gateway launch',ended_at=UTC_TIMESTAMP(6) WHERE id=:id AND status IN ('requested','authorized')");
         $u->execute(['actor'=>$uid,'id'=>$id]);
-        (new AuditLogger())->recordResource($uid,(int)$row['customer_id'],'access.ssh.cancelled','access_session','success',$request->ip(),$id);
+        (new AuditLogger())->recordResource($uid,(int)$row['customer_id'],'access.ssh.cancelled','access_session','success',$id);
         Response::json(['success'=>true,'data'=>['id'=>$id,'cancelled'=>$u->rowCount()===1]]);
     }
 
