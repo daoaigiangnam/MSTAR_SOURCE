@@ -27,6 +27,18 @@ services:
     networks: [control, data]
     restart: unless-stopped
 
+  session-reconciler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    env_file: .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [data]
+    command: ["sh", "-c", "while true; do php /var/www/app/bin/reconcile_gateway_sessions.php; sleep 60; done"]
+    restart: unless-stopped
+
   ssh-gateway:
     build:
       context: ./gateway
