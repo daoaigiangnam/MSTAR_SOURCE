@@ -61,6 +61,7 @@ final class AccessSessionController
     {
         Csrf::enforce($request);
         $uid=AccessControl::requirePermission('access.request');
+        ApiRateLimiter::enforce('ssh.request',$uid,$request->ip(),10,60);
         AccessControl::requirePermission('credentials.use');
         $in=$request->input();
         $assetId=filter_var($in['asset_id']??null,FILTER_VALIDATE_INT);
@@ -116,6 +117,7 @@ final class AccessSessionController
     {
         Csrf::enforce($request);
         $approver=AccessControl::requirePermission('access.approve');
+        ApiRateLimiter::enforce('ssh.approve',$approver,$request->ip(),20,60);
         $id=(string)($params['id']??'');
         if(!self::validUuid($id))Response::notFound();
         $in=$request->input();$reason=trim((string)($in['reason']??''));
@@ -169,6 +171,7 @@ final class AccessSessionController
     {
         Csrf::enforce($request);
         $uid=AccessControl::requirePermission('access.request');
+        ApiRateLimiter::enforce('ssh.launch_ticket',$uid,$request->ip(),5,60);
         AccessControl::requirePermission('credentials.use');
         $id=(string)($params['id']??'');
         if(!self::validUuid($id))Response::notFound();
@@ -221,6 +224,7 @@ final class AccessSessionController
     public function deny(Request $request,array $params): never
     {
         Csrf::enforce($request);$approver=AccessControl::requirePermission('access.approve');
+        ApiRateLimiter::enforce('ssh.deny',$approver,$request->ip(),20,60);
         $id=(string)($params['id']??'');if(!self::validUuid($id))Response::notFound();
         $reason=trim((string)($request->input()['reason']??''));
         if($reason===''||self::length($reason)>1000)Response::json(['success'=>false,'error'=>['code'=>'VALIDATION_ERROR','message'=>'A denial reason is required (maximum 1000 characters).']],422);
@@ -237,6 +241,7 @@ final class AccessSessionController
     public function cancel(Request $request,array $params): never
     {
         Csrf::enforce($request);$uid=AccessControl::requirePermission('access.request');
+        ApiRateLimiter::enforce('ssh.cancel',$uid,$request->ip(),20,60);
         $id=(string)($params['id']??'');if(!self::validUuid($id))Response::notFound();
         $pdo=Database::connection();$find=$pdo->prepare('SELECT user_id,customer_id,status FROM access_sessions WHERE id=:id');$find->execute(['id'=>$id]);$row=$find->fetch(PDO::FETCH_ASSOC);
         if(!$row)Response::notFound();
