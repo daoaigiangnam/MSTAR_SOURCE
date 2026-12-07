@@ -122,6 +122,25 @@ try{
     $ticketLookup->execute(['session'=>$sessionId]);$storedHash=$ticketLookup->fetchColumn();
     $assert(is_string($storedHash)&&hash_equals($ticketHash,$storedHash),'Gateway launch ticket persists only its SHA-256 hash');
     $assert(is_string($storedHash)&&strlen($storedHash)===32,'Gateway ticket storage contains only a 32-byte digest, not the bearer token');
+    $consumeTicket=$pdo->prepare("UPDATE gateway_launch_tickets SET consumed_at=UTC_TIMESTAMP(6) WHERE ticket_hash=:hash AND consumed_at IS NULL AND revoked_at IS NULL AND expires_at>UTC_TIMESTAMP(6)");
+    $consumeTicket->execute(['hash'=>$ticketHash]);
+    $assert($consumeTicket->rowCount()===1,'Gateway launch ticket can be atomically consumed once');
+    $consumeTicket->execute(['hash'=>$ticketHash]);
+    $assert($consumeTicket->rowCount()===0,'Gateway launch ticket rejects replay after first consumption');
+
+    $expiredToken=rtrim(strtr(base64_encode(random_bytes(32)),'+/','-_'),'=');
+    $expiredHash=hash('sha256',$expiredToken,true);
+    $expiredInsert=$pdo->prepare("INSERT INTO gateway_launch_tickets(access_session_id,ticket_hash,expires_at) VALUES(:session,:hash,DATE_SUB(UTC_TIMESTAMP(6),INTERVAL 1 MINUTE))");
+    $expiredInsert->execute(['session'=>$sessionId,'hash'=>$expiredHash]);
+    $consumeTicket->execute(['hash'=>$expiredHash]);
+    $assert($consumeTicket->rowCount()===0,'Expired Gateway launch ticket cannot be consumed');
+
+    $nonce=random_bytes(32);
+    $nonceInsert=$pdo->prepare("INSERT INTO gateway_request_nonces(nonce,expires_at) VALUES(:nonce,DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 5 MINUTE))");
+    $nonceInsert->execute(['nonce'=>$nonce]);
+    $nonceReplayRejected=false;
+    try{$nonceInsert->execute(['nonce'=>$nonce]);}catch(PDOException $e){$nonceReplayRejected=true;}
+    $assert($nonceReplayRejected,'Gateway signed-request nonce rejects replay through unique primary key');
     $pdo->rollBack();
     $cleanup=$pdo->prepare('DELETE FROM users WHERE id=:id');
     $cleanup->execute(['id'=>$legacyAdminId]);
