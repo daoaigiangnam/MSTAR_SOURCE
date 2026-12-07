@@ -9,6 +9,7 @@ $assert = static function (bool $condition, string $name) use (&$tests, &$failur
 };
 
 require dirname(__DIR__) . '/app/Core/Config.php';
+require dirname(__DIR__) . '/app/Core/SecureCookiePolicy.php';
 require dirname(__DIR__) . '/app/Services/VaultCrypto.php';
 require dirname(__DIR__) . '/app/Services/GatewayRequestAuthenticator.php';
 require dirname(__DIR__) . '/app/Core/Csrf.php';
