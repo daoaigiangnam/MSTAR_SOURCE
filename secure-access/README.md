@@ -352,3 +352,16 @@ This application-layer allowlist is an additional control, not a replacement for
 ### Distributed concurrent-session quotas
 
 The Control Plane enforces concurrent SSH session quotas inside the same MySQL transaction that redeems a one-time ticket. It serializes quota checks on the customer and requester rows, so multiple Gateway replicas cannot bypass the configured limits by racing. Defaults are two concurrent sessions per user and twenty per customer. Configure `GATEWAY_MAX_CONCURRENT_SESSIONS_PER_USER` and `GATEWAY_MAX_CONCURRENT_SESSIONS_PER_CUSTOMER` in the deployment `.env`; accepted values are positive integers within safe upper bounds. Sessions in `launching`, `active`, or `terminating` count toward the quota until the lifecycle is closed or reconciled. A quota breach returns HTTP 429 and does not consume the launch ticket.
+
+
+### API abuse protection
+
+Authentication already applies account/IP failure throttling, and MFA verification has replay protection plus failed-attempt throttling. The Control Plane now also applies shared MySQL-backed request windows to SSH access requests (10/minute), approvals (20/minute), launch-ticket issuance (5/minute), denials/cancellations/terminations (20/minute), and MFA enrollment/confirmation/verification. Each protected action is counted against both the authenticated user and source IP; limits are shared across PHP-FPM workers and application replicas. Responses use HTTP 429 with a `Retry-After` header. The counters are stored in migration `013_api_rate_limits.sql`.
+
+For an existing database, apply the new migration once before deploying the updated application:
+
+```bash
+mysql --defaults-extra-file=/secure/path/secure-access-db.cnf mtechcare_secure_access < database/migrations/013_api_rate_limits.sql
+```
+
+The Compose MySQL initialization directory applies this migration automatically only when creating a fresh data volume; existing volumes must be migrated explicitly using the normal database change procedure.
