@@ -18,6 +18,7 @@ final class AccessSessionTerminationController
     {
         Csrf::enforce($request);
         $actor=AccessControl::requirePermission('access.terminate');
+        ApiRateLimiter::enforce('ssh.terminate',$actor,$request->ip(),20,60);
         $id=(string)($params['id']??'');
         if(!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i',$id))Response::notFound();
         $input=$request->input();$reason=trim((string)($input['reason']??'Administrator terminated session'));
