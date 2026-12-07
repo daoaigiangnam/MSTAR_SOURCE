@@ -14,6 +14,7 @@ require dirname(__DIR__) . '/app/Services/VaultCrypto.php';
 require dirname(__DIR__) . '/app/Services/GatewayRequestAuthenticator.php';
 require dirname(__DIR__) . '/app/Core/Csrf.php';
 require dirname(__DIR__) . '/app/Services/TotpService.php';
+require dirname(__DIR__) . '/app/Services/ApiRateLimiter.php';
 
 $assert(\MTechcare\SecureAccess\Core\Config::get('NOT_SET_KEY', 'fallback') === 'fallback', 'Config returns fallback');
 $_ENV['TEST_CONFIG_VALUE'] = 'configured';
@@ -70,6 +71,9 @@ $gatewaySessionMigration = file_get_contents(dirname(__DIR__) . '/database/migra
 $gatewayTerminationController = file_get_contents(dirname(__DIR__) . '/app/Controllers/AccessSessionTerminationController.php');
 $gatewayReconciler = file_get_contents(dirname(__DIR__) . '/bin/reconcile_gateway_sessions.php');
 $composeSource = file_get_contents(dirname(__DIR__) . '/docker-compose.yml');
+$apiRateMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/013_api_rate_limits.sql');
+$apiRateService = file_get_contents(dirname(__DIR__) . '/app/Services/ApiRateLimiter.php');
+$mfaController = file_get_contents(dirname(__DIR__) . '/app/Controllers/MfaController.php');
 $auditController = file_get_contents(dirname(__DIR__) . '/app/Controllers/AuditController.php');
 $auditMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/012_audit_monitoring.sql');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'wrapped_dek'), 'Vault schema stores envelope-encrypted data keys');
@@ -104,6 +108,11 @@ $assert(is_string($gatewayTerminationController) && str_contains($gatewayTermina
 $assert(is_string($gatewayReconciler) && str_contains($gatewayReconciler, "status='terminating'"), 'Reconciler closes stale terminating sessions after Gateway failure');
 $assert(is_string($gatewayReconciler) && str_contains($gatewayReconciler, "status IN ('requested','authorized')"), 'Reconciler expires abandoned access requests');
 $assert(is_string($composeSource) && str_contains($composeSource, 'session-reconciler'), 'Docker Compose runs session reconciliation automatically');
+$assert(is_string($apiRateMigration) && str_contains($apiRateMigration, 'api_rate_limits'), 'Persistent API rate-limit schema is present');
+$assert(is_string($apiRateService) && str_contains($apiRateService, 'FOR UPDATE'), 'API rate-limit counters are serialized across workers');
+$assert(is_string($accessSessionController) && str_contains($accessSessionController, "ApiRateLimiter::enforce('ssh.launch_ticket'"), 'SSH launch-ticket API has request throttling');
+$assert(is_string($gatewayTerminationController) && str_contains($gatewayTerminationController, "ApiRateLimiter::enforce('ssh.terminate'"), 'SSH termination API has request throttling');
+$assert(is_string($mfaController) && str_contains($mfaController, "ApiRateLimiter::enforce('mfa.verify'"), 'MFA verification API has request throttling');
 
 fwrite(STDOUT, sprintf("Tests: %d, Failures: %d\n", $tests, count($failures)));
 foreach ($failures as $failure) fwrite(STDERR, "FAIL: {$failure}\n");
