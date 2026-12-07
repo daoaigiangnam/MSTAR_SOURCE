@@ -56,7 +56,7 @@ For an existing MySQL volume, apply the new migration manually: `docker compose 
 PHP bootstrap, PDO connection, router, primary password verification, pending MFA state, TOTP enrollment/confirmation/verification, AES-256-GCM MFA-secret encryption, one-time TOTP counter check, login/MFA throttling, session-bound CSRF enforcement, authentication audit events, initial MySQL schema, and Docker topology.
 
 ## Still not production-ready
-Account-wide administrative lockout workflow, recovery codes, WebAuthn, admin MFA reset workflow, robust migration runner, full IAM/ABAC and tenant-safe CRUD, Vault/key custody and rotation, Gateway services, monitoring, security review, and penetration testing remain outstanding. Do not connect customer production systems or store real customer credentials yet.
+Account-wide administrative lockout workflow, recovery codes, WebAuthn, admin MFA reset workflow, robust migration runner, full IAM/ABAC, external audit-log shipping/alerting, independent security review, and penetration testing remain outstanding. Vault envelope encryption and versioned KEK re-wrapping are implemented; production key custody, escrow and rotation drills still require operational validation.
 
 ## Foundation v0.4 – User management and RBAC
 
@@ -150,6 +150,21 @@ Migration 007 creates encrypted credential records and per-user grants. Back up 
 docker compose exec -T mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < database/migrations/007_credential_vault.sql
 ```
 
+
+### Vault KEK rotation procedure
+
+The active KEK is selected by `VAULT_KEK_VERSION` and `VAULT_KEK_FILE`. During rotation, retain the old KEK as a read-only file and configure `VAULT_KEK_PREVIOUS_FILES` as comma-separated `version=/absolute/path` entries. The rotation utility never prints secret values.
+
+1. Back up the database and both old/new KEK files using the approved encrypted backup process.
+2. Provision a new random 32-byte base64 KEK in a protected host file. Mount it as the active `VAULT_KEK_FILE`; set a new `VAULT_KEK_VERSION`.
+3. Keep the old key available in `VAULT_KEK_PREVIOUS_FILES`. Recreate PHP-FPM and the CLI container environment so both keys are available.
+4. Run a dry run: `docker compose exec php-fpm php /var/www/app/bin/rotate_vault_kek.php`. Review scanned, would-rewrap, and failed counts. This mode does not update MySQL.
+5. Apply: `docker compose exec php-fpm php /var/www/app/bin/rotate_vault_kek.php --apply`. The command updates only wrapped DEK fields and `kek_version`, using compare-and-swap on the previous version. It processes rows in bounded batches and exits non-zero if any row fails.
+6. Run the dry run again; it must report zero rows to re-wrap. Verify representative credentials can be decrypted by the trusted server-side service and complete a restore drill before retiring the old key.
+7. Keep the old key escrowed according to retention policy until all database backups that depend on it have expired.
+
+Never remove the previous key merely because the live database is fully rotated: historical database backups may still require it. Do not run rotation concurrently from multiple operators. The command is intentionally CLI-only and defaults to dry-run.
+
 ### Provision the Vault KEK
 
 Generate a unique 32-byte key on the deployment host. Never paste the key into Git, chat, the database, or a browser:
@@ -172,7 +187,7 @@ The Compose stack mounts the host file as a container secret for PHP-FPM only. R
 
 ### Cryptographic design
 
-Each credential receives a random 256-bit DEK. AES-256-GCM encrypts the JSON secret payload; the DEK is separately wrapped with the KEK. The authenticated additional data binds the ciphertext to customer, asset, credential type, and secret version. Rotation creates a new DEK and increments the secret version. Tampering or changing the associated tenant/asset context causes decryption to fail.
+Each credential receives a random 256-bit DEK. AES-256-GCM encrypts the JSON secret payload; the DEK is separately wrapped with the KEK. The authenticated additional data binds the ciphertext to customer, asset, credential type, and secret version. Credential secret rotation creates a new DEK and increments the secret version. KEK rotation is a separate operation: `VaultCrypto::rewrap()` re-wraps the existing DEK under the active KEK without changing the encrypted secret payload. Tampering or changing the associated tenant/asset context causes decryption to fail.
 
 The API returns metadata only. There is deliberately no browser-facing secret reveal endpoint. The server-side `VaultCrypto` service is intended for a future trusted Gateway integration. Secret values are never written to audit logs.
 
@@ -184,7 +199,7 @@ The API returns metadata only. There is deliberately no browser-facing secret re
 - Customer membership and per-credential grants are checked server-side.
 - The current console supports credential creation, metadata listing, and revocation. Rotation and grants are API-only for this milestone.
 
-Do not use production customer credentials until KEK recovery/escrow, MySQL integration tests, key rotation design, operational monitoring, and an independent security review have been completed. No SSH/RDP Gateway is enabled by v0.8.
+Do not use production customer credentials until KEK recovery/escrow, a staged KEK rotation drill, operational monitoring, and an independent security review have been completed.
 
 
 ## Foundation v0.8.1 – Security hardening and MySQL integration tests
