@@ -9,6 +9,7 @@ use MTechcare\SecureAccess\Core\Request;
 use MTechcare\SecureAccess\Core\Response;
 use MTechcare\SecureAccess\Services\AccessControl;
 use MTechcare\SecureAccess\Services\AuditLogger;
+use MTechcare\SecureAccess\Services\ApiRateLimiter;
 use PDO;
 use Throwable;
 
