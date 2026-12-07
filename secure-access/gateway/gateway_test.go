@@ -16,6 +16,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -142,4 +143,34 @@ func mustCIDR(t *testing.T,value string)*net.IPNet {
     _,network,err:=net.ParseCIDR(value)
     if err!=nil { t.Fatalf("invalid test CIDR %s: %v",value,err) }
     return network
+}
+
+
+func TestHeartbeatMonitorContinuesUntilControlPlaneRequestsTermination(t *testing.T) {
+    key:=[]byte("01234567890123456789012345678901")
+    keyFile,err:=os.CreateTemp(t.TempDir(),"gateway-heartbeat-loop-key-")
+    if err!=nil { t.Fatal(err) }
+    if _,err=keyFile.WriteString(base64.StdEncoding.EncodeToString(key));err!=nil { t.Fatal(err) }
+    if err=keyFile.Close();err!=nil { t.Fatal(err) }
+
+    var requests atomic.Int32
+    server:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+        n:=requests.Add(1)
+        terminate:=n>=2
+        w.Header().Set("Content-Type","application/json")
+        _,_=w.Write([]byte(`{"success":true,"data":{"terminate":`+strconv.FormatBool(terminate)+`,"interval_seconds":5}}`))
+    }))
+    defer server.Close()
+
+    ctx,cancel:=context.WithCancel(context.Background())
+    defer cancel()
+    signal:=make(chan struct{},1)
+    cfg:=Config{ControlPlaneURL:server.URL,HMACKeyFile:keyFile.Name()}
+    data:=redemption{AccessSessionID:"00000000-0000-4000-8000-000000000000",GatewaySessionRef:strings.Repeat("d",64)}
+    go monitorHeartbeats(ctx,cfg,data,5*time.Millisecond,2,signal)
+    select {
+    case <-signal:
+    case <-time.After(time.Second): t.Fatal("heartbeat monitor did not observe the Control Plane termination")
+    }
+    if requests.Load()<2 { t.Fatalf("heartbeat loop stopped too early; requests=%d",requests.Load()) }
 }
