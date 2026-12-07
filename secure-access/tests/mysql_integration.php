@@ -57,7 +57,7 @@ $ticketTable=$pdo->query("SHOW TABLES LIKE 'gateway_launch_tickets'")->fetchColu
 $assert($ticketTable==='gateway_launch_tickets','One-time Gateway launch ticket table exists after migration 009');
 $rateLimitTable=$pdo->query("SHOW TABLES LIKE 'api_rate_limits'")->fetchColumn();
 $assert($rateLimitTable==='api_rate_limits','Persistent API rate-limit table exists after migration 013');
-$limiter=new \\MTechcare\\SecureAccess\\Services\\ApiRateLimiter();
+$limiter=new \MTechcare\SecureAccess\Services\ApiRateLimiter();
 $rateIdentity='integration:'.bin2hex(random_bytes(8));
 $firstRate=$limiter->consume('integration.api.rate',$rateIdentity,2,60);
 $secondRate=$limiter->consume('integration.api.rate',$rateIdentity,2,60);
