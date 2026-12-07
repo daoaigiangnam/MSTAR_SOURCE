@@ -6,6 +6,7 @@ use MTechcare\SecureAccess\Core\Request;
 use MTechcare\SecureAccess\Core\Response;
 use MTechcare\SecureAccess\Core\Router;
 use MTechcare\SecureAccess\Core\SecurityHeaders;
+use MTechcare\SecureAccess\Core\SecureCookiePolicy;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
