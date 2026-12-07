@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-use MTechcare\\SecureAccess\\Core\\Database;
-use MTechcare\\SecureAccess\\Services\\VaultCrypto;
+use MTechcare\SecureAccess\Core\Database;
+use MTechcare\SecureAccess\Services\VaultCrypto;
 
 if(PHP_SAPI!=='cli'){http_response_code(404);exit(1);}
 require dirname(__DIR__).'/vendor/autoload.php';
