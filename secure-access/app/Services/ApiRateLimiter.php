@@ -6,6 +6,8 @@ namespace MTechcare\SecureAccess\Services;
 use MTechcare\SecureAccess\Core\Database;
 use MTechcare\SecureAccess\Core\Response;
 use PDO;
+use InvalidArgumentException;
+use RuntimeException;
 
 final class ApiRateLimiter
 {
