@@ -264,7 +264,7 @@ Before starting Compose, configure these additional values in `.env`:
 
 Provision host keys out of band from a trusted source. Do not generate trust by blindly running `ssh-keyscan` against an unverified target. The Gateway service is not published directly; only Nginx exposes the WebSocket route. See [gateway README](gateway/README.md).
 
-This is an experimental data-plane milestone. It does not yet implement Control Plane lifecycle callbacks, active-session heartbeat, central termination/revocation, recording, or production concurrency/rate limits. Do not enable production customer access until these controls and independent security testing are complete.
+This section describes the initial data-plane milestone and is superseded by the v1.0 implementation and runtime-security sections below. Lifecycle callbacks, heartbeat, central termination/revocation, distributed session quotas, Gateway connection caps, API throttling, and periodic reconciliation are now implemented. Real SSH end-to-end validation and independent security testing are still required before production.
 
 
 ## v0.9.5 – Browser SSH Terminal
@@ -279,7 +279,7 @@ The access-request inbox is tenant-scoped: ordinary users see their own requests
 
 See [BROWSER-TERMINAL.md](../docs/secure-access/BROWSER-TERMINAL.md).
 
-**Not production-ready:** heartbeat, administrator-initiated remote termination, and stale-session reconciliation are implemented and covered by CI. Real SSH end-to-end testing, terminal recording, concurrent-session quotas, browser compatibility testing, independent security review, external audit-log shipping, and penetration testing remain outstanding.
+**Not production-ready:** heartbeat, administrator-initiated remote termination, stale-session reconciliation, per-user/per-customer concurrency quotas, Gateway connection caps, and API throttling are implemented and covered by CI. The Admin Console JavaScript is served as a same-origin asset to comply with CSP. Real SSH end-to-end testing, browser compatibility testing, independent security review, external audit-log shipping, and penetration testing remain outstanding.
 
 
 ## v0.9.6 – SSH Session Control
@@ -381,3 +381,8 @@ chmod 700 bin/preflight_release.sh
 The script checks production mode, HTTPS/cookie settings, database password separation/length, 32-byte MFA/Vault/HMAC keys, protected key-file permissions, non-empty SSH host-key pins, strict SSH egress CIDRs (rejecting unrestricted routes), exact browser origins, and Docker Compose syntax. It does not start containers, change DNS, issue TLS certificates, or replace live SSH, firewall, backup-restore, and penetration tests.
 
 Generate independent random keys on the deployment host; do not reuse one key for multiple purposes. Keep the `.env` file and key files out of Git and backups accessible to application operators.
+
+
+### Admin Console Content Security Policy
+
+The Admin Console application logic is served from the same-origin `/admin.js` asset; inline application JavaScript is not used. The CSP permits same-origin scripts, the pinned xterm.js assets from jsDelivr, same-origin API requests, and secure same-origin WebSocket connections (`wss:`). Inline styles remain allowed for the current UI layout. When changing terminal asset providers or WebSocket topology, update the CSP deliberately and retain browser-level CSP validation.
