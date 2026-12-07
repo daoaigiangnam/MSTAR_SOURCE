@@ -176,6 +176,34 @@ type heartbeatResponse struct {
     Success bool `json:"success"`
     Data struct { Terminate bool `json:"terminate"`; IntervalSeconds int `json:"interval_seconds"` } `json:"data"`
 }
+func monitorHeartbeats(ctx context.Context,cfg Config,data redemption,interval time.Duration,maxFailures int,terminateSignal chan<- struct{}) {
+    if interval<=0 { interval=5*time.Second }
+    if maxFailures<1 { maxFailures=2 }
+    ticker:=time.NewTicker(interval);defer ticker.Stop()
+    failures:=0
+    for {
+        select {
+        case <-ctx.Done(): return
+        case <-ticker.C:
+            requestCtx,requestCancel:=context.WithTimeout(ctx,5*time.Second)
+            terminate,heartbeatErr:=sendHeartbeat(requestCtx,cfg,data)
+            requestCancel()
+            if heartbeatErr!=nil {
+                failures++
+                log.Printf("Gateway heartbeat failed for session %s (%d/%d): %v",data.AccessSessionID,failures,maxFailures,heartbeatErr)
+                if failures>=maxFailures { select { case terminateSignal<-struct{}{}: default: };return }
+                continue
+            }
+            failures=0
+            if terminate {
+                log.Printf("Control Plane requested termination for session %s",data.AccessSessionID)
+                select { case terminateSignal<-struct{}{}: default: }
+                return
+            }
+        }
+    }
+}
+
 func sendHeartbeat(ctx context.Context,cfg Config,data redemption)(bool,error) {
     key,err:=read32(cfg.HMACKeyFile);if err!=nil{return false,err}
     path:="/api/v1/internal/gateway/heartbeat"
@@ -265,25 +293,7 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
 	timer:=time.NewTimer(time.Duration(max)*time.Second);defer timer.Stop()
     terminateSignal:=make(chan struct{},1)
     heartbeatCtx,cancelHeartbeat:=context.WithCancel(context.Background())
-    go func(){
-        ticker:=time.NewTicker(5*time.Second);defer ticker.Stop()
-        failures:=0
-        for {
-            select { case <-ticker.C:
-                heartbeatCtx,heartbeatCancel:=context.WithTimeout(context.Background(),5*time.Second)
-                terminate,heartbeatErr:=sendHeartbeat(heartbeatCtx,cfg,data)
-                heartbeatCancel()
-                if heartbeatErr!=nil {
-                    failures++
-                    log.Printf("Gateway heartbeat failed for session %s (%d/2): %v",data.AccessSessionID,failures,heartbeatErr)
-                    if failures>=2 { select { case terminateSignal<-struct{}{}: default: }; return }
-                    continue
-                }
-                failures=0
-                if terminate { log.Printf("Control Plane requested termination for session %s",data.AccessSessionID);select { case terminateSignal<-struct{}{}: default: };return }
-            case <-heartbeatCtx.Done(): return }
-        }
-    }()
+    go monitorHeartbeats(heartbeatCtx,cfg,data,5*time.Second,2,terminateSignal)
     select {
     case <-done:
     case <-timer.C:
