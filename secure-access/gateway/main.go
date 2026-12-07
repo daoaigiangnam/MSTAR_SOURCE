@@ -32,6 +32,7 @@ type Config struct {
 	Listen, ControlPlaneURL, HMACKeyFile, VaultKEKFile, KnownHostsFile string
 	AllowedOrigins []string
 	AllowedEgress []*net.IPNet
+	ConnectionSlots chan struct{}
 }
 type ticketMessage struct { Ticket string `json:"ticket"` }
 type envelope struct {
@@ -62,9 +63,17 @@ func loadConfig() Config {
 	origins:=strings.Split(os.Getenv("GATEWAY_ALLOWED_ORIGINS"),",")
 	for i:=range origins { origins[i]=strings.TrimSpace(origins[i]) }
 	egress,err:=parseCIDRList(os.Getenv("SSH_EGRESS_ALLOWED_CIDRS"));if err!=nil{log.Fatalf("invalid SSH_EGRESS_ALLOWED_CIDRS: %v",err)}
-	return Config{Listen:env("GATEWAY_LISTEN",":8081"),ControlPlaneURL:strings.TrimRight(required("CONTROL_PLANE_URL"),"/"),HMACKeyFile:required("GATEWAY_HMAC_KEY_FILE"),VaultKEKFile:required("VAULT_KEK_FILE"),KnownHostsFile:required("SSH_KNOWN_HOSTS_FILE"),AllowedOrigins:origins,AllowedEgress:egress}
+	maxConnections:=positiveEnvInt("GATEWAY_MAX_CONNECTIONS",200,5000)
+	return Config{Listen:env("GATEWAY_LISTEN",":8081"),ControlPlaneURL:strings.TrimRight(required("CONTROL_PLANE_URL"),"/"),HMACKeyFile:required("GATEWAY_HMAC_KEY_FILE"),VaultKEKFile:required("VAULT_KEK_FILE"),KnownHostsFile:required("SSH_KNOWN_HOSTS_FILE"),AllowedOrigins:origins,AllowedEgress:egress,ConnectionSlots:make(chan struct{},maxConnections)}
 }
 func env(k,d string) string { if v:=os.Getenv(k);v!="" { return v };return d }
+func positiveEnvInt(name string,defaultValue,maximum int) int {
+    raw:=strings.TrimSpace(os.Getenv(name))
+    if raw=="" { return defaultValue }
+    value,err:=strconv.Atoi(raw)
+    if err!=nil||value<1||value>maximum { return defaultValue }
+    return value
+}
 func read32(path string) ([]byte,error) { b,e:=os.ReadFile(path);if e!=nil{return nil,e};v,e:=base64.StdEncoding.DecodeString(strings.TrimSpace(string(b)));if e!=nil||len(v)!=32{return nil,errors.New("key file must contain base64-encoded 32-byte key")};return v,nil }
 func signRequest(key []byte,path string,body []byte,now time.Time,nonce string) string {
 	ts:=fmt.Sprintf("%d",now.Unix());sum:=sha256.Sum256(body)
@@ -240,6 +249,15 @@ func notifyLifecycle(ctx context.Context,cfg Config,data redemption,status,reaso
     return nil
 }
 func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http.Request) {
+    if cfg.ConnectionSlots!=nil {
+        select {
+        case cfg.ConnectionSlots<-struct{}{}:
+            defer func(){<-cfg.ConnectionSlots}()
+        default:
+            http.Error(w,"Gateway connection capacity reached",http.StatusServiceUnavailable)
+            return
+        }
+    }
 	if !originAllowed(r.Header.Get("Origin"),cfg.AllowedOrigins){http.Error(w,"origin denied",http.StatusForbidden);return}
 	upgrader:=websocket.Upgrader{ReadBufferSize:4096,WriteBufferSize:4096,CheckOrigin:func(req *http.Request)bool{return originAllowed(req.Header.Get("Origin"),cfg.AllowedOrigins)}}
 	conn,err:=upgrader.Upgrade(w,r,nil);if err!=nil{return};defer conn.Close();conn.SetReadLimit(4096)
