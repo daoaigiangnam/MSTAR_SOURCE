@@ -12,7 +12,11 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 date_default_timezone_set((string) Config::get('APP_TIMEZONE', 'UTC'));
 SecurityHeaders::send();
 
-$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+$isHttps = SecureCookiePolicy::shouldUseSecureCookie(
+    $_SERVER,
+    (string) Config::get('APP_URL', 'http://localhost:8080'),
+    Config::bool('FORCE_SECURE_COOKIES', false)
+);
 session_name((string) Config::get('SESSION_NAME', 'msa_session'));
 session_set_cookie_params([
     'lifetime' => 0,
