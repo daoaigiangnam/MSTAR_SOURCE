@@ -71,6 +71,9 @@ $gatewaySessionMigration = file_get_contents(dirname(__DIR__) . '/database/migra
 $gatewayTerminationController = file_get_contents(dirname(__DIR__) . '/app/Controllers/AccessSessionTerminationController.php');
 $gatewayReconciler = file_get_contents(dirname(__DIR__) . '/bin/reconcile_gateway_sessions.php');
 $composeSource = file_get_contents(dirname(__DIR__) . '/docker-compose.yml');
+$adminHtml = file_get_contents(dirname(__DIR__) . '/public/admin.html');
+$adminJs = file_get_contents(dirname(__DIR__) . '/public/admin.js');
+$securityHeaders = file_get_contents(dirname(__DIR__) . '/app/Core/SecurityHeaders.php');
 $apiRateMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/013_api_rate_limits.sql');
 $apiRateService = file_get_contents(dirname(__DIR__) . '/app/Services/ApiRateLimiter.php');
 $mfaController = file_get_contents(dirname(__DIR__) . '/app/Controllers/MfaController.php');
@@ -113,6 +116,11 @@ $assert(is_string($apiRateService) && str_contains($apiRateService, 'FOR UPDATE'
 $assert(is_string($accessSessionController) && str_contains($accessSessionController, "ApiRateLimiter::enforce('ssh.launch_ticket'"), 'SSH launch-ticket API has request throttling');
 $assert(is_string($gatewayTerminationController) && str_contains($gatewayTerminationController, "ApiRateLimiter::enforce('ssh.terminate'"), 'SSH termination API has request throttling');
 $assert(is_string($mfaController) && str_contains($mfaController, "ApiRateLimiter::enforce('mfa.verify'"), 'MFA verification API has request throttling');
+$assert(is_string($adminHtml) && !preg_match('/<script>([\\s\\S]*?)<\\/script>/i', $adminHtml), 'Admin Console contains no inline JavaScript blocked by CSP');
+$assert(is_string($adminHtml) && str_contains($adminHtml, '<script src="/admin.js" defer></script>'), 'Admin Console loads its application JavaScript from same origin');
+$assert(is_string($adminJs) && strlen($adminJs)>10000, 'Admin Console JavaScript is present as an external asset');
+$assert(is_string($securityHeaders) && str_contains($securityHeaders, "script-src 'self' https://cdn.jsdelivr.net"), 'CSP allows same-origin app code and pinned terminal library CDN');
+$assert(is_string($securityHeaders) && str_contains($securityHeaders, "connect-src 'self' wss:"), 'CSP allows same-origin API and secure WebSocket terminal connections');
 
 fwrite(STDOUT, sprintf("Tests: %d, Failures: %d\n", $tests, count($failures)));
 foreach ($failures as $failure) fwrite(STDERR, "FAIL: {$failure}\n");
