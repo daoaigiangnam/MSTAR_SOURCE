@@ -17,7 +17,7 @@ require dirname(__DIR__) . '/app/Services/TotpService.php';
 
 $assert(\MTechcare\SecureAccess\Core\Config::get('NOT_SET_KEY', 'fallback') === 'fallback', 'Config returns fallback');
 $_ENV['TEST_CONFIG_VALUE'] = 'configured';
-$cookiePolicy = \\MTechcare\\SecureAccess\\Core\\SecureCookiePolicy::class;
+$cookiePolicy = \MTechcare\SecureAccess\Core\SecureCookiePolicy::class;
 $assert($cookiePolicy::shouldUseSecureCookie([], 'https://pam.example.test'), 'HTTPS APP_URL enables Secure session cookies behind TLS termination');
 $assert($cookiePolicy::shouldUseSecureCookie([], 'http://localhost:8080', true), 'Explicit FORCE_SECURE_COOKIES enables Secure cookies');
 $assert(!$cookiePolicy::shouldUseSecureCookie([], 'http://localhost:8080'), 'Local HTTP development does not force Secure cookies');
