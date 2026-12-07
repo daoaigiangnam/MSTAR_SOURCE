@@ -6,6 +6,7 @@ use MTechcare\SecureAccess\Core\Database;
 use MTechcare\SecureAccess\Core\Request;
 use MTechcare\SecureAccess\Core\Response;
 use MTechcare\SecureAccess\Services\AuditLogger;
+use MTechcare\SecureAccess\Services\ApiRateLimiter;
 use MTechcare\SecureAccess\Services\LoginRateLimiter;
 use MTechcare\SecureAccess\Services\MfaCrypto;
 use MTechcare\SecureAccess\Services\TotpService;
@@ -22,7 +23,7 @@ final class MfaController
         return $id;
     }
     public function enroll(Request $request): never {
-        Csrf::enforce($request); $userId=$this->pendingUser(); $pdo=Database::connection();
+        Csrf::enforce($request); $userId=$this->pendingUser(); ApiRateLimiter::enforce('mfa.enroll',$userId,$request->ip(),3,900); $pdo=Database::connection();
         $check=$pdo->prepare('SELECT id FROM mfa_devices WHERE user_id=:uid AND status=\'active\' LIMIT 1'); $check->execute(['uid'=>$userId]);
         if($check->fetch()) Response::json(['success'=>false,'error'=>['code'=>'MFA_ALREADY_ENROLLED','message'=>'An MFA device is already enrolled.']],409);
         $alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; $secret='';
@@ -34,7 +35,7 @@ final class MfaController
         Response::json(['success'=>true,'data'=>['secret'=>$secret,'otpauth_uri'=>$uri,'expires_in'=>300,'csrf_token'=>Csrf::token()]]);
     }
     public function confirm(Request $request): never {
-        Csrf::enforce($request); $userId=$this->pendingUser(); $ip=$request->ip(); $limiter=new LoginRateLimiter(); $scope='mfa-enroll-'.$userId;
+        Csrf::enforce($request); $userId=$this->pendingUser(); $ip=$request->ip(); ApiRateLimiter::enforce('mfa.confirm',$userId,$ip,8,300); $limiter=new LoginRateLimiter(); $scope='mfa-enroll-'.$userId;
         if($limiter->blocked($scope,$ip)) Response::json(['success'=>false,'error'=>['code'=>'RATE_LIMITED','message'=>'Too many MFA attempts. Try again later.']],429);
         $secret=(string)($_SESSION['pending_mfa_secret']??'');
         if($secret===''||time()-(int)($_SESSION['pending_mfa_secret_at']??0)>300) Response::json(['success'=>false,'error'=>['code'=>'ENROLLMENT_EXPIRED','message'=>'Start MFA enrollment again.']],409);
@@ -51,7 +52,7 @@ final class MfaController
         $this->promoteSession($userId,$ip);
     }
     public function verify(Request $request): never {
-        Csrf::enforce($request); $userId=$this->pendingUser(); $ip=$request->ip(); $limiter=new LoginRateLimiter(); $scope='mfa-login-'.$userId;
+        Csrf::enforce($request); $userId=$this->pendingUser(); $ip=$request->ip(); ApiRateLimiter::enforce('mfa.verify',$userId,$ip,8,300); $limiter=new LoginRateLimiter(); $scope='mfa-login-'.$userId;
         if($limiter->blocked($scope,$ip)) Response::json(['success'=>false,'error'=>['code'=>'RATE_LIMITED','message'=>'Too many MFA attempts. Try again later.']],429);
         $code=trim((string)($request->input()['code']??'')); $pdo=Database::connection();
         $stmt=$pdo->prepare('SELECT id,secret_ciphertext,last_counter FROM mfa_devices WHERE user_id=:uid AND status=\'active\' ORDER BY id DESC LIMIT 1');
