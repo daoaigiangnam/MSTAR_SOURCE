@@ -89,6 +89,27 @@ final class GatewayController
                 $pdo->rollBack();
                 Response::json(['success'=>false,'error'=>['code'=>'ACCESS_POLICY_DENIED','message'=>'The current access policy denies this connection.']],403);
             }
+            // Serialize quota checks on the customer and requester rows. This keeps
+            // per-customer and per-user limits correct across multiple Gateway replicas.
+            $lockCustomer=$pdo->prepare('SELECT id FROM customers WHERE id=:customer FOR UPDATE');
+            $lockCustomer->execute(['customer'=>$row['customer_id']]);
+            $lockUser=$pdo->prepare('SELECT id FROM users WHERE id=:user FOR UPDATE');
+            $lockUser->execute(['user'=>$row['user_id']]);
+            $maxPerUser=self::positiveLimit('GATEWAY_MAX_CONCURRENT_SESSIONS_PER_USER',2,100);
+            $maxPerCustomer=self::positiveLimit('GATEWAY_MAX_CONCURRENT_SESSIONS_PER_CUSTOMER',20,500);
+            $countUser=$pdo->prepare("SELECT COUNT(*) FROM access_sessions WHERE user_id=:user AND id<>:session AND status IN ('launching','active','terminating')");
+            $countUser->execute(['user'=>$row['user_id'],'session'=>$row['access_session_id']]);
+            if((int)$countUser->fetchColumn()>=$maxPerUser){
+                $pdo->rollBack();
+                Response::json(['success'=>false,'error'=>['code'=>'USER_SESSION_QUOTA_EXCEEDED','message'=>'The requester has reached the concurrent SSH session limit.']],429);
+            }
+            $countCustomer=$pdo->prepare("SELECT COUNT(*) FROM access_sessions WHERE customer_id=:customer AND id<>:session AND status IN ('launching','active','terminating')");
+            $countCustomer->execute(['customer'=>$row['customer_id'],'session'=>$row['access_session_id']]);
+            if((int)$countCustomer->fetchColumn()>=$maxPerCustomer){
+                $pdo->rollBack();
+                Response::json(['success'=>false,'error'=>['code'=>'CUSTOMER_SESSION_QUOTA_EXCEEDED','message'=>'The customer has reached the concurrent SSH session limit.']],429);
+            }
+
             $sessionRef=bin2hex(random_bytes(32));
             $consume=$pdo->prepare('UPDATE gateway_launch_tickets SET consumed_at=UTC_TIMESTAMP(6) WHERE id=:id AND consumed_at IS NULL AND revoked_at IS NULL AND expires_at>UTC_TIMESTAMP(6)');
             $consume->execute(['id'=>$row['ticket_id']]);
@@ -199,6 +220,15 @@ final class GatewayController
             error_log('Gateway heartbeat failure: '.$e->getMessage());
             Response::json(['success'=>false,'error'=>['code'=>'GATEWAY_HEARTBEAT_UNAVAILABLE','message'=>'Gateway heartbeat is temporarily unavailable.']],503);
         }
+    }
+
+    private static function positiveLimit(string $name,int $default,int $maximum): int
+    {
+        $raw=getenv($name);
+        if($raw===false||$raw==='')return $default;
+        if(!ctype_digit((string)$raw))return $default;
+        $value=(int)$raw;
+        return $value>=1&&$value<=$maximum?$value:$default;
     }
 
     private function storeNonce(PDO $pdo,string $nonce): void
