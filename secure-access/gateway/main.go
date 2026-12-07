@@ -17,6 +17,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"strconv"
 	"os"
 	"strings"
 	"sync"
@@ -30,6 +31,7 @@ import (
 type Config struct {
 	Listen, ControlPlaneURL, HMACKeyFile, VaultKEKFile, KnownHostsFile string
 	AllowedOrigins []string
+	AllowedEgress []*net.IPNet
 }
 type ticketMessage struct { Ticket string `json:"ticket"` }
 type envelope struct {
@@ -59,7 +61,8 @@ func required(name string) string { v:=strings.TrimSpace(os.Getenv(name)); if v=
 func loadConfig() Config {
 	origins:=strings.Split(os.Getenv("GATEWAY_ALLOWED_ORIGINS"),",")
 	for i:=range origins { origins[i]=strings.TrimSpace(origins[i]) }
-	return Config{Listen:env("GATEWAY_LISTEN",":8081"),ControlPlaneURL:strings.TrimRight(required("CONTROL_PLANE_URL"),"/"),HMACKeyFile:required("GATEWAY_HMAC_KEY_FILE"),VaultKEKFile:required("VAULT_KEK_FILE"),KnownHostsFile:required("SSH_KNOWN_HOSTS_FILE"),AllowedOrigins:origins}
+	egress,err:=parseCIDRList(os.Getenv("SSH_EGRESS_ALLOWED_CIDRS"));if err!=nil{log.Fatalf("invalid SSH_EGRESS_ALLOWED_CIDRS: %v",err)}
+	return Config{Listen:env("GATEWAY_LISTEN",":8081"),ControlPlaneURL:strings.TrimRight(required("CONTROL_PLANE_URL"),"/"),HMACKeyFile:required("GATEWAY_HMAC_KEY_FILE"),VaultKEKFile:required("VAULT_KEK_FILE"),KnownHostsFile:required("SSH_KNOWN_HOSTS_FILE"),AllowedOrigins:origins,AllowedEgress:egress}
 }
 func env(k,d string) string { if v:=os.Getenv(k);v!="" { return v };return d }
 func read32(path string) ([]byte,error) { b,e:=os.ReadFile(path);if e!=nil{return nil,e};v,e:=base64.StdEncoding.DecodeString(strings.TrimSpace(string(b)));if e!=nil||len(v)!=32{return nil,errors.New("key file must contain base64-encoded 32-byte key")};return v,nil }
@@ -122,6 +125,48 @@ func sshConfig(s secret)(*ssh.ClientConfig,error) {
 }
 func originAllowed(origin string,allowed []string)bool { for _,v:=range allowed { if v=="*" { return false };if v!=""&&v==origin{return true} };return false }
 
+// parseCIDRList returns the only network ranges to which the Gateway may open SSH sockets.
+// An empty list is a deliberate fail-closed policy: no SSH destinations are reachable.
+func parseCIDRList(raw string) ([]*net.IPNet,error) {
+    var out []*net.IPNet
+    for _,item:=range strings.Split(raw,",") {
+        item=strings.TrimSpace(item)
+        if item=="" { continue }
+        _,network,err:=net.ParseCIDR(item)
+        if err!=nil { return nil,fmt.Errorf("invalid CIDR %q",item) }
+        out=append(out,network)
+    }
+    return out,nil
+}
+
+func safeDestinationIP(ip net.IP,allowed []*net.IPNet) bool {
+    if ip==nil||ip.IsLoopback()||ip.IsLinkLocalUnicast()||ip.IsLinkLocalMulticast()||ip.IsMulticast()||ip.IsUnspecified() { return false }
+    for _,network:=range allowed { if network.Contains(ip) { return true } }
+    return false
+}
+
+// resolveAllowedTargets resolves once, filters every address against explicit CIDRs,
+// and returns literal IP socket addresses to prevent DNS rebinding between validation and dial.
+func resolveAllowedTargets(ctx context.Context,host string,port int,allowed []*net.IPNet)([]string,error) {
+    if host==""||port<1||port>65535 { return nil,errors.New("invalid SSH destination") }
+    if len(allowed)==0 { return nil,errors.New("SSH egress allowlist is empty") }
+    var addresses []net.IPAddr
+    if ip:=net.ParseIP(host);ip!=nil { addresses=[]net.IPAddr{{IP:ip}} } else {
+        resolved,err:=net.DefaultResolver.LookupIPAddr(ctx,host)
+        if err!=nil { return nil,errors.New("SSH destination DNS resolution failed") }
+        addresses=resolved
+    }
+    seen:=map[string]bool{}
+    var targets []string
+    for _,candidate:=range addresses {
+        if !safeDestinationIP(candidate.IP,allowed) { continue }
+        target:=net.JoinHostPort(candidate.IP.String(),strconv.Itoa(port))
+        if !seen[target] { seen[target]=true;targets=append(targets,target) }
+    }
+    if len(targets)==0 { return nil,errors.New("SSH destination is outside the configured egress allowlist") }
+    return targets,nil
+}
+
 
 type heartbeatMessage struct {
     AccessSessionID string `json:"access_session_id"`
@@ -183,8 +228,16 @@ func terminal(cfg Config,known ssh.HostKeyCallback,w http.ResponseWriter,r *http
 	connectSeconds:=data.Limits.ConnectBySeconds;if connectSeconds<=0||connectSeconds>30{connectSeconds=30}
 	connectCtx,cancelConnect:=context.WithTimeout(r.Context(),time.Duration(connectSeconds)*time.Second);defer cancelConnect()
 	address:=net.JoinHostPort(data.Asset.Host,fmt.Sprint(data.Asset.Port))
+	targets,err:=resolveAllowedTargets(connectCtx,data.Asset.Host,data.Asset.Port,cfg.AllowedEgress)
+	if err!=nil { log.Printf("SSH egress policy denied session %s: %v",data.AccessSessionID,err);return }
 	dialer:=net.Dialer{Timeout:8*time.Second}
-	rawConn,err:=dialer.DialContext(connectCtx,"tcp",address);if err!=nil{log.Printf("SSH dial failed for session %s: %v",data.AccessSessionID,err);return}
+	var rawConn net.Conn
+	var lastDialErr error
+	for _,target:=range targets {
+		rawConn,lastDialErr=dialer.DialContext(connectCtx,"tcp",target)
+		if lastDialErr==nil { break }
+	}
+	if lastDialErr!=nil { log.Printf("SSH dial failed for session %s: %v",data.AccessSessionID,lastDialErr);return }
 	_ = rawConn.SetDeadline(time.Now().Add(time.Duration(connectSeconds)*time.Second))
 	sshConn,chans,reqs,err:=ssh.NewClientConn(rawConn,address,clientCfg);if err!=nil{rawConn.Close();log.Printf("SSH handshake failed for session %s: %v",data.AccessSessionID,err);return}
 	_ = rawConn.SetDeadline(time.Time{})
