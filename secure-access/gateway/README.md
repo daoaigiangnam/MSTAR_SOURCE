@@ -10,6 +10,7 @@ A separate Go service that accepts browser WebSocket terminal connections, redee
 - `VAULT_KEK_FILE` (required, separate base64 32-byte Vault KEK)
 - `SSH_KNOWN_HOSTS_FILE` (required, pinned OpenSSH known_hosts file)
 - `GATEWAY_ALLOWED_ORIGINS` (comma-separated exact browser origins; wildcard is rejected)
+- `SSH_EGRESS_ALLOWED_CIDRS` (comma-separated destination CIDRs; empty means deny all SSH destinations)
 
 Mount HMAC key, Vault KEK and known_hosts read-only. Browser traffic must use TLS/WSS at the public reverse proxy. Compose keeps Gateway-to-Control-Plane HTTP on the isolated internal Docker network and additionally signs each request with HMAC. Do not publish port 8081 directly. Do not put secrets in environment values, command arguments, logs, or images.
 
@@ -34,12 +35,16 @@ The launch ticket is not accepted in the URL or query string, avoiding common UR
 
 Lifecycle and heartbeat requests bind both the access-session ID and unguessable Gateway session reference. The Control Plane rejects stale timestamps, replayed nonces, and mismatched session references. These messages never include credentials or terminal contents.
 
+## SSH destination policy
+
+The Gateway resolves each target once, checks every resolved IP against `SSH_EGRESS_ALLOWED_CIDRS`, and dials only the validated literal IP. Loopback, link-local (including cloud metadata), multicast, and unspecified addresses are always denied. An empty allowlist denies all SSH connections. Host-key verification still uses the registered asset hostname. Configure only approved customer/server CIDRs and mirror the same restrictions in the Docker host firewall.
+
 ## Important limits
 
-- Heartbeats and Control Plane-driven remote termination are implemented; periodic reconciliation of sessions left stale by an ungraceful Gateway/host crash is not yet implemented.
+- Heartbeats, Control Plane-driven remote termination, distributed per-user/per-customer concurrency quotas, and periodic session reconciliation are implemented. Compose runs the reconciler every 60 seconds.
 - Session recording, command capture, clipboard/file transfer, SSH agent forwarding, RDP, and per-session audit streaming are not implemented.
-- The WebSocket does not yet enforce a separate per-user concurrent-session quota.
-- Network policy must restrict Gateway outbound SSH destinations to approved customer networks; application-level host-key pinning is not a substitute for egress filtering.
+- Session quotas default to two concurrent sessions per user and twenty per customer; deployment values are configurable in the Control Plane `.env`.
+- The application-level CIDR allowlist is not a replacement for Docker host firewall/network policy.
 - Host key verification is mandatory. Provision known_hosts out of band; never use `ssh.InsecureIgnoreHostKey`.
 - Before production, complete mTLS/service identity review, rate limits, concurrent-session limits, hardened WebSocket origin/CSP policy, structured security audit, fuzzing, manual disposable-target end-to-end validation, and an independent penetration test.
 
