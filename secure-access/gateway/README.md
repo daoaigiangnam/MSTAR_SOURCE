@@ -47,7 +47,7 @@ The Gateway resolves each target once, checks every resolved IP against `SSH_EGR
 - Session quotas default to two concurrent sessions per user and twenty per customer; deployment values are configurable in the Control Plane `.env`.
 - The Gateway also caps simultaneous WebSocket handlers per replica (`GATEWAY_MAX_CONNECTIONS`, default 200). The application-level CIDR allowlist is not a replacement for Docker host firewall/network policy.
 - Host key verification is mandatory. Provision known_hosts out of band; never use `ssh.InsecureIgnoreHostKey`.
-- Before production, complete mTLS/service identity review, rate limits, concurrent-session limits, hardened WebSocket origin/CSP policy, structured security audit, fuzzing, manual disposable-target end-to-end validation, and an independent penetration test.
+- Before production, validate the implemented quotas, connection cap, origin policy, egress allowlist, and recovery loop on the deployment topology; complete mTLS/service-identity review, request rate limits, structured external audit shipping/alerting, fuzzing, manual disposable-target end-to-end validation, and an independent penetration test.
 
 ## Browser terminal integration
 
