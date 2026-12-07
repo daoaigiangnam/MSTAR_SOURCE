@@ -68,6 +68,8 @@ $gatewayAuth = file_get_contents(dirname(__DIR__) . '/app/Services/GatewayReques
 $gatewayNonceMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/010_gateway_request_nonces.sql');
 $gatewaySessionMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/011_gateway_session_control.sql');
 $gatewayTerminationController = file_get_contents(dirname(__DIR__) . '/app/Controllers/AccessSessionTerminationController.php');
+$gatewayReconciler = file_get_contents(dirname(__DIR__) . '/bin/reconcile_gateway_sessions.php');
+$composeSource = file_get_contents(dirname(__DIR__) . '/docker-compose.yml');
 $auditController = file_get_contents(dirname(__DIR__) . '/app/Controllers/AuditController.php');
 $auditMigration = file_get_contents(dirname(__DIR__) . '/database/migrations/012_audit_monitoring.sql');
 $assert(is_string($vaultMigration) && str_contains($vaultMigration, 'wrapped_dek'), 'Vault schema stores envelope-encrypted data keys');
@@ -99,6 +101,9 @@ $assert(is_string($gatewayController) && str_contains($gatewayController, 'FOR U
 $assert(is_string($gatewayController) && str_contains($gatewayController, "'terminate'=>$terminate"), 'Gateway heartbeat communicates remote termination state');
 $assert(is_string($gatewayTerminationController) && str_contains($gatewayTerminationController, "status='terminating'"), 'Admin termination changes active session state to terminating');
 $assert(is_string($gatewayTerminationController) && str_contains($gatewayTerminationController, "requirePermission('access.terminate')"), 'Admin termination requires dedicated permission');
+$assert(is_string($gatewayReconciler) && str_contains($gatewayReconciler, "status='terminating'"), 'Reconciler closes stale terminating sessions after Gateway failure');
+$assert(is_string($gatewayReconciler) && str_contains($gatewayReconciler, "status IN ('requested','authorized')"), 'Reconciler expires abandoned access requests');
+$assert(is_string($composeSource) && str_contains($composeSource, 'session-reconciler'), 'Docker Compose runs session reconciliation automatically');
 
 fwrite(STDOUT, sprintf("Tests: %d, Failures: %d\n", $tests, count($failures)));
 foreach ($failures as $failure) fwrite(STDERR, "FAIL: {$failure}\n");
