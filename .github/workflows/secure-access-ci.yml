@@ -75,6 +75,13 @@ jobs:
         run: docker build -t mtechcare/secure-access-gateway:ci -f Dockerfile .
 
 
+  release-preflight-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate production preflight shell syntax
+        run: bash -n secure-access/bin/preflight_release.sh
+
   compose-validation:
     runs-on: ubuntu-latest
     steps:
