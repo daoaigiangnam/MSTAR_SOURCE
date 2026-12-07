@@ -19,7 +19,7 @@ final class AccessSessionTerminationController
     {
         Csrf::enforce($request);
         $actor=AccessControl::requirePermission('access.terminate');
-        ApiRateLimiter::enforce('ssh.terminate',$actor,$request->ip(),20,60);
+        ApiRateLimiter::enforce('ssh.terminate',$actor,20,60);
         $id=(string)($params['id']??'');
         if(!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i',$id))Response::notFound();
         $input=$request->input();$reason=trim((string)($input['reason']??'Administrator terminated session'));
@@ -39,7 +39,7 @@ final class AccessSessionTerminationController
             $update->execute(['actor'=>$actor,'reason'=>$reason,'id'=>$id]);
             if($update->rowCount()!==1){$pdo->rollBack();Response::json(['success'=>false,'error'=>['code'=>'SESSION_STATE_CONFLICT','message'=>'The session state changed. Refresh and retry.']],409);}
             $pdo->commit();
-            (new AuditLogger())->recordResource($actor,(int)$row['customer_id'],'access.ssh.termination_requested','access_session','success',$request->ip(),$id);
+            (new AuditLogger())->recordResource($actor,(int)$row['customer_id'],'access.ssh.termination_requested','access_session','success',$id);
             Response::json(['success'=>true,'data'=>['id'=>$id,'status'=>'terminating','message'=>'The Gateway will close this session on its next heartbeat.']]);
         }catch(Throwable $e){
             if($pdo->inTransaction())$pdo->rollBack();
