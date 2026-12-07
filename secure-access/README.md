@@ -347,3 +347,8 @@ For a new domain, update only `APP_URL` (and, if needed, `GATEWAY_ALLOWED_ORIGIN
 The Go Gateway enforces `SSH_EGRESS_ALLOWED_CIDRS` before opening any SSH socket. Configure a comma-separated list of only the customer/server network ranges approved for this Gateway instance. An empty value denies every SSH destination. Targets are resolved once and the Gateway dials the validated literal IP address, preventing a DNS change between policy validation and connection. Loopback, link-local (including cloud metadata), multicast, and unspecified addresses are denied even if mistakenly included in an allowlist. Host-key verification continues to use the registered asset hostname and its curated `known_hosts` entry.
 
 This application-layer allowlist is an additional control, not a replacement for host/network firewall policy. Restrict the Docker host's outbound traffic to the same approved ranges and required control-plane services. Do not use broad ranges such as `0.0.0.0/0` or `::/0`.
+
+
+### Distributed concurrent-session quotas
+
+The Control Plane enforces concurrent SSH session quotas inside the same MySQL transaction that redeems a one-time ticket. It serializes quota checks on the customer and requester rows, so multiple Gateway replicas cannot bypass the configured limits by racing. Defaults are two concurrent sessions per user and twenty per customer. Configure `GATEWAY_MAX_CONCURRENT_SESSIONS_PER_USER` and `GATEWAY_MAX_CONCURRENT_SESSIONS_PER_CUSTOMER` in the deployment `.env`; accepted values are positive integers within safe upper bounds. Sessions in `launching`, `active`, or `terminating` count toward the quota until the lifecycle is closed or reconciled. A quota breach returns HTTP 429 and does not consume the launch ticket.
