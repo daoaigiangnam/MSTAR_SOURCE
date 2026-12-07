@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace MTechcare\\SecureAccess\\Services;
+namespace MTechcare\SecureAccess\Services;
 
-use MTechcare\\SecureAccess\\Core\\Database;
-use MTechcare\\SecureAccess\\Core\\Response;
+use MTechcare\SecureAccess\Core\Database;
+use MTechcare\SecureAccess\Core\Response;
 use PDO;
 
 final class ApiRateLimiter
@@ -70,7 +70,7 @@ final class ApiRateLimiter
 
             $pdo->commit();
             return ['allowed'=>$count<=$maximum,'retry_after'=>$count<=$maximum?0:$retryAfter];
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             if ($pdo->inTransaction()) $pdo->rollBack();
             throw $e;
         }
