@@ -365,3 +365,19 @@ mysql --defaults-extra-file=/secure/path/secure-access-db.cnf mtechcare_secure_a
 ```
 
 The Compose MySQL initialization directory applies this migration automatically only when creating a fresh data volume; existing volumes must be migrated explicitly using the normal database change procedure.
+
+
+## Production deployment preflight
+
+Before building or starting production containers, prepare `.env`, the Vault KEK file, Gateway HMAC key file, and SSH `known_hosts` file. Keep the domain configurable: set `APP_URL` to the exact public HTTPS origin (scheme, hostname, optional port; no path or trailing slash). If the browser UI uses additional origins, set `GATEWAY_ALLOWED_ORIGINS` to a comma-separated list of exact HTTPS origins. Wildcards are rejected.
+
+Run the preflight from this directory:
+
+```bash
+chmod 700 bin/preflight_release.sh
+./bin/preflight_release.sh
+```
+
+The script checks production mode, HTTPS/cookie settings, database password separation/length, 32-byte MFA/Vault/HMAC keys, protected key-file permissions, non-empty SSH host-key pins, strict SSH egress CIDRs (rejecting unrestricted routes), exact browser origins, and Docker Compose syntax. It does not start containers, change DNS, issue TLS certificates, or replace live SSH, firewall, backup-restore, and penetration tests.
+
+Generate independent random keys on the deployment host; do not reuse one key for multiple purposes. Keep the `.env` file and key files out of Git and backups accessible to application operators.
