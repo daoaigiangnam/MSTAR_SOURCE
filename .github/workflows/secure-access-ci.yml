@@ -73,3 +73,22 @@ jobs:
         run: CGO_ENABLED=0 go build -trimpath -o /tmp/secure-access-gateway .
       - name: Build Gateway Docker image
         run: docker build -t mtechcare/secure-access-gateway:ci -f Dockerfile .
+
+
+  compose-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Docker Compose configuration
+        working-directory: secure-access
+        run: |
+          cp .env.example .env
+          mkdir -p /tmp/mtechcare-secure-access
+          touch /tmp/mtechcare-secure-access/vault-kek
+          touch /tmp/mtechcare-secure-access/gateway-hmac-key
+          touch /tmp/mtechcare-secure-access/ssh_known_hosts
+          sed -i 's|/secure/path/mtechcare-vault-kek|/tmp/mtechcare-secure-access/vault-kek|' .env
+          sed -i 's|/secure/path/mtechcare-gateway-hmac-key|/tmp/mtechcare-secure-access/gateway-hmac-key|' .env
+          sed -i 's|/secure/path/ssh_known_hosts|/tmp/mtechcare-secure-access/ssh_known_hosts|' .env
+          docker compose config --quiet
+          docker compose config --services
