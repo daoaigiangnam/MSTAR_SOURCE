@@ -93,6 +93,9 @@ $assert(is_string($auditController) && str_contains($auditController, 'customer_
 $assert(is_string($auditController) && str_contains($auditController, "preg_match('/^[\\\\s]*[=+@\\\\-]/u'"), 'Audit CSV export neutralizes spreadsheet formula prefixes');
 $assert(is_string($auditMigration) && str_contains($auditMigration, 'idx_audit_customer_created_id'), 'Audit migration adds tenant/time index');
 $assert(is_string($gatewayController) && str_contains($gatewayController, 'function heartbeat'), 'Control Plane exposes authenticated Gateway heartbeat');
+$assert(is_string($gatewayController) && str_contains($gatewayController, 'USER_SESSION_QUOTA_EXCEEDED'), 'Gateway redemption enforces per-user concurrent session quota');
+$assert(is_string($gatewayController) && str_contains($gatewayController, 'CUSTOMER_SESSION_QUOTA_EXCEEDED'), 'Gateway redemption enforces per-customer concurrent session quota');
+$assert(is_string($gatewayController) && str_contains($gatewayController, 'FOR UPDATE'), 'Gateway quota checks serialize across concurrent Control Plane requests');
 $assert(is_string($gatewayController) && str_contains($gatewayController, "'terminate'=>$terminate"), 'Gateway heartbeat communicates remote termination state');
 $assert(is_string($gatewayTerminationController) && str_contains($gatewayTerminationController, "status='terminating'"), 'Admin termination changes active session state to terminating');
 $assert(is_string($gatewayTerminationController) && str_contains($gatewayTerminationController, "requirePermission('access.terminate')"), 'Admin termination requires dedicated permission');
