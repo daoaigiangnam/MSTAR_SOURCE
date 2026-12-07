@@ -56,6 +56,20 @@ $tamperedVault['secret_ciphertext'][0] = chr(ord($tamperedVault['secret_cipherte
 $tamperRejected = false;
 try { $vault->decrypt($tamperedVault, $vaultAad); } catch (\RuntimeException $e) { $tamperRejected = true; }
 $assert($tamperRejected, 'Vault rejects modified ciphertext');
+$oldCiphertext=$encryptedVault['secret_ciphertext'];
+$newVaultKeyFile=tempnam(sys_get_temp_dir(),'msa-vault-key-v2-');
+file_put_contents($newVaultKeyFile,base64_encode(random_bytes(32)));
+$_ENV['VAULT_KEK_VERSION']='vault-kek-v2';
+$_ENV['VAULT_KEK_PREVIOUS_FILES']='vault-kek-v1='.$vaultKeyFile;
+$rotatedEnvelope=$vault->rewrap($encryptedVault);
+$assert($rotatedEnvelope['kek_version']==='vault-kek-v2', 'Vault re-wraps data keys using the active KEK version');
+$assert($encryptedVault['secret_ciphertext']===$oldCiphertext, 'KEK rotation does not decrypt or rewrite secret ciphertext');
+$rotatedRow=array_merge($encryptedVault,$rotatedEnvelope);
+$assert($vault->decrypt($rotatedRow,$vaultAad)===$vaultPayload, 'Vault decrypts credentials after KEK re-wrapping');
+$assert($vault->rewrap($rotatedRow)===$rotatedEnvelope, 'Vault re-wrapping is idempotent for the active KEK version');
+unlink($newVaultKeyFile);
+unset($_ENV['VAULT_KEK_VERSION'],$_ENV['VAULT_KEK_PREVIOUS_FILES']);
+
 unlink($vaultKeyFile);
 unset($_ENV['VAULT_KEK_FILE']);
 
