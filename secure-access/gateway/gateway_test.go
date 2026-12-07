@@ -10,6 +10,7 @@ import (
 	"encoding/hex"
 	"context"
 	"net/http"
+	"net"
 	"io"
 	"net/http/httptest"
 	"os"
@@ -116,4 +117,29 @@ func TestSendHeartbeatSignsSessionAndReadsTermination(t *testing.T) {
     terminate,err:=sendHeartbeat(context.Background(),cfg,data)
     if err!=nil { t.Fatalf("sendHeartbeat: %v",err) }
     if !seen||!terminate { t.Fatal("heartbeat should be sent and return terminate=true") }
+}
+
+
+func TestSSHegressAllowlistFailsClosedAndBlocksSpecialRanges(t *testing.T) {
+    if _,err:=resolveAllowedTargets(context.Background(),"10.20.30.40",22,nil);err==nil {
+        t.Fatal("empty SSH egress allowlist must deny all destinations")
+    }
+    allowed,err:=parseCIDRList("10.0.0.0/8,192.168.10.0/24")
+    if err!=nil { t.Fatalf("parse allowlist: %v",err) }
+    if !safeDestinationIP(net.ParseIP("10.20.30.40"),allowed) { t.Fatal("explicitly allowed private target should pass") }
+    if safeDestinationIP(net.ParseIP("10.20.30.40"),nil) { t.Fatal("private target without allowlist must fail") }
+    if safeDestinationIP(net.ParseIP("169.254.169.254"),[]*net.IPNet{mustCIDR(t,"169.254.0.0/16")}) { t.Fatal("link-local metadata range must remain blocked") }
+    if safeDestinationIP(net.ParseIP("127.0.0.1"),[]*net.IPNet{mustCIDR(t,"127.0.0.0/8")}) { t.Fatal("loopback must remain blocked even if mistakenly allowlisted") }
+    if safeDestinationIP(net.ParseIP("1.1.1.1"),allowed) { t.Fatal("unlisted public target must be denied") }
+}
+
+func TestParseCIDRListRejectsMalformedRanges(t *testing.T) {
+    if _,err:=parseCIDRList("10.0.0.0/8,not-a-cidr");err==nil { t.Fatal("malformed egress CIDR must fail Gateway startup") }
+}
+
+func mustCIDR(t *testing.T,value string)*net.IPNet {
+    t.Helper()
+    _,network,err:=net.ParseCIDR(value)
+    if err!=nil { t.Fatalf("invalid test CIDR %s: %v",value,err) }
+    return network
 }
