@@ -174,3 +174,13 @@ func TestHeartbeatMonitorContinuesUntilControlPlaneRequestsTermination(t *testin
     }
     if requests.Load()<2 { t.Fatalf("heartbeat loop stopped too early; requests=%d",requests.Load()) }
 }
+
+
+func TestGatewayConnectionLimitConfigurationIsBounded(t *testing.T) {
+    t.Setenv("GATEWAY_MAX_CONNECTIONS","321")
+    if got:=positiveEnvInt("GATEWAY_MAX_CONNECTIONS",200,5000);got!=321 { t.Fatalf("configured connection cap = %d, want 321",got) }
+    t.Setenv("GATEWAY_MAX_CONNECTIONS","0")
+    if got:=positiveEnvInt("GATEWAY_MAX_CONNECTIONS",200,5000);got!=200 { t.Fatalf("invalid connection cap should use safe default, got %d",got) }
+    t.Setenv("GATEWAY_MAX_CONNECTIONS","99999")
+    if got:=positiveEnvInt("GATEWAY_MAX_CONNECTIONS",200,5000);got!=200 { t.Fatalf("oversized connection cap should use safe default, got %d",got) }
+}
