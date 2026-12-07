@@ -59,8 +59,9 @@ Record for each test: date/time (UTC), environment, tester, build/commit SHA, te
 - [ ] Verify WebSocket origin checks, authentication, message-size limits, connection limits, and idle/absolute timeouts.
 - [ ] Test heartbeat loss, Gateway crash, network partition, Control Plane outage, and stale-session reconciliation.
 - [ ] Test administrator termination and confirm the remote SSH process and browser terminal actually close.
-- [ ] Verify Gateway egress allowlists prevent access to unrelated internal networks, cloud metadata endpoints, and arbitrary destinations.
-- [ ] Test concurrent sessions and resource exhaustion limits on production-equivalent infrastructure.
+- [ ] Verify the implemented `SSH_EGRESS_ALLOWED_CIDRS` destination allowlist and host firewall prevent access to unrelated internal networks, cloud metadata endpoints, and arbitrary destinations.
+- [ ] Verify the implemented distributed per-user/per-customer session quotas under concurrent redemption and resource-exhaustion load on production-equivalent infrastructure.
+- [ ] Verify the Compose-managed session reconciler closes stale launching/active/terminating sessions and expires abandoned requests after simulated Gateway crashes.
 
 ## 7. Audit, monitoring, and incident response
 
@@ -91,6 +92,6 @@ Record for each test: date/time (UTC), environment, tester, build/commit SHA, te
 
 ## 10. Known limitations to close or formally accept
 
-The current project documentation identifies remaining work including real SSH end-to-end testing, independent security review/penetration testing, external audit-log shipping and alerting, retention automation, terminal recording policy, concurrent-session quotas, and browser compatibility testing. Confirm the current branch and test evidence before treating any item as complete.
+The code now includes distributed per-user/per-customer quotas, an application-level SSH destination CIDR allowlist, and a Compose-managed periodic session reconciler. These controls still require deployment-level validation. Remaining work includes real SSH end-to-end testing, independent security review/penetration testing, external audit-log shipping and alerting, terminal recording policy/retention decisions, and browser compatibility testing. Confirm the current branch and test evidence before treating any item as complete.
 
 **Release authorization:** Product owner ______  Security reviewer ______  Operations owner ______  Date ______
