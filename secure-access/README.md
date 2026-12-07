@@ -340,3 +340,10 @@ The public domain is not compiled into the application or Gateway. Set `APP_URL`
 When HTTPS terminates at an upstream reverse proxy and the internal Nginx/PHP-FPM hop is HTTP, set `FORCE_SECURE_COOKIES=true`. This explicitly enables the PHP session cookie's `Secure` attribute. The application does not trust arbitrary `X-Forwarded-Proto` values, because PHP-FPM cannot independently identify the original edge proxy behind the internal Nginx hop. Keep the application port reachable only from the trusted reverse proxy/firewall; do not expose the internal HTTP listener directly to the Internet.
 
 For a new domain, update only `APP_URL` (and, if needed, `GATEWAY_ALLOWED_ORIGINS`) in the deployment `.env`, configure the TLS certificate at the edge proxy, then recreate the stack. No source-code change or rebuild is required solely for a domain change.
+
+
+### SSH target egress policy
+
+The Go Gateway enforces `SSH_EGRESS_ALLOWED_CIDRS` before opening any SSH socket. Configure a comma-separated list of only the customer/server network ranges approved for this Gateway instance. An empty value denies every SSH destination. Targets are resolved once and the Gateway dials the validated literal IP address, preventing a DNS change between policy validation and connection. Loopback, link-local (including cloud metadata), multicast, and unspecified addresses are denied even if mistakenly included in an allowlist. Host-key verification continues to use the registered asset hostname and its curated `known_hosts` entry.
+
+This application-layer allowlist is an additional control, not a replacement for host/network firewall policy. Restrict the Docker host's outbound traffic to the same approved ranges and required control-plane services. Do not use broad ranges such as `0.0.0.0/0` or `::/0`.
