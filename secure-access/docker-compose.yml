@@ -55,6 +55,7 @@ services:
       dockerfile: Dockerfile
     environment:
       GATEWAY_LISTEN: :8081
+      GATEWAY_MAX_CONNECTIONS: ${GATEWAY_MAX_CONNECTIONS:-200}
       CONTROL_PLANE_URL: http://nginx:8080
       GATEWAY_HMAC_KEY_FILE: /run/secrets/gateway_hmac_key
       VAULT_KEK_FILE: /run/secrets/vault_kek
