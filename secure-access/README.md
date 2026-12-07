@@ -356,7 +356,7 @@ The Control Plane enforces concurrent SSH session quotas inside the same MySQL t
 
 ### API abuse protection
 
-Authentication already applies account/IP failure throttling, and MFA verification has replay protection plus failed-attempt throttling. The Control Plane now also applies shared MySQL-backed request windows to SSH access requests (10/minute), approvals (20/minute), launch-ticket issuance (5/minute), denials/cancellations/terminations (20/minute), and MFA enrollment/confirmation/verification. Each protected action is counted against both the authenticated user and source IP; limits are shared across PHP-FPM workers and application replicas. Responses use HTTP 429 with a `Retry-After` header. The counters are stored in migration `013_api_rate_limits.sql`.
+Authentication already applies account/IP failure throttling, and MFA verification has replay protection plus failed-attempt throttling. The Control Plane now also applies shared MySQL-backed request windows to SSH access requests (10/minute), approvals (20/minute), launch-ticket issuance (5/minute), denials/cancellations/terminations (20/minute), and MFA enrollment/confirmation/verification. Each protected action is counted against the authenticated user; this avoids incorrectly combining all users behind a reverse proxy into one shared IP bucket. Limits are shared across PHP-FPM workers and application replicas. Unauthenticated login attempts continue to use the separate account/IP failure limiter. Responses use HTTP 429 with a `Retry-After` header. The counters are stored in migration `013_api_rate_limits.sql`.
 
 For an existing database, apply the new migration once before deploying the updated application:
 
