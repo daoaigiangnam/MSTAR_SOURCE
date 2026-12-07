@@ -12,13 +12,14 @@ use RuntimeException;
 final class ApiRateLimiter
 {
     /**
-     * Enforce independent user and source-IP buckets. Limits are shared by all
-     * PHP-FPM workers because counters are serialized in MySQL.
+     * Enforce a per-user bucket. Limits are shared by all PHP-FPM workers and
+     * replicas because counters are serialized in MySQL. Source-IP throttling
+     * for unauthenticated login is handled separately by LoginRateLimiter.
      */
-    public static function enforce(string $scope,int $userId,string $ip,int $maximum,int $windowSeconds): void
+    public static function enforce(string $scope,int $userId,int $maximum,int $windowSeconds): void
     {
         $limiter=new self();
-        foreach (['user:'.$userId,'ip:'.$ip] as $identity) {
+        foreach (['user:'.$userId] as $identity) {
             $result=$limiter->consume($scope,$identity,$maximum,$windowSeconds);
             if (!$result['allowed']) {
                 $retry=max(1,(int)$result['retry_after']);
