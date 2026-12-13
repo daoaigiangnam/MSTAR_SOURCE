@@ -118,7 +118,7 @@ This repository content is a controlled **draft baseline**, not evidence that th
 
 ## 9. Repository map
 
-- `00-Governance/`: policy, roles, RACI, control model and document control.
+- `00-Governance/`: policy, roles, RACI, delegation of authority, control model and document control.
 - `01-Pre-Service/`: qualification through contract/SLA.
 - `02-Onboarding/`: customer transition and acceptance.
 - `03-Operations/`: day-to-day service delivery processes.
@@ -159,6 +159,7 @@ See [Master Process Register](00-Governance/PROCESS-REGISTER.md), [Operating Pol
 
 These standards support and constrain the 26 lifecycle processes:
 - [Contract, SOW & Commercial Service Control](00-Governance/CONTRACT-AND-SOW-MANAGEMENT.md)
+- [Delegation of Authority & Approval Matrix](00-Governance/DELEGATION-OF-AUTHORITY-MATRIX.md)
 - [Security, Privacy & Compliance Control Standard](00-Governance/SECURITY-PRIVACY-AND-COMPLIANCE-CONTROLS.md)
 - [ITSM Tooling, System of Record & Evidence Standard](00-Governance/ITSM-TOOLING-AND-EVIDENCE-STANDARD.md)
 - [Workforce, Competency & Service Coverage Management](09-Training-Audit/WORKFORCE-COMPETENCY-AND-COVERAGE.md)
