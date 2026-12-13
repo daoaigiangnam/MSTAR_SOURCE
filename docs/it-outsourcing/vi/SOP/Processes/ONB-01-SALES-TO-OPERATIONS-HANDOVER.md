@@ -10,6 +10,19 @@ Chuyển giao đầy đủ, chính xác các cam kết từ Sales sang Delivery 
 ## RACI
 Account Manager A/R về tính đầy đủ; Service Manager A về nghiệm thu vận hành; Technical Lead R về rà soát kỹ thuật; Security/Finance/Legal C; Customer Service Owner C/I.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Trao hợp đồng / Ủy quyền chuyển đổi] --> B[Tập hợp cam kết và bằng chứng]
+ B --> C[Họp bàn giao]
+ C --> D[Rà soát khoảng trống, rủi ro và năng lực]
+ D --> E{Vận hành chấp nhận?}
+ E -- Không --> F[Khắc phục khoảng trống và trình lại]
+ F --> C
+ E -- Có --> G[Tạo hồ sơ dịch vụ khách hàng]
+```
+
 ## Đầu vào
 Hợp đồng và phụ lục đã ký, đề xuất đã duyệt, phạm vi/SLA, mô hình giải pháp/năng lực, đánh giá, ranh giới giá, giả định/ngoại lệ, sổ rủi ro, danh sách bên liên quan và nhà cung cấp.
 
