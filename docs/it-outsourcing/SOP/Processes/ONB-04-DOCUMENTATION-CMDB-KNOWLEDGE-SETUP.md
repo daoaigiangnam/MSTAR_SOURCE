@@ -65,13 +65,13 @@ Documentation baseline is accepted when required records have owner, source, ver
 
 ```mermaid
 flowchart TD
- A[Collect source documents] --> B[Classify and index]
- B --> C[Create CMDB links and runbooks]
- C --> D[Peer review and safe<br/>validation]
- D --> E{Complete and accurate?}
- E -- No --> F[Assign gaps and update]
+ A[Collect source<br/>documents] --> B[Classify and<br/>index]
+ B --> C[Create CMDB<br/>links and<br/>runbooks]
+ C --> D[Peer review and<br/>safe validation]
+ D --> E{Complete and<br/>accurate?}
+ E -- No --> F[Assign gaps and<br/>update]
  F --> C
- E -- Yes --> G[Customer baseline acceptance]
+ E -- Yes --> G[Customer<br/>baseline<br/>acceptance]
 ```
 
 
