@@ -66,7 +66,7 @@ Escalate failed implementation, rollback trigger, unplanned outage, security/pri
 flowchart TD
  A[Change request] --> B[Classify and assess risk]
  B --> C[Plan test, backup and rollback]
- C --> D[Obtain technical and customer approvals]
+ C --> D[Obtain technical and<br/>customer approvals]
  D --> E{Approved and window valid?}
  E -- No --> F[Rework / reschedule]
  F --> C
