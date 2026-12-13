@@ -46,8 +46,25 @@ Khi khả thi, người triển khai không tự phê duyệt thay đổi rủi 
 ## KPI và hồ sơ
 Tỷ lệ thay đổi thành công; tỷ lệ thay đổi khẩn cấp; sự cố do thay đổi thất bại; thay đổi trái phép. Hồ sơ: yêu cầu thay đổi, phê duyệt, bằng chứng kiểm thử/rollback, rà soát sau triển khai.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-012 — Yêu cầu Thay đổi; bằng chứng kiểm thử, rollback, phê duyệt và rà soát sau triển khai.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-012 — Yêu cầu Thay đổi
+Mã thay đổi / Loại: Tiêu chuẩn / Thông thường / Khẩn cấp  
+Người yêu cầu / Người triển khai / Người phê duyệt:  
+Mục đích / Lý do nghiệp vụ:  
+Dịch vụ / CI / Tác động khách hàng:  
+Đánh giá rủi ro / an toàn thông tin / quyền riêng tư / phụ thuộc:  
+Kế hoạch triển khai / Điều kiện tiên quyết:  
+Tiêu chí kiểm thử và nghiệm thu:  
+Sao lưu / Các bước rollback / Điều kiện kích hoạt:  
+Cửa sổ / Trao đổi / Hỗ trợ nhà cung cấp:  
+Phê duyệt khách hàng / CAB:  
+Bằng chứng triển khai / Kết quả:  
+Rà soát sau triển khai / Cập nhật CMDB:
 
 ## Điều kiện kích hoạt và đầu vào
 Đề xuất sửa đổi Production, phát hành, thay đổi cấu hình, bảo trì cần kiểm soát thay đổi hoặc hành động khẩn để khôi phục/bảo vệ dịch vụ.
