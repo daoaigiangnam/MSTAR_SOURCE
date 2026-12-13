@@ -36,12 +36,12 @@ Tóm tắt điều hành; thay đổi phạm vi/sản lượng; sản lượng t
 
 ```mermaid
 flowchart TD
- A[Scorecard đã xác thực] --> B[Thu thập nhận định theo tower]
- B --> C[Soạn báo cáo và rà soát<br/>chất lượng]
- C --> D[Phân phối an toàn]
- D --> E[Họp rà soát dịch vụ với<br/>khách hàng]
- E --> F[Ghi nhận quyết định và hành<br/>động]
- F --> G[Theo dõi đóng hành động]
+ A[Scorecard đã<br/>xác thực] --> B[Thu thập nhận<br/>định theo tower]
+ B --> C[Soạn báo cáo và<br/>rà soát chất<br/>lượng]
+ C --> D[Phân phối an<br/>toàn]
+ D --> E[Họp rà soát<br/>dịch vụ với<br/>khách hàng]
+ E --> F[Ghi nhận quyết<br/>định và hành<br/>động]
+ F --> G[Theo dõi đóng<br/>hành động]
 ```
 
 ## 5. Quy trình
