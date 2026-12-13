@@ -44,3 +44,5 @@ A* means customer or specialist authority is required for that decision. For eac
 
 ## Customer authority matrix — required fields
 Customer ID; authorized person; role; contact; systems; allowed action; approval limit; after-hours authority; effective date; expiry; evidence; last validation date. Review at onboarding, personnel changes and service review.
+
+**RACI notation clarification:** A* is an external customer or specialist authorization gate, not a second internal process-accountability assignment. The single internal A remains accountable for coordinating the process; the required external sign-off is an additional approval condition and must be recorded separately in the customer authorization matrix.
