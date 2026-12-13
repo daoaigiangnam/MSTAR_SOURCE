@@ -1,5 +1,25 @@
 # ONB-03 — Access, Identity & Credential Onboarding
 
+## 0. Document Control
+
+| Field | Controlled value |
+|---|---|
+| Document ID | MSTAR-ITOS-ONB-03-SOP-001 |
+| Version | 1.1.0 |
+| Status | DRAFT — NOT EFFECTIVE |
+| Document owner | IT Service Management |
+| Process owner | As assigned in approved Process RACI / customer service pack |
+| Prepared by | IT Service Management |
+| Reviewer / Approver | Pending formal assignment / delegated approval |
+| Effective date | Pending approval |
+| Review cycle | At least annually and after material change |
+| Classification | Internal — apply stricter customer classification |
+| Controlled master | MSTAR_SOURCE repository, approved release |
+| Distribution | Authorized service personnel and designated customer stakeholders |
+
+> Controlled draft only. Do not use as an effective production instruction until ownership, review, approval, customer-specific scope/authority/SLA, training and effective date are completed.
+
+
 **Document ID:** MSTAR-ITOS-ONB-03-SOP-001  
 **Version:** 1.0.0 | **Status:** Draft for controlled review  
 **Process owner:** Refer to the process RACI and customer-specific service pack.  
@@ -49,3 +69,90 @@ Access onboarding is complete when identity and sponsor are verified, customer/s
 
 ## Escalation and exception handling
 Escalate missing/contradictory approval, identity mismatch, privileged access, shared-account dependency, MFA/logging failure, urgent access outside normal path or suspected credential exposure to Security and the customer system owner. Deny or hold access until authority is established; emergency access follows break-glass controls.
+
+
+## Process Flowchart
+
+```mermaid
+flowchart TD
+ A[Access request] --> B[Verify identity, sponsor and purpose]
+ B --> C{Approvals complete?}
+ C -- No --> D[Reject / clarify]
+ C -- Yes --> E[Provision named least-privilege access]
+ E --> F[Test MFA, logging and vault]
+ F --> G[Register expiry and review]
+ G --> H[Periodic review / revoke]
+```
+
+
+## Embedded Controlled Forms — Applicable to This SOP
+
+Complete the applicable controlled record below; retain it in the designated system of record. The central FRM library remains the master template register.
+
+## FRM-007 — Access Register (metadata only)
+Access request ID / customer:  
+Named user / organization identity:  
+System / environment / role / privilege:  
+Purpose / sponsor / customer approver:  
+MFA / source restriction / PAM required:  
+Vault reference (never secret value):  
+Provisioned by / date:  
+Expiry / recertification date:  
+Last review / reviewer:  
+Revocation date / method / evidence:
+
+---
+
+## FRM-023 — Workforce Competency & Coverage Matrix
+Customer / service tower / role / L1-L6 level:  
+Named primary / backup resource (store identity references only):  
+Required technical skills / customer-specific knowledge / language:  
+Training / certification / expiry:  
+Observed competency assessment / assessor / date / result:  
+Authorized tasks / access profile / approval reference:  
+Shift / on-call / leave coverage:  
+Single-person dependency / mitigation:  
+Remediation / owner / due date / re-assessment:
+
+---
+
+## FRM-027 — Data Transfer & Security Exception
+Customer / data owner / request ID / purpose:  
+Data classification / categories / data subjects if applicable:  
+Dataset / volume / source / destination / recipient:  
+Legal/contractual basis and authorization reference:  
+Transfer method / encryption / access controls:  
+Minimization / masking / integrity validation:  
+Retention / deletion date / legal hold check:  
+Third-party/subprocessor / location:  
+Risk / compensating controls / exception expiry:  
+Security/Privacy approval / customer approval:  
+Transfer evidence / receipt / deletion confirmation:
+
+
+## Documented Information, Records and Retention
+
+Retain the source request, identity and scope validation, approvals, timestamped execution record, verification result, customer communication, exception/CAPA reference and closure evidence. Records must be attributable, legible, retrievable, protected against unauthorized alteration, classified and retained/disposed of under the approved retention schedule and customer contract. State the designated system of record and record owner in the customer service pack. Never store passwords, tokens, private keys or recovery codes in SOPs, forms, Git, tickets, spreadsheets or chat.
+
+## Nonconformity, Exception and Corrective Action (CAPA)
+
+Record each deviation/control failure with unique reference, requirement, facts/evidence, impact/risk, containment, proportionate root-cause analysis, corrective action, owner, due date, approver, effectiveness check and closure evidence. Exceptions require authorized approval, time limit, compensating controls and review before expiry. Immediately escalate critical security, privacy, safety or continuity events.
+
+## Competence, Communication and Operational Readiness
+
+Personnel must have role-appropriate competence, authorization and training. The Process Owner communicates revisions, assesses training impact, retains competence evidence and ensures use of the current controlled version.
+
+## Review, Change Control and Approval
+
+Review at least annually and after material service, contract, technology, legal, security, audit or incident changes. Changes require version history, impact assessment, review, delegated approval, communication and training before the effective date. Withdraw or mark obsolete copies.
+
+### Approval and Revision Record
+
+| Version | Date | Change | Process Owner | Reviewer | Approver | Status |
+|---|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-13 | Initial standalone SOP | Pending | Pending | Pending | Superseded draft |
+| 1.1.0 | 2026-12-13 | Added controlled-document metadata, embedded flow/forms, records, CAPA, competence and release controls | ITSM | Pending | Pending | Draft |
+
+## Release Gate
+
+Effective use requires named Process Owner/reviewer/approver; validated RACI and authority; mapped customer contract, scope, hours and SLA/OLA; confirmed FRM fields and system of record; applicable Security/Privacy/Legal/Finance review; accepted pilot/walkthrough evidence; staff training; and recorded effective date. This document remains Draft until all gates pass.
