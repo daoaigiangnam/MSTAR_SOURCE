@@ -36,11 +36,11 @@ Tạo dịch vụ có thể cung cấp, có thể hỗ trợ và mô hình thư�
 
 ```mermaid
 flowchart TD
- A[Phạm vi và đánh giá đã duyệt] --> B[Thiết kế dịch vụ và mô hình hỗ trợ]
+ A[Phạm vi và đánh giá đã duyệt] --> B[Thiết kế dịch vụ và mô hình<br/>hỗ trợ]
  B --> C[Dự báo nhu cầu và nhân sự]
- C --> D[Tính chi phí chuyển đổi, công cụ và vận hành]
- D --> E[Xác thực biên lợi nhuận, năng lực và rủi ro]
- E --> F{Đã được phê duyệt theo phân quyền?}
+ C --> D[Tính chi phí chuyển đổi,<br/>công cụ và vận hành]
+ D --> E[Xác thực biên lợi nhuận,<br/>năng lực và rủi ro]
+ E --> F{Đã được phê duyệt theo phân<br/>quyền?}
  F -- Không --> B
  F -- Có --> G[Phát hành đề xuất có kiểm soát]
 ```
