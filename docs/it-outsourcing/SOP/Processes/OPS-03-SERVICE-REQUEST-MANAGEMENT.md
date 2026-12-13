@@ -1,5 +1,23 @@
 # OPS-03 — Service Request Management
 
+## 0. Document Control
+
+| Field | Controlled value |
+|---|---|
+| Document ID | MSTAR-ITOS-OPS-03-SOP-001 |
+| Version | 1.1.0 |
+| Status | DRAFT — NOT EFFECTIVE |
+| Document owner | IT Service Management |
+| Process owner | As assigned in approved Process RACI / customer service pack |
+| Reviewer / Approver | Pending formal assignment / delegated approval |
+| Effective date | Pending approval |
+| Review cycle | At least annually and after material change |
+| Classification | Internal — apply stricter customer classification |
+| Controlled master | MSTAR_SOURCE repository, approved release |
+
+> Controlled draft only; not effective until ownership, review, approval, customer-specific scope/authority/SLA, training and effective date are completed.
+
+
 **Document ID:** MSTAR-ITOS-OPS-03-SOP-001  
 **Version:** 1.1.0 | **Status:** Draft for controlled review  
 **Process owner:** Service Desk Lead | **Framework:** [SOP Governance Standard](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI](../06-PROCESS-RACI-MATRIX.md)
@@ -47,3 +65,53 @@ All completed records must be retained in the designated system of record with t
 
 ## Escalation and exception handling
 Escalate requests that exceed catalog entitlement, volume, cost, risk, SLA or delegated authority to the Service Manager and appropriate customer approver. Security-sensitive access, data export and production changes must be routed to their dedicated approval process; never fulfil while approval is pending.
+
+
+## Process Flowchart
+
+```mermaid
+flowchart TD
+ A[Catalog request] --> B[Verify identity and eligibility]
+ B --> C[Obtain required approvals]
+ C --> D{In scope and authorized?}
+ D -- No --> E[Reject / route to change or quote]
+ D -- Yes --> F[Assign and fulfill standard task]
+ F --> G[Validate and update records]
+ G --> H[Notify and close]
+```
+
+
+## Embedded Controlled Forms — Applicable to This SOP
+
+Complete and retain the applicable controlled record in the designated system of record. The central FRM library remains the master template register.
+
+## FRM-010 — Daily Operations & Shift Handover
+Date / shift / outgoing / incoming lead:  
+Staffing and coverage:  
+P1/P2 incidents / impact / owner / next update:  
+SLA-at-risk / aged / unassigned tickets:  
+Monitoring alerts / backup exceptions:  
+Changes / maintenance / current status:  
+Pending approvals / supplier dependencies:  
+Customer communications:  
+Next actions / owner / due time:  
+Incoming shift acknowledgement:
+
+
+## Documented Information, Records and Retention
+Retain source request, identity/scope validation, approvals, timestamped execution, verification, customer communication, exception/CAPA and closure evidence. Records must be attributable, retrievable, protected, classified and retained under the approved schedule and contract. State system of record and record owner in the customer service pack. Never store passwords, tokens, private keys or recovery codes in SOPs, forms, Git, tickets, spreadsheets or chat.
+
+## Nonconformity, Exception and Corrective Action (CAPA)
+Record deviation/control failure, requirement, evidence, impact/risk, containment, root cause, corrective action, owner, due date, approver, effectiveness check and closure evidence. Exceptions require authorized approval, expiry and compensating controls. Escalate critical security, privacy, safety or continuity events immediately.
+
+## Competence, Communication and Review
+Personnel require role-appropriate competence, authorization and training. Review at least annually and after material service, contract, technology, legal, security, audit or incident changes. Changes require impact assessment, version history, review, delegated approval, communication and training before effective date. Withdraw obsolete copies.
+
+### Approval and Revision Record
+| Version | Date | Change | Process Owner | Reviewer | Approver | Status |
+|---|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-13 | Initial standalone SOP | Pending | Pending | Pending | Superseded draft |
+| 1.1.0 | 2026-12-13 | ISO-style controls, embedded flow/forms and release controls | ITSM | Pending | Pending | Draft |
+
+## Release Gate
+Effective use requires named owner/reviewer/approver; validated RACI/authority; customer scope, contract and SLA/OLA mapping; approved FRM/system of record; applicable specialist review; accepted pilot evidence; staff training; and recorded effective date. Until then this SOP remains Draft.
