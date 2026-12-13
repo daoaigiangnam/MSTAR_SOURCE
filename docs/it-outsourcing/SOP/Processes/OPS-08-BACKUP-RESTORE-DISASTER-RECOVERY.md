@@ -38,3 +38,9 @@ Backup success by workload; coverage; restore-test pass rate; achieved RPO/RTO; 
 
 ## 8. Exit gate
 Close restore only after data owner validates result and evidence is stored. Close DR exercise only after findings have owners and retest criteria. Any failed critical restore remains an open risk until formally treated.
+
+
+## Related forms and records
+FRM-014 — Backup/Restore Report; DR exercise record and RPO/RTO validation.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
