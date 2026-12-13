@@ -47,8 +47,23 @@ Không đóng ticket khi thiếu xử lý/bằng chứng; không ghi thông tin 
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-010 — Vận hành Hằng ngày và Bàn giao Ca; ticket ITSM và hồ sơ trao đổi có thẩm quyền.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-010 — Vận hành Hằng ngày và Bàn giao Ca
+Ngày / Ca / Trưởng ca bàn giao / nhận:  
+Nhân sự và phạm vi hỗ trợ:  
+Sự cố P1/P2 / Tác động / Người phụ trách / Cập nhật tiếp theo:  
+SLA có nguy cơ / Ticket tồn lâu / Ticket chưa phân công:  
+Cảnh báo monitoring / Ngoại lệ backup:  
+Thay đổi / Bảo trì / Trạng thái hiện tại:  
+Phê duyệt đang chờ / Phụ thuộc nhà cung cấp:  
+Trao đổi với khách hàng:  
+Hành động tiếp theo / Người phụ trách / Hạn:  
+Xác nhận của ca nhận:
 
 ## Đầu vào và điều kiện tiên quyết
 Kênh hỗ trợ được duyệt; ma trận danh tính/thẩm quyền khách hàng/người yêu cầu; danh mục dịch vụ; ma trận ưu tiên; sổ dịch vụ/CI; lịch và quy tắc đồng hồ SLA; nhóm xử lý; tri thức; liên hệ chuyển cấp.
