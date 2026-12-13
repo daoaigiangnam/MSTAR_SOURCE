@@ -39,3 +39,9 @@
 FRM-005 — Customer Handover; contract obligation register; transition action log.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+Contract/SOW award, signed scope, approved transition authorization or material service change requiring Operations ownership.
+
+## Exit gate
+Operations accepts handover only when contract commitments, scope, SLA, assumptions, exclusions, customer contacts, authority, capacity, risks, transition milestones and open actions are documented and acknowledged by the receiving Service Manager.
