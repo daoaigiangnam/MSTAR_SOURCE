@@ -13,14 +13,14 @@ Legend: A = Accountable (exactly one per activity); R = Responsible; C = Consult
 | PRE-05 Contract/SLA | A/R | R | I | C | C | A* | C |
 | ONB-01 Handover | R | A | C | C | C | I | I |
 | ONB-02 Discovery | I | A | C | R | C | A* | C |
-| ONB-03 Access | I | C | I | R | R | A* | I |
+| ONB-03 Access | I | C | I | R | A/R | A* | I |
 | ONB-04 Knowledge/CMDB | I | A | R | R | C | C | C |
 | ONB-05 Go-live | C | A/R | R | R | C | A* | C |
 | OPS-01 Ticket | I | A | R | R | C | I | C |
 | OPS-02 Incident | I | A | R | R | C/A* | C | R |
 | OPS-03 Request | I | A | R | R | C | A* | C |
 | OPS-04 Problem | I | A | R | R | C | C | C |
-| OPS-05 Change | I | R | C/A* | R | C | A* | C |
+| OPS-05 Change | I | C | A | R | C | A* | C |
 | OPS-06 Monitoring | I | A | R | R | C | C | C |
 | OPS-07 Maintenance | I | A | C | R | C | A* | C |
 | OPS-08 Backup/DR | I | A | C | R | C | A* | C |
@@ -33,7 +33,7 @@ Legend: A = Accountable (exactly one per activity); R = Responsible; C = Consult
 | EXT-02 Handover | I | A | R | R | C | A* | C |
 | EXT-03 Closure | R | A | C | R | R | A* | C |
 
-A* means customer or specialist authority is required for that decision. For each customer, replace generic role labels with named authorized roles and validate delegated authority. If one person performs multiple roles, use independent review for high-risk approvals.
+A* means an additional external customer authorization gate (or specialist sign-off explicitly required by contract); it is not a second internal process-accountability assignment. Each row must retain exactly one internal A. For each customer, replace generic role labels with named authorized roles and validate delegated authority. If one person performs multiple roles, use independent review for high-risk approvals.
 
 ## Segregation-of-duties minimum
 - Access requester cannot approve their own privileged access.
