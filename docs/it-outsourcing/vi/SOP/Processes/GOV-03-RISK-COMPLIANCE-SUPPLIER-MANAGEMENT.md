@@ -39,8 +39,49 @@ Rủi ro cao quá hạn; ngoại lệ hết hạn; SLA nhà cung cấp bị lỡ
 Process Owner [Chờ] | Người rà soát [Chờ] | Người phê duyệt [Chờ] | Ngày hiệu lực [Chờ].  
 Điều kiện sử dụng: phê duyệt SOP, cấu hình phạm vi/thẩm quyền/SLA khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự trước vận hành.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-008 — Sổ Rủi ro và Khoảng trống; FRM-024 — Đánh giá Nhà cung cấp và Phụ thuộc Dịch vụ; FRM-030 — Kiểm thử Kiểm soát, Phát hiện và CAPA.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-008 — Sổ Rủi ro và Khoảng trống
+Mã rủi ro / Khách hàng / Dịch vụ / CI:  
+Nguyên nhân:  
+Sự kiện chưa chắc chắn:  
+Tác động:  
+Khả năng xảy ra / Mức rủi ro vốn có:  
+Kiểm soát hiện hữu:  
+Mức rủi ro còn lại:  
+Phương án xử lý: Tránh / Giảm thiểu / Chuyển giao / Chấp nhận  
+Kiểm soát bù trừ:  
+Người phụ trách / Người phê duyệt / Hạn / Ngày hết hạn:  
+Trạng thái / Bằng chứng / Xác minh đóng:
+
+### FRM-024 — Đánh giá Nhà cung cấp và Phụ thuộc Dịch vụ
+Nhà cung cấp / dịch vụ / tham chiếu hợp đồng / chủ sở hữu:  
+Dịch vụ hỗ trợ / CI / địa điểm / quyền truy cập dữ liệu:  
+Giờ hỗ trợ / cam kết phản hồi và khôi phục:  
+Liên hệ chuyển cấp / tham chiếu case / tuyến Major Incident:  
+Đánh giá an toàn thông tin/quyền riêng tư / bên xử lý phụ / vị trí dữ liệu:  
+Phương thức truy cập / danh tính / MFA / logging / ngày hết hạn:  
+Tính liên tục / sao lưu / khôi phục thảm họa:  
+Phụ thuộc SLA và phương pháp đo lường:  
+Hiệu suất / sự cố / rủi ro / phát hiện:  
+Gia hạn / chấm dứt / hỗ trợ kết thúc:  
+Phê duyệt / rủi ro còn lại / ngày rà soát:
+
+### FRM-030 — Kiểm thử Kiểm soát, Phát hiện và CAPA
+Mã kiểm toán/kiểm thử / mã kiểm soát / quy trình / rủi ro:  
+Mục tiêu kiểm thử / kỳ / tổng thể / phương pháp lấy mẫu:  
+Các bước kiểm thử / kết quả kỳ vọng:  
+Tham chiếu bằng chứng / kết quả thực tế: Đạt / Không đạt / Chưa kiểm thử:  
+Phát hiện / mức độ / nguyên nhân gốc / tác động:  
+Cô lập tức thời / kiểm soát bù trừ:  
+Hành động khắc phục / phòng ngừa / chủ sở hữu / hạn:  
+Rủi ro còn lại / chấp nhận đúng thẩm quyền / ngày hết hạn:  
+Quy trình kiểm thử lại / kết quả / người rà soát:  
+Phê duyệt đóng / ngày / bài học kinh nghiệm:
 
 ## Điều kiện kích hoạt và đầu vào
 Rủi ro dịch vụ mới/thay đổi; phát hiện kiểm toán; vấn đề Security/Privacy; onboarding/gia hạn nhà cung cấp; thay đổi hợp đồng/quy định; kiểm soát quá hạn hoặc tới ngày rà soát rủi ro.
