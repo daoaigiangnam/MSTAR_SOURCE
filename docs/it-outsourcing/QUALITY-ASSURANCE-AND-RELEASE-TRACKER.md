@@ -1,0 +1,49 @@
+# Framework Quality & Release Tracker
+
+**Framework:** MSTAR IT Outsourcing Service Management Framework  
+**Branch:** `docs/it-outsourcing-service-management`  
+**Status:** Draft for controlled review — not approved for production  
+**Last updated:** 2026-12-13
+
+## 1. Work progress
+
+| Work package | Scope | Status | Evidence |
+|---|---|---|---|
+| WP-01 Lifecycle baseline | 5 lifecycle phases and 26 process IDs | Complete as document baseline | Master Process Register |
+| WP-02 SOP library | 26 standalone SOPs and phase SOP packs | Complete as first draft; targeted expansion and review ongoing | SOP/Processes |
+| WP-03 Process diagrams | 26 process-level flowcharts | Count verified | SOP/11-PROCESS-LEVEL-FLOWCHARTS.md |
+| WP-04 Forms and records | FRM-001 to FRM-020 | 20 unique form IDs verified | 06-Templates |
+| WP-05 Operating model | B2P/B2C towers and L1-L6 role ladder | Draft complete | SERVICE-LINE-OPERATING-MODEL.md |
+| WP-06 Cross-functional standards | Contract, workforce, security, finance, tooling/evidence, KPI and assurance | Draft documents added and indexed | Governance, 04, 07, 09 folders |
+| WP-07 Release control | Roadmap, 30-item readiness checklist and 15 acceptance scenarios | Draft complete; execution evidence pending | IMPLEMENTATION-CHECKLIST.md and IMPLEMENTATION-ACCEPTANCE-TEST-PLAN.md |
+| WP-08 Quality assurance | Link validation, process consistency, role/approval review, sample testing | In progress | This tracker and review findings |
+
+## 2. Verified structural counts
+
+- 26 standalone SOP files: PRE 5, ONB 5, OPS 9, GOV 4, EXT 3.
+- 26 process-level flowchart sections.
+- 20 unique form identifiers (FRM-001 through FRM-020).
+- 30 release-readiness checklist items.
+- 15 implementation acceptance scenarios.
+
+Counts confirm document presence only. They do not prove operational effectiveness, customer acceptance or management approval.
+
+## 3. Open quality tasks
+
+1. Complete cross-reference validation for every Markdown link in the framework.
+2. Review each of the 26 SOPs against the standard: trigger, scope, RACI, inputs, steps, approvals, controls, exception, SLA/OLA, evidence, KPI and exit gate.
+3. Reconcile RACI accountabilities and delegated approval authority; confirm one internal accountable process owner per process.
+4. Align all FRM references in SOPs with actual fields and template ownership.
+5. Confirm metric formulas, time-zone/calendar rules and exclusions against the customer contract before use.
+6. Execute scenario-based pilot tests and attach evidence.
+7. Obtain process-owner, Security, Finance, Service Delivery and executive approval.
+
+## 4. Release decision criteria
+
+Production release is blocked until critical acceptance tests pass, high risks are treated or formally accepted, named owners/approvers are assigned, customer-specific baselines are approved, operational systems are configured, staff competency is evidenced and management signs the release decision.
+
+## 5. Change log
+
+| Date | Change |
+|---|---|
+| 2026-12-13 | Added cross-functional standards, extended rollout and release checklist, linked all 26 standalone SOPs, expanded six short operational SOPs and standardized SOP navigation. |
