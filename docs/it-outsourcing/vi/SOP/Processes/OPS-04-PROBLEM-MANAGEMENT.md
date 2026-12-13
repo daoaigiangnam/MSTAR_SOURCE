@@ -33,12 +33,12 @@ Hồ sơ sự cố liên kết; dữ liệu event/monitoring; bản đồ dịch
 
 ```mermaid
 flowchart TD
- A[Vấn đề tái diễn / nghiêm<br/>trọng / chưa rõ nguyên nhân] --> B[Đăng ký và liên kết sự cố]
- B --> C[Điều tra bằng chứng và giả<br/>thuyết]
- C --> D[Giải pháp tạm thời / Lỗi đã<br/>biết]
- D --> E[Phê duyệt thay đổi khắc phục]
- E --> F[Triển khai và xác minh hiệu<br/>quả]
- F --> G[Công bố RCA và đóng]
+ A[Vấn đề tái diễn<br/>/ nghiêm trọng<br/>/ chưa rõ<br/>nguyên nhân] --> B[Đăng ký và liên<br/>kết sự cố]
+ B --> C[Điều tra bằng<br/>chứng và giả<br/>thuyết]
+ C --> D[Giải pháp tạm<br/>thời / Lỗi đã<br/>biết]
+ D --> E[Phê duyệt thay<br/>đổi khắc phục]
+ E --> F[Triển khai và<br/>xác minh hiệu<br/>quả]
+ F --> G[Công bố RCA và<br/>đóng]
 ```
 
 ## 4. Quy trình
