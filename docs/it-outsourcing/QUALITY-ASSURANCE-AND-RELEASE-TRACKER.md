@@ -86,3 +86,14 @@ Production release is blocked until critical acceptance tests pass, high risks a
 - Updated the English standalone SOP register and SOP library navigation.
 
 **Verification boundary:** structural standardization and presence of required sections were performed as a document update. A complete semantic audit of every instruction, approval gate, RACI, SLA/OLA, form-field applicability and customer-specific implementation remains open. All English SOPs remain Draft until named ownership, formal review/approval, pilot evidence, training and effective dates are recorded. No merge to `main` and no pull request were created.
+
+
+## 10. Vietnamese–English structural alignment — 2026-12-13
+
+- Reworked the English `START-HERE.md` to follow the Vietnamese navigation model: recommended reading sequence, five lifecycle stages, sequential numbering 1–26, governance references, role-based usage guidance and explicit Draft/not-effective release status.
+- Expanded the English SOP Governance Standard to state the same standalone-SOP requirement, complete embedded FRM requirement, common record metadata, master-form reconciliation, ISO-referenced document-control fields, evidence/acceptance requirements and release prerequisites as the Vietnamese standard.
+- Updated the English controlled SOP template to require common metadata and information-protection instructions in every embedded form.
+- Added the common record metadata and information-protection block to the embedded-form sections of all 26 English process SOPs (PRE 5, ONB 5, OPS 9, GOV 4, EXT 3).
+- Kept the English and Vietnamese process IDs, FRM IDs, lifecycle sequence and Draft/not-effective control status aligned.
+
+**Remaining bilingual QA:** the structural changes above do not constitute a line-by-line translation or semantic equivalence audit. The full text of each English SOP, every Mermaid decision/branch, each FRM field, RACI assignment, SLA/OLA rule, approval authority, cross-reference and governance document must still be compared against its Vietnamese counterpart. Any discrepancy must be corrected in the relevant English file and verified before either edition is approved for operational release. No merge to `main` and no pull request were created.
