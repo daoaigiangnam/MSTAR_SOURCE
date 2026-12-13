@@ -39,3 +39,8 @@ Close only when handover accepted, customer data disposition authorized/evidence
 ---
 **Approval:** Process Owner [Pending] | Reviewer [Pending] | Approver [Pending] | Effective date [Pending].
 **Use condition:** approve this SOP, configure customer-specific scope/authority/SLA, identify the system of record and train affected staff before operational use.
+
+## Related forms and records
+FRM-020 — Service Handover & Closure Certificate; FRM-007 — Access Register; FRM-027 — Data Transfer & Security Exception.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
