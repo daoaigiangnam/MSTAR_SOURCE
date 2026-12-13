@@ -6,19 +6,19 @@
 ```mermaid
 flowchart TD
  A[Khách hàng tiềm năng / Cơ hội] --> B[TRƯỚC KHI CUNG CẤP DỊCH VỤ]
- B --> C{Hợp đồng và phạm vi đã được duyệt?}
+ B --> C{Hợp đồng và phạm vi đã được<br/>duyệt?}
  C -- Không --> B
  C -- Có --> D[Chuyển đổi và Tiếp nhận]
- D --> E{Đã sẵn sàng và khách hàng nghiệm thu?}
- E -- Không --> F[Khắc phục / Ngoại lệ được phê duyệt]
+ D --> E{Đã sẵn sàng và khách hàng<br/>nghiệm thu?}
+ E -- Không --> F[Khắc phục / Ngoại lệ được<br/>phê duyệt]
  F --> D
  E -- Có --> G[Vận hành ổn định]
  G --> H[Quản trị dịch vụ]
  H --> G
  H --> I{Gia hạn, mở rộng hay kết thúc?}
  I -- Gia hạn / Mở rộng --> B
- I -- Kết thúc --> J[Lập kế hoạch kết thúc và bàn giao]
- J --> K[Thu hồi quyền truy cập và đối soát]
+ I -- Kết thúc --> J[Lập kế hoạch kết thúc và<br/>bàn giao]
+ J --> K[Thu hồi quyền truy cập và<br/>đối soát]
  K --> L[Đóng dịch vụ và lưu trữ]
 ```
 
@@ -37,12 +37,12 @@ flowchart LR
 ## Cổng tiếp nhận khách hàng
 ```mermaid
 flowchart TD
- A[Bàn giao từ Kinh doanh] --> B[Khảo sát và thiết lập đường cơ sở]
+ A[Bàn giao từ Kinh doanh] --> B[Khảo sát và thiết lập đường<br/>cơ sở]
  B --> C[Truy cập và tài liệu]
  C --> D[Cấu hình ITSM, SLA và giám sát]
- D --> E[Kiểm thử nhân sự, runbook và chuyển cấp]
+ D --> E[Kiểm thử nhân sự, runbook<br/>và chuyển cấp]
  E --> F{Còn khoảng trống trọng yếu?}
- F -- Có --> G[Khắc phục hoặc xin ngoại lệ được ủy quyền]
+ F -- Có --> G[Khắc phục hoặc xin ngoại lệ<br/>được ủy quyền]
  G --> E
  F -- Không --> H[Phê duyệt nội bộ]
  H --> I[Khách hàng nghiệm thu]
@@ -52,29 +52,29 @@ flowchart TD
 ## Vòng kiểm soát vận hành
 ```mermaid
 flowchart TD
- A[Ticket / Cảnh báo / Yêu cầu] --> B[Xác minh danh tính, thẩm quyền và phạm vi]
- B --> C{Được ủy quyền và nằm trong phạm vi?}
- C -- Không --> D[Từ chối / Làm rõ / Thay đổi thương mại]
+ A[Ticket / Cảnh báo / Yêu cầu] --> B[Xác minh danh tính, thẩm<br/>quyền và phạm vi]
+ B --> C{Được ủy quyền và nằm trong<br/>phạm vi?}
+ C -- Không --> D[Từ chối / Làm rõ / Thay đổi<br/>thương mại]
  C -- Có --> E[Phân loại và xác định ưu tiên]
- E --> F[Phân công chủ sở hữu và đồng hồ SLA]
- F --> G[Chẩn đoán / Thực hiện yêu cầu / Thay đổi]
+ E --> F[Phân công chủ sở hữu và<br/>đồng hồ SLA]
+ F --> G[Chẩn đoán / Thực hiện yêu<br/>cầu / Thay đổi]
  G --> H{Cần phê duyệt hoặc chuyển cấp?}
  H -- Có --> I[Nhận phê duyệt / Chuyển cấp]
  I --> G
  H -- Không --> J[Xác thực kết quả]
- J --> K[Trao đổi và cập nhật bằng chứng]
- K --> L[Đóng / Liên kết vấn đề / Cải tiến]
+ J --> K[Trao đổi và cập nhật bằng<br/>chứng]
+ K --> L[Đóng / Liên kết vấn đề /<br/>Cải tiến]
 ```
 
 ## Vòng quản trị dịch vụ
 ```mermaid
 flowchart TD
  A[Chốt kỳ báo cáo] --> B[Trích xuất hồ sơ nguồn]
- B --> C[Xác thực dữ liệu và quy tắc SLA]
+ B --> C[Xác thực dữ liệu và quy tắc<br/>SLA]
  C --> D[Lập KPI và báo cáo dịch vụ]
  D --> E[Phê duyệt chất lượng]
  E --> F[Rà soát dịch vụ với khách hàng]
- F --> G[Ghi nhận hành động, chủ sở hữu và hạn hoàn thành]
+ F --> G[Ghi nhận hành động, chủ sở<br/>hữu và hạn hoàn thành]
  G --> H[Theo dõi và xác minh hiệu quả]
  H --> A
 ```
@@ -82,17 +82,17 @@ flowchart TD
 ## Kiểm soát kết thúc dịch vụ
 ```mermaid
 flowchart TD
- A[Thông báo chấm dứt] --> B[Xác thực hợp đồng và chỉ định Exit Manager]
- B --> C[Kiểm kê dịch vụ, tài sản, dữ liệu và công việc còn mở]
- C --> D[Phê duyệt kế hoạch kết thúc và chuyển giao]
- D --> E[Chuyển giao tri thức và tài sản]
+ A[Thông báo chấm dứt] --> B[Xác thực hợp đồng và chỉ<br/>định Exit Manager]
+ B --> C[Kiểm kê dịch vụ, tài sản,<br/>dữ liệu và công việc còn mở]
+ C --> D[Phê duyệt kế hoạch kết thúc<br/>và chuyển giao]
+ D --> E[Chuyển giao tri thức và tài<br/>sản]
  E --> F{Bên tiếp nhận chấp thuận?}
  F -- Không --> G[Khắc phục lỗi / Ngoại lệ]
  G --> E
- F -- Có --> H[Chuyển đổi và thu hồi quyền truy cập]
+ F -- Có --> H[Chuyển đổi và thu hồi quyền<br/>truy cập]
  H --> I[Gỡ agent, công cụ và tích hợp]
- I --> J[Đối soát dữ liệu, tài chính và nhà cung cấp]
- J --> K[Khách hàng ký xác nhận đóng dịch vụ]
+ I --> J[Đối soát dữ liệu, tài chính<br/>và nhà cung cấp]
+ J --> K[Khách hàng ký xác nhận đóng<br/>dịch vụ]
  K --> L[Lưu trữ bằng chứng]
 ```
 
