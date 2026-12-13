@@ -1,7 +1,24 @@
 # OPS-08 — Sao lưu, Khôi phục và Khôi phục Thảm họa (DR)
 
-**Mã tài liệu:** MSTAR-ITOS-OPS-08-SOP-001 | **Phiên bản:** 1.1.0 | **Trạng thái:** Dự thảo  
-**Chủ sở hữu:** Backup/DR Owner | **Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI](../06-PROCESS-RACI-MATRIX.md)
+## 0. Kiểm soát tài liệu
+
+| Thuộc tính | Giá trị kiểm soát |
+|---|---|
+| Mã tài liệu | MSTAR-ITOS-OPS-08-SOP-001 |
+| Phiên bản | 1.1.0 |
+| Trạng thái | DỰ THẢO — CHƯA CÓ HIỆU LỰC |
+| Chủ sở hữu tài liệu | Backup/DR Owner | **Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI](../06-PROCESS-RACI-MATRIX.md) |
+| Process Owner | Chưa xác lập tên/chức danh cụ thể — bắt buộc chỉ định trước ban hành |
+| Người soạn | Chờ ghi nhận trong hồ sơ phê duyệt |
+| Người rà soát | Chờ chỉ định và ký xác nhận |
+| Người phê duyệt | Chờ chỉ định theo thẩm quyền MSTAR |
+| Ngày hiệu lực | Chưa có — chỉ xác lập sau phê duyệt |
+| Ngày rà soát tiếp theo | Xác định tại thời điểm phê duyệt; rà soát sớm khi có thay đổi trọng yếu |
+| Phân loại | Theo chính sách phân loại thông tin MSTAR và hợp đồng khách hàng |
+| Phân phối | Nhân sự MSTAR và bên liên quan được cấp quyền theo nhu cầu công việc |
+| Bản gốc có kiểm soát | Kho tài liệu MSTAR được chỉ định; bản Git là bản làm việc cho đến khi ban hành |
+
+**Nguyên tắc:** Không sử dụng SOP này như tài liệu có hiệu lực khi trạng thái chưa chuyển sang “Đã phê duyệt/Có hiệu lực”. Không tự điền SLA, thẩm quyền hoặc thời hạn lưu trữ nếu chưa có nguồn được phê duyệt.
 
 ## 1. Mục đích, phạm vi và điều kiện kích hoạt
 Bảo vệ khả năng khôi phục workload/dữ liệu trong hợp đồng và chứng minh khôi phục theo mục tiêu khách hàng phê duyệt. Kích hoạt: onboarding, job backup thất bại, yêu cầu restore, thay đổi workload trọng yếu, tuyên bố thảm họa hoặc diễn tập định kỳ.
