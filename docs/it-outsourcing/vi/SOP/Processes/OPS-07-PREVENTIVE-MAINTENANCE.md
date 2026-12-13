@@ -33,12 +33,12 @@ CMDB/đường cơ sở tài sản; hướng dẫn nhà sản xuất; lịch s�
 
 ```mermaid
 flowchart TD
- A[Đến hạn kế hoạch bảo trì] --> B[Đánh giá rủi ro, cửa sổ và<br/>quan hệ phụ thuộc]
- B --> C[Nhận phê duyệt khách hàng /<br/>thay đổi]
- C --> D[Kiểm tra trước và sao lưu]
- D --> E[Thực hiện công việc đã duyệt]
- E --> F[Kiểm tra sau và xác thực]
- F --> G[Ghi nhận bằng chứng và công<br/>việc tiếp theo]
+ A[Đến hạn kế<br/>hoạch bảo trì] --> B[Đánh giá rủi<br/>ro, cửa sổ và<br/>quan hệ phụ<br/>thuộc]
+ B --> C[Nhận phê duyệt<br/>khách hàng /<br/>thay đổi]
+ C --> D[Kiểm tra trước<br/>và sao lưu]
+ D --> E[Thực hiện công<br/>việc đã duyệt]
+ E --> F[Kiểm tra sau và<br/>xác thực]
+ F --> G[Ghi nhận bằng<br/>chứng và công<br/>việc tiếp theo]
 ```
 
 ## 4. Quy trình
