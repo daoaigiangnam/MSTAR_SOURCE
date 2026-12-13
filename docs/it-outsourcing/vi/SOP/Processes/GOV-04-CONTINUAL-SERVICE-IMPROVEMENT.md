@@ -5,6 +5,18 @@
 
 **RACI:** Service Manager A; Improvement Owner R; Technical Lead/Process Owner R; Finance C về chi phí/lợi ích; Customer Sponsor A với công việc do khách hàng tài trợ/thay đổi phạm vi.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Cơ hội cải tiến] --> B[Thiết lập đường cơ sở và định lượng lợi ích]
+ B --> C[Đánh giá chi phí, rủi ro và phạm vi]
+ C --> D[Nhận bảo trợ và phê duyệt]
+ D --> E[Triển khai qua thay đổi / dự án]
+ E --> F[Đo lường lợi ích và tác động phụ]
+ F --> G[Cập nhật SOP và đóng]
+```
+
 ## Quy trình
 1. Đăng ký cơ hội từ SLA, sự cố, phản hồi, kiểm toán, tự động hóa, vòng đời, rủi ro hoặc năng lực.
 2. Xác định vấn đề/cơ hội và đường cơ sở.
