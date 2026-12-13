@@ -145,6 +145,8 @@ The operational work instructions are maintained separately from the lifecycle s
 - [Operational Checklists](SOP/08-OPERATIONAL-CHECKLISTS.md)
 - [Lifecycle Flowcharts](SOP/09-LIFECYCLE-FLOWCHARTS.md)
 - [Fillable Forms FRM-001 to FRM-020](06-Templates/FRM-001-020-FILLABLE-FORMS.md)
+- [Extended Forms FRM-021 to FRM-030](06-Templates/FRM-021-030-EXTENDED-FORMS.md)
+- [Forms Catalog FRM-001 to FRM-030](06-Templates/FRM-001-020-TEMPLATE-CATALOG.md)
 
 See [Master Process Register](00-Governance/PROCESS-REGISTER.md), [Operating Policy](00-Governance/IT-OUTSOURCING-POLICY.md), and [Implementation Roadmap](IMPLEMENTATION-ROADMAP.md).
 
