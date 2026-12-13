@@ -46,3 +46,9 @@ Mọi SOP vẫn ở trạng thái Dự thảo cho đến khi chủ sở hữu qu
 - Biểu mẫu FRM áp dụng được chèn toàn văn trong SOP dưới mục **Biểu mẫu áp dụng – bản tích hợp để sao chép**, kèm metadata hồ sơ chung và lưu ý bảo vệ thông tin xác thực.
 - Danh mục 26 lưu đồ và thư mục biểu mẫu FRM riêng vẫn được duy trì để quản trị phiên bản/tra cứu tập trung; đây không phải bước bắt buộc khi nhân viên thực hiện SOP.
 - Khi cập nhật biểu mẫu gốc, Process Owner phải đồng bộ bản tích hợp trong SOP liên quan và kiểm tra chéo mã FRM/phiên bản trước khi phát hành.
+
+
+## Chuẩn hóa kiểm soát tài liệu theo thông lệ ISO
+26 SOP đã được bổ sung bảng kiểm soát tài liệu thống nhất và các điều khoản chung về kiểm soát hồ sơ, sai lệch/CAPA, năng lực/đào tạo, rà soát phiên bản và điều kiện phát hành. Mẫu kiểm soát dùng chung: [Mẫu SOP chuẩn kiểm soát tài liệu](../ISO-SOP-CONTROLLED-TEMPLATE.md).
+
+**Lưu ý trạng thái:** Các SOP hiện vẫn là DỰ THẢO — CHƯA CÓ HIỆU LỰC. Đây là cấu trúc nội bộ tham chiếu ISO 9001:2015, ISO/IEC 20000-1:2018 và ISO/IEC 27001:2022 khi phù hợp; không phải chứng nhận ISO. Trước khi ban hành phải hoàn thiện rà soát ngữ nghĩa từng quy trình, điền Process Owner/người soạn/rà soát/phê duyệt thực tế, xác nhận SLA/thẩm quyền khách hàng, đối soát FRM master, chỉ định kho hồ sơ và đào tạo nhân sự.
