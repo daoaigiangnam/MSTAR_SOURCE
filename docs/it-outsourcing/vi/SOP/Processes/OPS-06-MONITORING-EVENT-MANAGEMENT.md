@@ -1,0 +1,42 @@
+# OPS-06 — Quản lý Giám sát và Sự kiện
+
+**Mã tài liệu:** MSTAR-ITOS-OPS-06-SOP-001 | **Phiên bản:** 1.1.0 | **Trạng thái:** Dự thảo  
+**Chủ sở hữu:** Monitoring Lead | **Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI](../06-PROCESS-RACI-MATRIX.md)
+
+## 1. Mục đích, phạm vi và điều kiện kích hoạt
+Phát hiện/xác định sự kiện dịch vụ sớm, định tuyến sự kiện có thể hành động tới đúng chủ sở hữu và duy trì telemetry đáng tin cậy. Chỉ áp dụng cho tài sản/dịch vụ khách hàng được đưa rõ vào phạm vi monitoring đã duyệt. Kích hoạt: onboarding, CI mới, cảnh báo, thay đổi ngưỡng, lỗi monitoring hoặc thay đổi dịch vụ.
+
+## 2. Vai trò và thẩm quyền
+Monitoring Lead chịu trách nhiệm về phạm vi và chất lượng sự kiện; NOC/Engineer vận hành và phân loại; Service Desk tạo/cập nhật Incident; Technical Lead sở hữu khắc phục; Service Manager sở hữu tác động khách hàng/SLA; Security sở hữu ứng phó sự kiện an toàn thông tin; chủ hệ thống khách hàng phê duyệt phạm vi và thay đổi trọng yếu. Có quyền monitoring không đồng nghĩa có quyền sửa hệ thống được giám sát.
+
+## 3. Đầu vào
+Phạm vi monitoring và bản đồ dịch vụ đã duyệt; chủ sở hữu/mức trọng yếu CI; thông tin xác thực/agent/API được duyệt; phê duyệt mạng/Security; lịch bảo trì; ngưỡng/runbook; ma trận định tuyến/on-call; SLA và mô hình mức độ sự kiện.
+
+## 4. Quy trình
+1. Đăng ký từng CI/dịch vụ được giám sát, chủ sở hữu, môi trường, địa điểm, mức trọng yếu nghiệp vụ, phân loại dữ liệu và tower hỗ trợ.
+2. Xác nhận ủy quyền bằng văn bản, phương pháp, port/protocol được phép, quyền tài khoản, tần suất thu thập và đích dữ liệu.
+3. Cấu hình thông tin xác thực an toàn, TLS khi hỗ trợ, phân tách tenant, đặc quyền tối thiểu, sức khỏe collector và xoay vòng bí mật.
+4. Xác định metric/event, ngưỡng, mức độ, thời lượng, loại trùng, tương quan, suppression, cửa sổ bảo trì và tuyến thông báo.
+5. Kiểm thử tạo event, gửi cảnh báo, xác nhận, tạo ticket, chuyển cấp và event phục hồi/clear; lưu bằng chứng.
+6. Phân loại từng event: xác thực nguồn/thời điểm, CI ảnh hưởng, phụ thuộc, cửa sổ bảo trì, trùng/flapping và tác động nghiệp vụ.
+7. Với tác động cần hành động, tạo/liên kết Incident, đặt ưu tiên theo ma trận khách hàng, gán nhóm xử lý và lưu tham chiếu event.
+8. Với dấu hiệu Security/nghi ngờ xâm phạm/lộ dữ liệu, kích hoạt ứng phó sự cố Security ngay; không xử lý như cảnh báo hạ tầng thông thường.
+9. Theo dõi xác nhận/hành động; chuyển cấp nếu không xác nhận, event trọng yếu không có chủ sở hữu, collector lỗi hoặc có nguy cơ SLA.
+10. Chỉ đóng event khi điều kiện hết hoặc có phương án xử lý được duyệt; liên kết Incident/Change/Problem và ghi nguyên nhân/false positive.
+11. Rà soát cảnh báo nhiễu, tài sản trọng yếu chưa giám sát, thông tin xác thực cũ, năng lực collector và khoảng trống ít nhất hằng tháng.
+12. Thay đổi ngưỡng/định tuyến/suppression/phạm vi monitoring theo Change; mỗi suppression phải có chủ sở hữu, lý do, bắt đầu, hết hạn và phát hiện bù trừ.
+
+## 5. Kiểm soát và ngoại lệ
+Không giám sát ngoài phạm vi duyệt. Không nhúng bí mật vào payload cảnh báo. Suppression phải tự hết hạn hoặc được rà soát. Collector outage tự nó là một event. CI trọng yếu không có monitoring phải có chấp nhận rủi ro và phương pháp phát hiện thay thế. Ngoại lệ monitoring do khách hàng yêu cầu phải được ghi nhận cùng chủ sở hữu/tác động.
+
+## 6. Bằng chứng và hồ sơ
+Ma trận phạm vi monitoring; bản đồ CI-dịch vụ; ủy quyền; đường cơ sở cấu hình; kiểm thử cảnh báo; lịch sử event; sổ suppression; Incident liên kết; sức khỏe collector; rà soát phạm vi hằng tháng; Change được duyệt.
+
+## 7. Chỉ số và rà soát
+Tỷ lệ bao phủ CI trọng yếu; thời gian xác nhận cảnh báo; tỷ lệ cảnh báo có thể hành động; false positive/flapping; thời gian không được giám sát; tính sẵn sàng collector; chuyển cấp bị bỏ lỡ/trễ. Mục tiêu và đồng hồ theo từng khách hàng. Rà soát ngoại lệ hằng ngày và phạm vi/nhiễu hằng tháng.
+
+## 8. Cổng kết thúc
+Chỉ đóng event khi điều kiện hết hoặc phương án xử lý được duyệt, Incident/Change liên quan được liên kết, chủ sở hữu và trao đổi khách hàng được ghi nhận, khoảng trống monitoring có hành động chịu trách nhiệm.
+
+## Biểu mẫu và hồ sơ liên quan
+FRM-025 — Ma trận Phạm vi Giám sát và Cảnh báo; lịch sử event monitoring và hồ sơ Incident liên kết.
