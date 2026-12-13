@@ -14,6 +14,19 @@ Yêu cầu truy cập đã duyệt, người dùng định danh, hệ thống/va
 ## Luồng
 Yêu cầu → xác minh người bảo trợ/phạm vi → phê duyệt → cấp quyền → kiểm thử/ghi log → rà soát → thu hồi.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Yêu cầu truy cập] --> B[Xác minh danh tính, người bảo trợ và mục đích]
+ B --> C{Đã đủ phê duyệt?}
+ C -- Không --> D[Từ chối / Yêu cầu làm rõ]
+ C -- Có --> E[Cấp quyền định danh theo nguyên tắc đặc quyền tối thiểu]
+ E --> F[Kiểm thử MFA, logging và Vault]
+ F --> G[Đăng ký ngày hết hạn và lịch rà soát]
+ G --> H[Rà soát định kỳ / Thu hồi]
+```
+
 ## Quy trình
 1. Yêu cầu quyền theo từng người được định danh; cấm tài khoản dùng chung trừ khi không thể tránh, được phê duyệt rõ và có khả năng truy vết từng cá nhân qua PAM.
 2. Xác thực danh tính, trạng thái làm việc/phân công, người bảo trợ khách hàng, hệ thống, vai trò, mục đích, đặc quyền và ngày hết hạn.
