@@ -49,8 +49,37 @@ Bằng chứng: FRM-005/009, hồ sơ kiểm thử, phê duyệt, ngoại lệ r
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-009 — Sẵn sàng Go-live; FRM-005 — Bàn giao Khách hàng; hồ sơ kiểm thử và phê duyệt.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-005 — Bàn giao từ Kinh doanh sang Vận hành
+Phiên bản hợp đồng / đề xuất:  
+Phạm vi / SLA / Danh mục dịch vụ:  
+Cam kết / Ngoại lệ / Giả định:  
+Mốc chuyển đổi / Sản phẩm bàn giao:  
+Liên hệ khách hàng / Thẩm quyền / Chuyển cấp:  
+Địa điểm / Hệ thống / Nhà cung cấp / Phụ thuộc:  
+Nhân sự / Phạm vi hỗ trợ / Năng lực:  
+Rủi ro đã biết / Cam kết khắc phục:  
+Câu hỏi còn mở / Người phụ trách / Hạn:  
+Ngày họp bàn giao / Người tham dự:  
+Quyết định Service Manager: Chấp nhận / Từ chối / Có điều kiện  
+Bằng chứng nghiệm thu / Người phê duyệt:
+
+### FRM-009 — Sẵn sàng Go-live
+Hạng mục sẵn sàng / Yêu cầu:  
+Tham chiếu bằng chứng:  
+Người phụ trách / Người rà soát:  
+Trạng thái: Đạt / Không đạt / Có điều kiện / Không áp dụng  
+Điểm chặn? / Rủi ro / Tác động:  
+Khắc phục / Người phụ trách / Hạn:  
+Người duyệt ngoại lệ / Ngày hết hạn / Kiểm soát bù trừ:  
+Quyết định sẵn sàng nội bộ:  
+Khách hàng nghiệm thu / Người ký được ủy quyền:  
+Ngày kích hoạt / Quyết định kết thúc hypercare:
 
 ## Cổng kết thúc onboarding
 Không chuyển quyền sở hữu sang vận hành ổn định nếu chưa có: bàn giao được chấp nhận; ủy quyền khách hàng; đường cơ sở CI/phụ thuộc tối thiểu; truy cập an toàn hoạt động; kiểm thử Service Desk/SLA/monitoring; runbook và tuyến nhà cung cấp; nhân sự bao phủ; chấp nhận rủi ro; phê duyệt Go-live nội bộ và khách hàng.
