@@ -36,3 +36,7 @@ Change closes only after implementation or rollback result is validated, custome
 
 ## Inputs and prerequisites
 Change request and business justification; affected services/CIs; risk/security/privacy/dependency assessment; implementation and test plan; rollback trigger/steps; customer/CAB approvals; maintenance window; communication and supplier availability.
+
+
+## Escalation and exception handling
+Escalate failed implementation, rollback trigger, unplanned outage, security/privacy impact, conflicting freeze window, missing customer approval, high residual risk or supplier dependency to Change Manager, Incident Manager, Security and customer authority as applicable. Emergency classification is restricted to urgent protection/restoration and requires retrospective review.
