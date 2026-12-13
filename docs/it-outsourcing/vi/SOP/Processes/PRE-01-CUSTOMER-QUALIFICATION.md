@@ -37,13 +37,13 @@ Cơ hội/RFP; hồ sơ khách hàng; mục tiêu kinh doanh; phạm vi/địa �
 ## Quy trình
 ```mermaid
 flowchart TD
- A[Lead / RFP / Gia hạn] --> B[Đăng ký cơ hội và người phụ trách]
- B --> C[Khảo sát và lập bản đồ bên liên quan]
- C --> D[Rà soát năng lực, nguồn lực và rủi ro]
- D --> E{Khả thi và có hiệu quả thương mại?}
- E -- Không --> F[Từ chối hoặc ghi nhận điều kiện]
- E -- Có --> G[Phê duyệt theo đuổi và khảo sát]
- F --> H[Ghi nhận quyết định và thông báo]
+ A[Lead / RFP / Gia hạn] --> B[Đăng ký cơ hội và người phụ<br/>trách]
+ B --> C[Khảo sát và lập bản đồ bên<br/>liên quan]
+ C --> D[Rà soát năng lực, nguồn lực<br/>và rủi ro]
+ D --> E{Khả thi và có hiệu quả<br/>thương mại?}
+ E -- Không --> F[Từ chối hoặc ghi nhận điều<br/>kiện]
+ E -- Có --> G[Phê duyệt theo đuổi và khảo<br/>sát]
+ F --> H[Ghi nhận quyết định và<br/>thông báo]
  G --> H
 ```
 
