@@ -72,9 +72,9 @@ Operations accepts handover only when contract commitments, scope, SLA, assumpti
 
 ```mermaid
 flowchart TD
- A[Contract award / transition authorization] --> B[Assemble commitments and evidence]
+ A[Contract award / transition<br/>authorization] --> B[Assemble commitments and<br/>evidence]
  B --> C[Handover meeting]
- C --> D[Review gaps, risks and capacity]
+ C --> D[Review gaps, risks and<br/>capacity]
  D --> E{Operations accepts?}
  E -- No --> F[Resolve gaps and resubmit]
  F --> C
