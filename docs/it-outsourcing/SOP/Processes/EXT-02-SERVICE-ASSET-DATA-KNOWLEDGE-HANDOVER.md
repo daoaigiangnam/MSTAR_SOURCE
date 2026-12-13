@@ -38,3 +38,7 @@ Handover is complete only when the receiver confirms receipt, integrity and usab
 
 ## Inputs and prerequisites
 Approved exit plan; source and receiving owners; transfer inventory; data classification and permission; contract/retention restrictions; CMDB and asset baseline; runbooks/knowledge; open work and risk; approved transfer channel and acceptance criteria.
+
+
+## Escalation and exception handling
+Escalate incomplete inventory, failed integrity check, missing ownership, prohibited transfer, unapproved destination, secret exposure, receiver rejection or unresolved critical runbook gap to Exit Manager, Security/Privacy and customer owner. Pause affected transfer until a safe, authorized method is agreed.
