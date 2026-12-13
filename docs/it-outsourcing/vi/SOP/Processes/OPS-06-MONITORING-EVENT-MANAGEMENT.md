@@ -33,13 +33,13 @@ Phạm vi monitoring và bản đồ dịch vụ đã duyệt; chủ sở hữu/
 
 ```mermaid
 flowchart TD
- A[Xác định phạm vi và chỉ số] --> B[Cấu hình thu thập an toàn và ngưỡng]
- B --> C[Kiểm thử cảnh báo và định tuyến]
- C --> D[Phát hiện và tương quan sự kiện]
+ A[Xác định phạm vi và chỉ số] --> B[Cấu hình thu thập an toàn<br/>và ngưỡng]
+ B --> C[Kiểm thử cảnh báo và định<br/>tuyến]
+ C --> D[Phát hiện và tương quan sự<br/>kiện]
  D --> E{Có tác động cần xử lý?}
- E -- Không --> F[Tinh chỉnh / Tạm bỏ qua có thời hạn]
+ E -- Không --> F[Tinh chỉnh / Tạm bỏ qua có<br/>thời hạn]
  E -- Có --> G[Tạo sự cố và phân công]
- G --> H[Theo dõi xác nhận tiếp nhận và xử lý]
+ G --> H[Theo dõi xác nhận tiếp nhận<br/>và xử lý]
 ```
 
 ## 4. Quy trình
