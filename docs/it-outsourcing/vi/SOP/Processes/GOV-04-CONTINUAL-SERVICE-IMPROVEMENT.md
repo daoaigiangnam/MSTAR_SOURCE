@@ -55,3 +55,20 @@ Process Owner [Chờ] | Người rà soát [Chờ] | Người phê duyệt [Ch�
 
 ## Biểu mẫu và hồ sơ liên quan
 FRM-018 — Sổ đăng ký Cải tiến Liên tục; bằng chứng xác thực lợi ích và đóng.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-018 — Sổ đăng ký Cải tiến Liên tục
+Mã cải tiến / Nguồn:  
+Vấn đề/cơ hội / Đường cơ sở:  
+Kết quả mục tiêu / Lợi ích đo lường được:  
+Chi phí / Công sức / Rủi ro / Phụ thuộc:  
+BAU hay dự án/thay đổi tính phí:  
+Nhà bảo trợ / Người phụ trách / Người phê duyệt:  
+Mốc thực hiện / Tham chiếu triển khai:  
+Bằng chứng trước/sau / Xác thực lợi ích:  
+Khách hàng nghiệm thu / Cập nhật SOP hoặc đào tạo:  
+Đóng / Bài học kinh nghiệm:
