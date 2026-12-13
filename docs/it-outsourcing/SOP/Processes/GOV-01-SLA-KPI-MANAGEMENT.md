@@ -33,3 +33,7 @@ A reporting cycle is complete only when the metric definitions and contractual s
 
 ## Inputs and prerequisites
 Executed contract/SLA schedule; approved metric dictionary and version; service calendar/timezone; ITSM/monitoring source data; priority and clock events; pause/exclusion rules; reporting cut-off; process-owner certification.
+
+
+## Escalation and exception handling
+Escalate suspected metric manipulation, missing or unreliable source data, disputed clock rules, unauthorized exclusions, repeated SLA breach, report delay or potential service credit to Service Manager, data owner, Account/Finance and customer governance. Do not certify a metric that cannot be reproduced; disclose the limitation and use a controlled restatement.
