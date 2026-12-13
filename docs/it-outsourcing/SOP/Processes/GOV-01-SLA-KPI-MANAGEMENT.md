@@ -29,3 +29,7 @@ All completed records must be retained in the designated system of record with t
 
 ## Exit gate
 A reporting cycle is complete only when the metric definitions and contractual source clauses are confirmed, raw source data is preserved, calculations and exclusions are validated, the scorecard is independently reviewed where feasible, breaches/actions are assigned, disputes are logged and the approved report version is retained.
+
+
+## Inputs and prerequisites
+Executed contract/SLA schedule; approved metric dictionary and version; service calendar/timezone; ITSM/monitoring source data; priority and clock events; pause/exclusion rules; reporting cut-off; process-owner certification.
