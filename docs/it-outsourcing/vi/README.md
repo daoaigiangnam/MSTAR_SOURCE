@@ -1,3 +1,7 @@
+> **ĐIỂM TRUY CẬP DUY NHẤT:** [Mở trang tổng hợp toàn bộ tài liệu — có thứ tự đọc và liên kết trực tiếp đến 26 SOP, biểu mẫu, tiêu chuẩn và checklist](START-HERE.md). Nên lưu trang này làm bookmark để sử dụng hằng ngày.
+
+---
+
 # Khung Quản lý Dịch vụ Thuê ngoài CNTT — MSTAR
 
 **Mã khung:** MSTAR-ITOS-FWK-001 | **Phiên bản:** 1.0.0 | **Trạng thái:** Dự thảo để rà soát nội bộ  
