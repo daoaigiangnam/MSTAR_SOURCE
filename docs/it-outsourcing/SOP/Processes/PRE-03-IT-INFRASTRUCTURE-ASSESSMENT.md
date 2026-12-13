@@ -68,3 +68,5 @@ Asset verification coverage; critical dependency coverage; high-risk findings wi
 FRM-003 — Infrastructure Assessment; FRM-008 — Risk & Gap Register.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+## Exit gate
+Assessment closes when findings are fact-checked with the customer, evidence and limitations are recorded, critical risks have owners/treatment, and the baseline report is delivered and acknowledged.
