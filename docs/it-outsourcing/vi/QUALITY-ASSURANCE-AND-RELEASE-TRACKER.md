@@ -24,6 +24,9 @@
 - 30 mã biểu mẫu FRM-001 đến FRM-030.
 - 30 mục checklist sẵn sàng phát hành.
 - 15 kịch bản kiểm thử nghiệm thu.
+- 26/26 lưu đồ cấp quy trình đã có phiên bản tiếng Việt; 26 sơ đồ Mermaid đã dịch nhãn, nhánh quyết định và nội dung nút.
+- 5 lưu đồ vòng đời lớn đã được Việt hóa, giữ nguyên logic và cấu trúc Mermaid.
+- 110/110 tài liệu nguồn có bản tiếng Việt tương ứng theo cấu trúc thư mục.
 
 Số lượng xác nhận sự hiện diện tài liệu, không chứng minh hiệu quả vận hành, khách hàng nghiệm thu hoặc Ban quản lý phê duyệt.
 
@@ -64,6 +67,6 @@ Production release bị chặn cho đến khi critical acceptance tests đạt, 
 
 ## 8. Phân loại phát hành hiện tại
 **Baseline tài liệu:** hoàn thành về cấu trúc để rà soát quản lý có kiểm soát.  
-**Bản tiếng Việt:** đã tạo bản dịch và lưu riêng trong thư mục vi; cần đối chiếu nội dung/link và rà soát thuật ngữ lần cuối trước khi công bố.  
+**Bản tiếng Việt:** 110/110 file nguồn đã có bản tương ứng trong thư mục vi; 26/26 sơ đồ quy trình và 5 sơ đồ vòng đời đã được Việt hóa. Cần rà soát ngôn ngữ/thuật ngữ bởi Process Owner trước khi phê duyệt chính thức.  
 **Pilot vận hành:** chưa thực hiện; phải đính kèm kết quả sau khi chọn khách hàng/dịch vụ.  
 **Production release:** bị chặn cho đến khi phân công người thật, ánh xạ hợp đồng/SLA/thẩm quyền, cấu hình công cụ, có bằng chứng năng lực, Security/Privacy/Finance/Legal review, pilot acceptance và phê duyệt điều hành.
