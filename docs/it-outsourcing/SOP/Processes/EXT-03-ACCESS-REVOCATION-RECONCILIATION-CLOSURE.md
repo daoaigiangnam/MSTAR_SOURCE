@@ -1,5 +1,23 @@
 # EXT-03 — Access Revocation, Reconciliation & Closure
 
+## 0. Document Control
+
+| Field | Controlled value |
+|---|---|
+| Document ID | MSTAR-ITOS-EXT-03-SOP-001 |
+| Version | 1.1.0 |
+| Status | DRAFT — NOT EFFECTIVE |
+| Document owner | IT Service Management |
+| Process owner | As assigned in approved Process RACI / customer service pack |
+| Reviewer / Approver | Pending formal assignment / delegated approval |
+| Effective date | Pending approval |
+| Review cycle | At least annually and after material change |
+| Classification | Internal — apply stricter customer classification |
+| Controlled master | MSTAR_SOURCE repository, approved release |
+
+> Controlled draft only; not effective until ownership, review, approval, customer-specific scope/authority/SLA, training and effective date are completed.
+
+
 **Document ID:** MSTAR-ITOS-EXT-03-SOP-001  
 **Version:** 1.0.0 | **Status:** Draft for controlled review  
 **Framework:** [SOP Governance Standard](../00-SOP-GOVERNANCE-STANDARD.md) | [Process-Level RACI](../06-PROCESS-RACI-MATRIX.md)
@@ -54,3 +72,75 @@ Close only after provider and supplier access are revoked and independently veri
 
 ## Inputs and prerequisites
 Approved cutover and exit plan; full identity/privilege/service-account/API/key/VPN/agent inventory; data disposition instruction; asset/license/finance register; open ticket/risk/supplier list; receiving owner; contract and retention obligations.
+
+
+## Embedded Controlled Forms — Applicable to This SOP
+
+Complete and retain the applicable controlled record in the designated system of record. The central FRM library remains the master template register.
+
+## FRM-020 — Service Closure Certificate
+Customer / service / contract ID:  
+Service end date / receiving organization:  
+Handover acceptance reference:  
+Assets and licenses reconciled:  
+Data disposition and evidence:  
+Provider access revoked and verified:  
+Agents / tunnels / remote tools / integrations removed:  
+Open work and residual obligations transferred:  
+Supplier / finance reconciliation:  
+Security / Service Manager / Account approvals:  
+Customer authorized sign-off / date:  
+Post-exit owner / follow-up due date:  
+Final status: Closed / Closed with approved residual obligations.
+# FRM-021 to FRM-030 — Extended Control Forms
+
+**Document ID:** MSTAR-ITOS-FRM-EXT-001 | **Version:** 1.0.0 | **Status:** Draft templates  
+**Use:** These supplements extend FRM-001 to FRM-020. Store completed records in the designated system of record, not in source control. Never enter passwords, tokens, private keys or recovery codes.
+
+---
+
+## FRM-007 — Access Register (metadata only)
+Access request ID / customer:  
+Named user / organization identity:  
+System / environment / role / privilege:  
+Purpose / sponsor / customer approver:  
+MFA / source restriction / PAM required:  
+Vault reference (never secret value):  
+Provisioned by / date:  
+Expiry / recertification date:  
+Last review / reviewer:  
+Revocation date / method / evidence:
+
+---
+
+## FRM-027 — Data Transfer & Security Exception
+Customer / data owner / request ID / purpose:  
+Data classification / categories / data subjects if applicable:  
+Dataset / volume / source / destination / recipient:  
+Legal/contractual basis and authorization reference:  
+Transfer method / encryption / access controls:  
+Minimization / masking / integrity validation:  
+Retention / deletion date / legal hold check:  
+Third-party/subprocessor / location:  
+Risk / compensating controls / exception expiry:  
+Security/Privacy approval / customer approval:  
+Transfer evidence / receipt / deletion confirmation:
+
+
+## Documented Information, Records and Retention
+Retain source request, identity/scope validation, approvals, timestamped execution, verification, customer communication, exception/CAPA and closure evidence. Records must be attributable, retrievable, protected, classified and retained under the approved schedule and contract. State system of record and record owner in the customer service pack. Never store passwords, tokens, private keys or recovery codes in SOPs, forms, Git, tickets, spreadsheets or chat.
+
+## Nonconformity, Exception and Corrective Action (CAPA)
+Record deviation/control failure, requirement, evidence, impact/risk, containment, root cause, corrective action, owner, due date, approver, effectiveness check and closure evidence. Exceptions require authorized approval, expiry and compensating controls. Escalate critical security, privacy, safety or continuity events immediately.
+
+## Competence, Communication and Review
+Personnel require role-appropriate competence, authorization and training. Review at least annually and after material service, contract, technology, legal, security, audit or incident changes. Changes require impact assessment, version history, review, delegated approval, communication and training before effective date. Withdraw obsolete copies.
+
+### Approval and Revision Record
+| Version | Date | Change | Process Owner | Reviewer | Approver | Status |
+|---|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-13 | Initial standalone SOP | Pending | Pending | Pending | Superseded draft |
+| 1.1.0 | 2026-12-13 | ISO-style controls, embedded flow/forms and release controls | ITSM | Pending | Pending | Draft |
+
+## Release Gate
+Effective use requires named owner/reviewer/approver; validated RACI/authority; customer scope, contract and SLA/OLA mapping; approved FRM/system of record; applicable specialist review; accepted pilot evidence; staff training; and recorded effective date. Until then this SOP remains Draft.
