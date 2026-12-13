@@ -64,3 +64,19 @@ All process documents in this initial baseline are drafts until reviewed and app
 | All 26 processes | [Process-Level RACI](../SOP/06-PROCESS-RACI-MATRIX.md) |
 
 Use the SOP Library index for the mandatory governance standard, lifecycle flowcharts, SLA/OLA template and operational checklists. The customer-specific contract and authorization matrix override generic examples where legally and contractually approved.
+
+
+## Cross-functional control dependencies
+
+| Control domain | Governing standard | Lifecycle processes primarily affected |
+|---|---|---|
+| Contract and SOW obligations | [Contract & SOW Management](CONTRACT-AND-SOW-MANAGEMENT.md) | PRE-02, PRE-04, PRE-05, ONB-01, ONB-05, GOV-01, GOV-02, EXT-01 |
+| Security, privacy and access | [Security & Privacy Controls](SECURITY-PRIVACY-AND-COMPLIANCE-CONTROLS.md) | PRE-03, ONB-03, OPS-05, OPS-08, OPS-09, GOV-03, EXT-02, EXT-03 |
+| System of record and evidence | [ITSM Tooling & Evidence](ITSM-TOOLING-AND-EVIDENCE-STANDARD.md) | All 26 processes |
+| Workforce and competency | [Workforce Competency & Coverage](../09-Training-Audit/WORKFORCE-COMPETENCY-AND-COVERAGE.md) | PRE-04, ONB-01, ONB-05, OPS-01 to OPS-09, GOV-02, EXT-02 |
+| Service financial control | [Service Financial Management](../04-Governance/SERVICE-FINANCIAL-MANAGEMENT.md) | PRE-04, PRE-05, GOV-01, GOV-02, GOV-03, EXT-01 |
+| KPI calculation and validation | [KPI Metric Dictionary](../07-KPI-Reporting/KPI-METRIC-DICTIONARY-AND-CALCULATION.md) | OPS-01 to OPS-09, GOV-01, GOV-02, GOV-04 |
+| Assurance and audit | [Service Assurance Plan](../04-Governance/SERVICE-ASSURANCE-AND-CONTROL-TEST-PLAN.md) | All 26 processes |
+| Pilot and acceptance | [Implementation Acceptance Test Plan](../IMPLEMENTATION-ACCEPTANCE-TEST-PLAN.md) | PRE/ONB/OPS/GOV/EXT lifecycle gates |
+
+Cross-functional standards define minimum controls. Process SOPs define execution. Customer-specific signed terms and approved authority matrices define applicable targets and approvals.
