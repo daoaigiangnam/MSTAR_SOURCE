@@ -24,3 +24,7 @@ A new or changed service risk, audit finding, security/privacy concern, supplier
 
 ## Exit gate
 Close a risk only when treatment effectiveness is evidenced or an authorized, time-bound residual-risk acceptance is recorded. Close supplier review only when obligations, performance, access, continuity and open findings have owners and next review dates.
+
+
+## Inputs and prerequisites
+Service/contract baseline; risk, incident, change and audit records; legal/security/privacy obligations; supplier contracts and contacts; access/data exposure; service dependencies; prior findings; risk criteria and delegation of authority.
