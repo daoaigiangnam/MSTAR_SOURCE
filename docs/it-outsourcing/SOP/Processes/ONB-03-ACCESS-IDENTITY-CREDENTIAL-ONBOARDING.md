@@ -45,3 +45,7 @@ A named workforce member or supplier requires customer access, role change, priv
 
 ## Exit gate
 Access onboarding is complete when identity and sponsor are verified, customer/system and Security approvals are recorded, least-privilege access is provisioned and tested, expiry/review is scheduled, and vault metadata is registered without storing secret values.
+
+
+## Escalation and exception handling
+Escalate missing/contradictory approval, identity mismatch, privileged access, shared-account dependency, MFA/logging failure, urgent access outside normal path or suspected credential exposure to Security and the customer system owner. Deny or hold access until authority is established; emergency access follows break-glass controls.
