@@ -12,6 +12,19 @@ Monitoring Lead chịu trách nhiệm về phạm vi và chất lượng sự ki
 ## 3. Đầu vào
 Phạm vi monitoring và bản đồ dịch vụ đã duyệt; chủ sở hữu/mức trọng yếu CI; thông tin xác thực/agent/API được duyệt; phê duyệt mạng/Security; lịch bảo trì; ngưỡng/runbook; ma trận định tuyến/on-call; SLA và mô hình mức độ sự kiện.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Xác định phạm vi và chỉ số] --> B[Cấu hình thu thập an toàn và ngưỡng]
+ B --> C[Kiểm thử cảnh báo và định tuyến]
+ C --> D[Phát hiện và tương quan sự kiện]
+ D --> E{Có tác động cần xử lý?}
+ E -- Không --> F[Tinh chỉnh / Tạm bỏ qua có thời hạn]
+ E -- Có --> G[Tạo sự cố và phân công]
+ G --> H[Theo dõi xác nhận tiếp nhận và xử lý]
+```
+
 ## 4. Quy trình
 1. Đăng ký từng CI/dịch vụ được giám sát, chủ sở hữu, môi trường, địa điểm, mức trọng yếu nghiệp vụ, phân loại dữ liệu và tower hỗ trợ.
 2. Xác nhận ủy quyền bằng văn bản, phương pháp, port/protocol được phép, quyền tài khoản, tần suất thu thập và đích dữ liệu.
