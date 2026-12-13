@@ -32,3 +32,7 @@ A planned production modification, release, configuration change, maintenance re
 
 ## Exit gate
 Change closes only after implementation or rollback result is validated, customer communication is complete, CMDB/runbook is updated, incidents are linked, and required post-implementation review and emergency retrospective approval are recorded.
+
+
+## Inputs and prerequisites
+Change request and business justification; affected services/CIs; risk/security/privacy/dependency assessment; implementation and test plan; rollback trigger/steps; customer/CAB approvals; maintenance window; communication and supplier availability.
