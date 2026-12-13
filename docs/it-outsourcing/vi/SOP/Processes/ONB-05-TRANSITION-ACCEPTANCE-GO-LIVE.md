@@ -1,0 +1,56 @@
+# ONB-05 — Nghiệm thu Chuyển đổi và Go-live
+
+**Mã tài liệu:** MSTAR-ITOS-ONB-05-SOP-001 | **Phiên bản:** 1.0.0 | **Trạng thái:** Dự thảo  
+**Chủ sở hữu:** Theo RACI quy trình và Service Pack khách hàng.  
+**Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI cấp quy trình](../06-PROCESS-RACI-MATRIX.md)
+
+**Mục đích/điều kiện kích hoạt:** chỉ cho phép bắt đầu dịch vụ ổn định khi có bằng chứng sẵn sàng vận hành.
+
+**RACI:** Service Manager A/R về khuyến nghị sẵn sàng; Service Director A về ngoại lệ nội bộ; Customer Service Owner A về nghiệm thu khách hàng; Technical Lead, Security, Service Desk Lead R/C.
+
+## Đầu vào
+Phạm vi/hợp đồng đã ký, bàn giao, CMDB, sổ truy cập, runbook, sổ rủi ro, cấu hình SLA, monitoring, kế hoạch nhân sự và liên hệ nhà cung cấp.
+
+## Luồng
+```mermaid
+flowchart TD
+ A[Kế hoạch chuyển đổi] --> B[Thu thập bằng chứng sẵn sàng]
+ B --> C[Kiểm thử vận hành và an toàn thông tin]
+ C --> D{Còn điểm chặn trọng yếu?}
+ D -- Có --> E[Khắc phục / Hoãn Go-live]
+ E --> B
+ D -- Không --> F[Phê duyệt sẵn sàng nội bộ]
+ F --> G[Khách hàng nghiệm thu]
+ G --> H{Cả hai bên đã duyệt?}
+ H -- Không --> E
+ H -- Có --> I[Kích hoạt dịch vụ và hypercare]
+ I --> J[Rà soát kết thúc hypercare]
+```
+
+## Quy trình
+1. Xây dựng kế hoạch chuyển đổi với mốc, người phụ trách, phụ thuộc, truyền thông và phương án rollback/hoãn.
+2. Xác minh hợp đồng/phạm vi/SLA có hiệu lực hoặc có ủy quyền rõ; giờ dịch vụ/lịch và ma trận thẩm quyền đã công bố.
+3. Kiểm thử tiếp nhận ticket, định tuyến, mức ưu tiên, đồng hồ SLA, chuyển cấp, thông báo khách hàng và trích xuất báo cáo.
+4. Xác minh CI/phụ thuộc trọng yếu; kiểm tra truy cập an toàn, MFA, Vault, log và tuyến thu hồi.
+5. Kiểm thử gửi cảnh báo monitoring và chủ sở hữu; xác minh trách nhiệm backup, trạng thái job gần nhất và bằng chứng khôi phục nếu hợp đồng quy định.
+6. Xác nhận runbook, chuyển cấp nhà cung cấp, nhân sự chính/dự phòng, bàn giao ca và kênh liên hệ khách hàng.
+7. Rà soát sổ rủi ro/khoảng trống. Khoảng trống trọng yếu về Security, Privacy, an toàn, truy cập, khôi phục hoặc phạm vi hỗ trợ chặn Go-live trừ khi có ngoại lệ được ủy quyền kèm kiểm soát bù trừ.
+8. Nhận ký duyệt nội bộ và nghiệm thu rõ ràng từ người khách hàng được ủy quyền.
+9. Công bố ngày kích hoạt, kênh hỗ trợ, chuyển cấp và lịch hypercare.
+10. Chạy hypercare; rà soát chất lượng ticket, nhiễu cảnh báo, vấn đề truy cập, rủi ro chưa giải quyết và nhân sự. Chỉ kết thúc hypercare khi có nghiệm thu được ghi nhận.
+
+## Kiểm soát và bằng chứng
+Bằng chứng: FRM-005/009, hồ sơ kiểm thử, phê duyệt, ngoại lệ rủi ro, thông báo kích hoạt và báo cáo hypercare. KPI: tỷ lệ đạt sẵn sàng, lỗi trọng yếu sau Go-live, tuổi hành động chuyển đổi.
+
+## Hồ sơ phê duyệt
+| Phiên bản | Ngày | Thay đổi | Process Owner | Rà soát | Phê duyệt | Trạng thái |
+|---|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-13 | SOP độc lập ban đầu | Chờ phân công | Chờ rà soát | Chờ phê duyệt | Dự thảo |
+
+**Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
+
+## Biểu mẫu và hồ sơ liên quan
+FRM-009 — Sẵn sàng Go-live; FRM-005 — Bàn giao Khách hàng; hồ sơ kiểm thử và phê duyệt.
+
+## Cổng kết thúc onboarding
+Không chuyển quyền sở hữu sang vận hành ổn định nếu chưa có: bàn giao được chấp nhận; ủy quyền khách hàng; đường cơ sở CI/phụ thuộc tối thiểu; truy cập an toàn hoạt động; kiểm thử Service Desk/SLA/monitoring; runbook và tuyến nhà cung cấp; nhân sự bao phủ; chấp nhận rủi ro; phê duyệt Go-live nội bộ và khách hàng.
