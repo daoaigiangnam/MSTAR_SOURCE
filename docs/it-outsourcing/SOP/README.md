@@ -36,12 +36,17 @@ Role level does not automatically grant privileged access or approval authority.
 ## Operational competency model
 Use job capability as the primary measure; certifications support but do not replace observed competency. Assess the end-to-end workflow: receive ticket → verify/classify → prioritize → diagnose/fulfill → escalate → communicate → validate/close → meet SLA and evidence controls.
 
+11. [Control Test & Internal Audit Matrix](10-CONTROL-TEST-AUDIT-MATRIX.md) — control objectives, audit samples, evidence and severity. 
+
 ## Release status
 This library is a draft. Before operational use, assign named owners, approve customer-specific authority and SLA, configure systems, train staff, pilot and audit evidence. See [Implementation Checklist](../IMPLEMENTATION-CHECKLIST.md).
-11. [Control Test & Internal Audit Matrix](10-CONTROL-TEST-AUDIT-MATRIX.md) — control objectives, audit samples, evidence and severity.
 
 ## Standalone SOPs
 
 All 26 processes also have their own independently addressable SOP files. See the [Standalone Process SOP Register](Processes/README.md).
 
 12. [Process-Level Flowcharts — all 26 processes](11-PROCESS-LEVEL-FLOWCHARTS.md) — individual workflow diagrams and decision gates.
+
+
+## Cross-functional standards
+The SOPs must be executed together with the framework-wide [Contract & SOW Control](../00-Governance/CONTRACT-AND-SOW-MANAGEMENT.md), [Security & Privacy Standard](../00-Governance/SECURITY-PRIVACY-AND-COMPLIANCE-CONTROLS.md), [Tooling & Evidence Standard](../00-Governance/ITSM-TOOLING-AND-EVIDENCE-STANDARD.md), [Workforce Competency Standard](../09-Training-Audit/WORKFORCE-COMPETENCY-AND-COVERAGE.md), [KPI Dictionary](../07-KPI-Reporting/KPI-METRIC-DICTIONARY-AND-CALCULATION.md) and [Assurance Plan](../04-Governance/SERVICE-ASSURANCE-AND-CONTROL-TEST-PLAN.md).
