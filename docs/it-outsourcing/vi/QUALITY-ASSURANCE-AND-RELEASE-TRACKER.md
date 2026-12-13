@@ -73,3 +73,5 @@ Production release bị chặn cho đến khi critical acceptance tests đạt, 
 **Bản tiếng Việt:** 110/110 file nguồn có bản tương ứng trong thư mục vi; 26/26 SOP đã tích hợp luồng Mermaid và biểu mẫu áp dụng để sao chép; 5 sơ đồ vòng đời đã được Việt hóa. Rà soát ngữ nghĩa, đồng bộ FRM master và thuật ngữ vẫn cần Process Owner thực hiện trước phê duyệt chính thức. Cần rà soát ngôn ngữ/thuật ngữ bởi Process Owner trước khi phê duyệt chính thức.  
 **Pilot vận hành:** chưa thực hiện; phải đính kèm kết quả sau khi chọn khách hàng/dịch vụ.  
 **Production release:** bị chặn cho đến khi phân công người thật, ánh xạ hợp đồng/SLA/thẩm quyền, cấu hình công cụ, có bằng chứng năng lực, Security/Privacy/Finance/Legal review, pilot acceptance và phê duyệt điều hành.
+
+| 2026-12-13 | Chuẩn hóa hình thức kiểm soát 26/26 SOP theo thông lệ ISO: bảng kiểm soát tài liệu, trạng thái chưa hiệu lực, điều khoản kiểm soát hồ sơ, sai lệch/CAPA, năng lực/đào tạo, rà soát thay đổi và cổng phát hành; bổ sung mẫu SOP kiểm soát dùng chung. Chưa hoàn tất đánh giá ngữ nghĩa hoặc phê duyệt ban hành. |
