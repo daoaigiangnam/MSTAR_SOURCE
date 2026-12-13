@@ -50,8 +50,25 @@ Không dựa vào slide bán hàng đơn thuần; hợp đồng đã ký là că
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-005 — Bàn giao Khách hàng; sổ nghĩa vụ hợp đồng; nhật ký hành động chuyển đổi.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-005 — Bàn giao từ Kinh doanh sang Vận hành
+Phiên bản hợp đồng / đề xuất:  
+Phạm vi / SLA / Danh mục dịch vụ:  
+Cam kết / Ngoại lệ / Giả định:  
+Mốc chuyển đổi / Sản phẩm bàn giao:  
+Liên hệ khách hàng / Thẩm quyền / Chuyển cấp:  
+Địa điểm / Hệ thống / Nhà cung cấp / Phụ thuộc:  
+Nhân sự / Phạm vi hỗ trợ / Năng lực:  
+Rủi ro đã biết / Cam kết khắc phục:  
+Câu hỏi còn mở / Người phụ trách / Hạn:  
+Ngày họp bàn giao / Người tham dự:  
+Quyết định Service Manager: Chấp nhận / Từ chối / Có điều kiện  
+Bằng chứng nghiệm thu / Người phê duyệt:
 
 ## Điều kiện kích hoạt và đầu vào
 Trao hợp đồng/SOW, phạm vi đã ký, ủy quyền chuyển đổi được phê duyệt hoặc thay đổi dịch vụ trọng yếu cần chuyển quyền sở hữu sang Operations.
