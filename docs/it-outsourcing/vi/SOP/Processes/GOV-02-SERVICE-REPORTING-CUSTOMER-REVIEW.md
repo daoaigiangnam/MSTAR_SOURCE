@@ -15,6 +15,18 @@ Service Manager chịu trách nhiệm báo cáo/rá soát; Account Manager đi�
 ## 4. Nội dung tối thiểu báo cáo tháng
 Tóm tắt điều hành; thay đổi phạm vi/sản lượng; sản lượng ticket và tuổi backlog; SLA/KPI kèm mẫu số/trường hợp loại trừ; sự cố lớn/tái diễn và RCA; tỷ lệ thành công thay đổi/thay đổi khẩn cấp; bảo trì; tính sẵn sàng/monitoring/năng lực; backup/restore khi thuộc hợp đồng; ngoại lệ truy cập/an toàn thông tin theo phân loại; rủi ro/nhà cung cấp; phụ thuộc khách hàng; mức hài lòng; dữ liệu tài chính/service credit khi được phép; trạng thái cải tiến; quyết định và hành động.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Scorecard đã xác thực] --> B[Thu thập nhận định theo tower]
+ B --> C[Soạn báo cáo và rà soát chất lượng]
+ C --> D[Phân phối an toàn]
+ D --> E[Họp rà soát dịch vụ với khách hàng]
+ E --> F[Ghi nhận quyết định và hành động]
+ F --> G[Theo dõi đóng hành động]
+```
+
 ## 5. Quy trình
 1. Xác nhận kỳ báo cáo, múi giờ, thời điểm chốt, người nhận, phân loại và hạn gửi theo hợp đồng.
 2. Chốt bản trích xuất nguồn; bảo toàn truy vấn, thời điểm trích xuất, phiên bản chỉ số và tham chiếu nguồn.
