@@ -1,5 +1,23 @@
 # OPS-04 — Problem Management
 
+## 0. Document Control
+
+| Field | Controlled value |
+|---|---|
+| Document ID | MSTAR-ITOS-OPS-04-SOP-001 |
+| Version | 1.1.0 |
+| Status | DRAFT — NOT EFFECTIVE |
+| Document owner | IT Service Management |
+| Process owner | As assigned in approved Process RACI / customer service pack |
+| Reviewer / Approver | Pending formal assignment / delegated approval |
+| Effective date | Pending approval |
+| Review cycle | At least annually and after material change |
+| Classification | Internal — apply stricter customer classification |
+| Controlled master | MSTAR_SOURCE repository, approved release |
+
+> Controlled draft only; not effective until ownership, review, approval, customer-specific scope/authority/SLA, training and effective date are completed.
+
+
 **Document ID:** MSTAR-ITOS-OPS-04-SOP-001  
 **Version:** 1.1.0 | **Status:** Draft for controlled review  
 **Process owner:** Problem Manager | **Framework:** [SOP Governance Standard](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI](../06-PROCESS-RACI-MATRIX.md)
@@ -47,3 +65,52 @@ All completed records must be retained in the designated system of record with t
 
 ## Escalation and exception handling
 Escalate major customer impact, suspected security compromise, unsafe diagnostic testing, disputed root cause, supplier non-cooperation, overdue high-risk corrective action or repeated recurrence to the Service Manager and relevant specialist owner. Permanent remediation must use Change Management.
+
+
+## Process Flowchart
+
+```mermaid
+flowchart TD
+ A[Recurring / major / unknown issue] --> B[Register and link incidents]
+ B --> C[Investigate evidence and hypotheses]
+ C --> D[Workaround / known error]
+ D --> E[Approve corrective change]
+ E --> F[Implement and verify effectiveness]
+ F --> G[Publish RCA and close]
+```
+
+
+## Embedded Controlled Forms — Applicable to This SOP
+
+Complete and retain the applicable controlled record in the designated system of record. The central FRM library remains the master template register.
+
+## FRM-026 — Problem RCA & Corrective Action
+Problem ID / linked incidents / service / CI:  
+Problem statement / business impact / scope:  
+Timeline / source evidence / change history:  
+Hypothesis / test / result / confidence:  
+Confirmed cause / contributing factors / unknowns:  
+Workaround / known error / risk / expiry:  
+Permanent corrective option / change reference:  
+Corrective action / preventive action / owner / due date:  
+Effectiveness measure / observation window / retest:  
+Review / approval / closure decision:
+
+
+## Documented Information, Records and Retention
+Retain source request, identity/scope validation, approvals, timestamped execution, verification, customer communication, exception/CAPA and closure evidence. Records must be attributable, retrievable, protected, classified and retained under the approved schedule and contract. State system of record and record owner in the customer service pack. Never store passwords, tokens, private keys or recovery codes in SOPs, forms, Git, tickets, spreadsheets or chat.
+
+## Nonconformity, Exception and Corrective Action (CAPA)
+Record deviation/control failure, requirement, evidence, impact/risk, containment, root cause, corrective action, owner, due date, approver, effectiveness check and closure evidence. Exceptions require authorized approval, expiry and compensating controls. Escalate critical security, privacy, safety or continuity events immediately.
+
+## Competence, Communication and Review
+Personnel require role-appropriate competence, authorization and training. Review at least annually and after material service, contract, technology, legal, security, audit or incident changes. Changes require impact assessment, version history, review, delegated approval, communication and training before effective date. Withdraw obsolete copies.
+
+### Approval and Revision Record
+| Version | Date | Change | Process Owner | Reviewer | Approver | Status |
+|---|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-13 | Initial standalone SOP | Pending | Pending | Pending | Superseded draft |
+| 1.1.0 | 2026-12-13 | ISO-style controls, embedded flow/forms and release controls | ITSM | Pending | Pending | Draft |
+
+## Release Gate
+Effective use requires named owner/reviewer/approver; validated RACI/authority; customer scope, contract and SLA/OLA mapping; approved FRM/system of record; applicable specialist review; accepted pilot evidence; staff training; and recorded effective date. Until then this SOP remains Draft.
