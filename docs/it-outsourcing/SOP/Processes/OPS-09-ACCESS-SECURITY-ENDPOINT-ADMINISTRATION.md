@@ -24,3 +24,9 @@ Every active ticket has an owner and next action; critical alerts have response 
 FRM-007 — Access Register; FRM-027 — Data Transfer & Security Exception; endpoint compliance and access audit evidence.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+A joiner/mover/leaver event, access or privilege request, endpoint provisioning/change, periodic access review, endpoint compliance alert or customer/contract change.
+
+## Exit gate
+Close only when identity and authority are verified, required approvals are recorded, access/device action is tested, inventory and access metadata are updated, audit evidence is retained and exceptions have an owner and expiry.
