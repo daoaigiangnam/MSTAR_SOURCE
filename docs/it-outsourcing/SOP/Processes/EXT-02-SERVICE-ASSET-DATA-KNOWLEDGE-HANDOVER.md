@@ -66,13 +66,13 @@ Escalate incomplete inventory, failed integrity check, missing ownership, prohib
 
 ```mermaid
 flowchart TD
- A[Approved transfer scope] --> B[Prepare sanitized service<br/>and asset pack]
- B --> C[Secure transfer and manifest]
- C --> D[Walkthrough and receiver<br/>validation]
+ A[Approved<br/>transfer scope] --> B[Prepare<br/>sanitized<br/>service and<br/>asset pack]
+ B --> C[Secure transfer<br/>and manifest]
+ C --> D[Walkthrough and<br/>receiver<br/>validation]
  D --> E{Accepted?}
- E -- No --> F[Resolve defect / exception]
+ E -- No --> F[Resolve defect<br/>/ exception]
  F --> C
- E -- Yes --> G[Sign handover and transfer<br/>ownership]
+ E -- Yes --> G[Sign handover<br/>and transfer<br/>ownership]
 ```
 
 
