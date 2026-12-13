@@ -19,7 +19,7 @@
 
 ## 2. SOP độc lập theo từng quy trình
 
-Mỗi trong số 26 quy trình vòng đời có một SOP riêng, có thể truy cập độc lập. Sử dụng [Sổ đăng ký SOP độc lập](Processes/README.md) hoặc [Master Process Register có liên kết trực tiếp](../00-Governance/PROCESS-REGISTER.md). SOP độc lập là hướng dẫn ở cấp người thực thi; bộ SOP theo giai đoạn cung cấp bối cảnh cấp giai đoạn.
+Mỗi trong số 26 quy trình vòng đời có một SOP riêng, được thiết kế theo nguyên tắc **mở một file là đủ để đọc, thực hiện và sao chép**. Từng SOP đã tích hợp nội dung quy trình, sơ đồ luồng Mermaid, vai trò/RACI, hướng dẫn từng bước, kiểm soát, SLA/KPI, điều kiện kết thúc và toàn văn các biểu mẫu FRM áp dụng. Sử dụng [Sổ đăng ký SOP độc lập](Processes/README.md) để chọn SOP. Bộ SOP theo giai đoạn và danh mục biểu mẫu tập trung chỉ là tài liệu tham chiếu/quản trị phiên bản, không phải file bắt buộc phải mở khi thực hiện.
 
 ## 3. Khả năng áp dụng theo tuyến dịch vụ
 
