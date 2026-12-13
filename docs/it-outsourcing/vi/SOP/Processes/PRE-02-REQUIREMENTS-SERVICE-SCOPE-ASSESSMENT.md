@@ -41,13 +41,13 @@ Hồ sơ đánh giá cơ hội; mục tiêu khách hàng; thông tin tài sản/
 flowchart TD
  A[Cơ hội đã duyệt] --> B[Workshop khảo sát]
  B --> C[Phân rã dịch vụ và yêu cầu]
- C --> D[Phân loại trong / ngoài / có điều kiện / dự án]
- D --> E[Xác định sản lượng, giờ, SLA và trách nhiệm]
- E --> F[Rà soát khả thi và khoảng trống]
- F --> G{Khách hàng và nội bộ phê duyệt?}
- G -- Không --> H[Giải quyết giả định và nội dung chỉnh sửa]
+ C --> D[Phân loại trong / ngoài /<br/>có điều kiện / dự án]
+ D --> E[Xác định sản lượng, giờ,<br/>SLA và trách nhiệm]
+ E --> F[Rà soát khả thi và khoảng<br/>trống]
+ F --> G{Khách hàng và nội bộ phê<br/>duyệt?}
+ G -- Không --> H[Giải quyết giả định và nội<br/>dung chỉnh sửa]
  H --> E
- G -- Có --> I[Chốt đường cơ sở và phiên bản phạm vi]
+ G -- Có --> I[Chốt đường cơ sở và phiên<br/>bản phạm vi]
 ```
 
 ## Hướng dẫn công việc
