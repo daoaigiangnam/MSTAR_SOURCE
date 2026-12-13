@@ -38,3 +38,9 @@ On-time completion; overdue critical maintenance; maintenance-caused incidents; 
 
 ## 8. Exit gate
 Close work only after post-check passes, service owner is informed, CMDB/runbook is updated, deviations are linked to incident/change/risk and customer acceptance is captured where required.
+
+
+## Related forms and records
+FRM-011 — Preventive Maintenance Work Order; approved change and pre/post-check evidence.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
