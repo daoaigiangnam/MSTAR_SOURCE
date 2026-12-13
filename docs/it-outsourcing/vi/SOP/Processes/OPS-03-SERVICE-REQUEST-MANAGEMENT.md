@@ -51,8 +51,23 @@ Thời gian thực hiện; tỷ lệ đúng hạn; thực hiện ngay lần đ�
 ## 8. Cổng kết thúc
 Chỉ đóng khi kết quả thực hiện hoặc từ chối được ghi nhận, phê duyệt/hồ sơ được liên kết, khách hàng/người yêu cầu được thông báo và mọi thay đổi tài sản/truy cập phát sinh đã được ghi nhận.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-010 — Vận hành Hằng ngày và Bàn giao Ca khi có bàn giao ca; hồ sơ yêu cầu ITSM, entitlement và phê duyệt.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-010 — Vận hành Hằng ngày và Bàn giao Ca
+Ngày / Ca / Trưởng ca bàn giao / nhận:  
+Nhân sự và phạm vi hỗ trợ:  
+Sự cố P1/P2 / Tác động / Người phụ trách / Cập nhật tiếp theo:  
+SLA có nguy cơ / Ticket tồn lâu / Ticket chưa phân công:  
+Cảnh báo monitoring / Ngoại lệ backup:  
+Thay đổi / Bảo trì / Trạng thái hiện tại:  
+Phê duyệt đang chờ / Phụ thuộc nhà cung cấp:  
+Trao đổi với khách hàng:  
+Hành động tiếp theo / Người phụ trách / Hạn:  
+Xác nhận của ca nhận:
 
 ## Chuyển cấp và ngoại lệ
 Yêu cầu vượt entitlement danh mục, sản lượng, chi phí, rủi ro, SLA hoặc thẩm quyền được ủy quyền phải chuyển Service Manager và người duyệt khách hàng phù hợp. Truy cập nhạy cảm, xuất dữ liệu và thay đổi Production phải theo quy trình phê duyệt riêng; không thực hiện khi phê duyệt còn chờ.
