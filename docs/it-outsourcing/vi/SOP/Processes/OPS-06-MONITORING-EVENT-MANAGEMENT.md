@@ -53,3 +53,20 @@ Chỉ đóng event khi điều kiện hết hoặc phương án xử lý đượ
 
 ## Biểu mẫu và hồ sơ liên quan
 FRM-025 — Ma trận Phạm vi Giám sát và Cảnh báo; lịch sử event monitoring và hồ sơ Incident liên kết.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-025 — Ma trận Phạm vi Giám sát và Cảnh báo
+Khách hàng / dịch vụ / CI / mức trọng yếu / chủ sở hữu:  
+Chỉ số hoặc sự kiện / phương pháp thu thập / tần suất:  
+Ngưỡng / mức độ / thời lượng / loại trùng:  
+Cửa sổ bảo trì / lý do suppression / ngày hết hạn:  
+Collector / tham chiếu thông tin xác thực / đặc quyền tối thiểu / mã hóa:  
+Tuyến cảnh báo / nhóm xử lý / người trực:  
+Quy tắc tạo sự cố / quan hệ SLA:  
+Trường hợp kiểm thử / kết quả gửi / bằng chứng xác nhận:  
+Khoảng trống bao phủ / rủi ro / phát hiện thay thế / chủ sở hữu:  
+Lần xác thực gần nhất / Rà soát tiếp theo:
