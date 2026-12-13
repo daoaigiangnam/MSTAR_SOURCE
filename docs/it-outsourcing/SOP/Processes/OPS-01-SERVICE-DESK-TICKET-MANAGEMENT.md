@@ -35,3 +35,8 @@
 | 1.0.0 | 2026-12-13 | Initial standalone process SOP extracted from lifecycle SOP pack | Pending | Pending | Pending | Draft |
 
 **Operational use condition:** this SOP becomes effective only after the process owner approves it, customer-specific scope/authority/SLA are configured, the designated system of record is identified and affected staff are trained.
+
+## Related forms and records
+FRM-010 — Daily Operations & Shift Handover; authoritative ITSM ticket and communication records.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
