@@ -45,15 +45,15 @@ Qualification record; customer objectives; asset/service information; volume est
 ### Workflow
 ```mermaid
 flowchart TD
- A[Approved opportunity] --> B[Discovery workshops]
- B --> C[Decompose service and<br/>requirements]
- C --> D[Classify in / out /<br/>conditional / project]
- D --> E[Define volumes, hours, SLA<br/>and responsibilities]
- E --> F[Feasibility and gap review]
- F --> G{Customer and internal<br/>approval?}
- G -- No --> H[Resolve assumptions and<br/>redlines]
+ A[Approved<br/>opportunity] --> B[Discovery<br/>workshops]
+ B --> C[Decompose<br/>service and<br/>requirements]
+ C --> D[Classify in /<br/>out /<br/>conditional /<br/>project]
+ D --> E[Define volumes,<br/>hours, SLA and<br/>responsibilities]
+ E --> F[Feasibility and<br/>gap review]
+ F --> G{Customer and<br/>internal<br/>approval?}
+ G -- No --> H[Resolve<br/>assumptions and<br/>redlines]
  H --> E
- G -- Yes --> I[Baseline and version scope]
+ G -- Yes --> I[Baseline and<br/>version scope]
 ```
 
 ### Work instructions
