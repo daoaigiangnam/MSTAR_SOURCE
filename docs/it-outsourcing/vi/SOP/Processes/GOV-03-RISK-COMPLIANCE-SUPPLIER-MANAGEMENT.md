@@ -5,6 +5,20 @@
 
 **RACI:** Service Manager A về rủi ro dịch vụ; Security/Privacy Owner A về rủi ro chuyên môn; Supplier Owner R; Account Manager C; Customer Owner A về chấp nhận rủi ro khách hàng.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Phát hiện vấn đề rủi ro / nhà cung cấp] --> B[Đăng ký và đánh giá mức độ phơi nhiễm]
+ B --> C[Xác định phương án xử lý và chủ sở hữu]
+ C --> D{Chấp nhận rủi ro còn lại?}
+ D -- Có --> E[Chấp nhận có thời hạn bởi người đúng thẩm quyền]
+ D -- Không --> F[Giảm thiểu / Tránh / Chuyển giao]
+ E --> G[Theo dõi ngày hết hạn và kiểm soát]
+ F --> G
+ G --> H[Xác minh và đóng]
+```
+
 ## Quy trình
 1. Đăng ký rủi ro với nguyên nhân-sự kiện-tác động, dịch vụ/CI ảnh hưởng, khả năng xảy ra, mức tác động, mức rủi ro vốn có, kiểm soát hiện hữu, mức rủi ro còn lại, phương án xử lý, chủ sở hữu, người phê duyệt, hạn, ngày hết hạn và bằng chứng.
 2. Nhận diện từ đánh giá, sự cố, thay đổi, kiểm toán, năng lực, truy cập, backup, nhà cung cấp và phản hồi.
