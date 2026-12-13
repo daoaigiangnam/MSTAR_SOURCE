@@ -128,5 +128,22 @@ This repository content is a controlled **draft baseline**, not evidence that th
 - `07-KPI-Reporting/`: metric dictionary and reporting standards.
 - `08-Customer-Runbook/`: customer-specific service pack template.
 - `09-Training-Audit/`: competency, training and audit standards.
+- `SOP/`: detailed SOP library, process-level RACI, SLA/OLA template, lifecycle flowcharts and operational checklists.
+
+## 10. Detailed SOP library
+
+The operational work instructions are maintained separately from the lifecycle summaries:
+- [SOP Library Index](SOP/README.md)
+- [SOP Governance Standard](SOP/00-SOP-GOVERNANCE-STANDARD.md)
+- [Pre-Service SOPs](SOP/01-PRE-SERVICE-SOPS.md)
+- [Onboarding SOPs](SOP/02-ONBOARDING-SOPS.md)
+- [Service Operations SOPs](SOP/03-SERVICE-OPERATIONS-SOPS.md)
+- [Service Governance SOPs](SOP/04-SERVICE-GOVERNANCE-SOPS.md)
+- [Service Exit SOPs](SOP/05-SERVICE-EXIT-SOPS.md)
+- [Process-Level RACI](SOP/06-PROCESS-RACI-MATRIX.md)
+- [SLA / OLA / Service Catalog Template](SOP/07-SLA-OLA-CATALOG-TEMPLATE.md)
+- [Operational Checklists](SOP/08-OPERATIONAL-CHECKLISTS.md)
+- [Lifecycle Flowcharts](SOP/09-LIFECYCLE-FLOWCHARTS.md)
+- [Fillable Forms FRM-001 to FRM-020](06-Templates/FRM-001-020-FILLABLE-FORMS.md)
 
 See [Master Process Register](00-Governance/PROCESS-REGISTER.md), [Operating Policy](00-Governance/IT-OUTSOURCING-POLICY.md), and [Implementation Roadmap](IMPLEMENTATION-ROADMAP.md).
