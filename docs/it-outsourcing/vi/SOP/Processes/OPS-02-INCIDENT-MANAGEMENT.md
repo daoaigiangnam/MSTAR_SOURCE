@@ -24,14 +24,14 @@
 
 ```mermaid
 flowchart TD
- A[Phát hiện sự cố] --> B[Đánh giá ảnh hưởng và mức<br/>ưu tiên]
- B --> C{Sự cố nghiêm trọng / an<br/>toàn thông tin?}
- C -- Có --> D[Chỉ huy xử lý sự cố và<br/>chuyển cấp]
- C -- Không --> E[Phân công nhóm xử lý]
- D --> F[Cô lập và khôi phục]
+ A[Phát hiện sự cố] --> B[Đánh giá ảnh<br/>hưởng và mức ưu<br/>tiên]
+ B --> C{Sự cố nghiêm<br/>trọng / an toàn<br/>thông tin?}
+ C -- Có --> D[Chỉ huy xử lý<br/>sự cố và chuyển<br/>cấp]
+ C -- Không --> E[Phân công nhóm<br/>xử lý]
+ D --> F[Cô lập và khôi<br/>phục]
  E --> F
- F --> G[Xác thực dịch vụ và thông báo]
- G --> H[Rà soát / Vấn đề / Hành<br/>động khắc phục]
+ F --> G[Xác thực dịch<br/>vụ và thông báo]
+ G --> H[Rà soát / Vấn<br/>đề / Hành động<br/>khắc phục]
 ```
 
 Phát hiện/ghi nhận → ảnh hưởng/khẩn cấp → ưu tiên → phân công → chẩn đoán/cô lập → khôi phục → xác thực → trao đổi → rà soát.
