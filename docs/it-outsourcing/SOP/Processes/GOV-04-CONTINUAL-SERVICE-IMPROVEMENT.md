@@ -61,12 +61,12 @@ Close an improvement only after implementation evidence, baseline-to-result comp
 
 ```mermaid
 flowchart TD
- A[Improvement opportunity] --> B[Baseline and quantify benefit]
- B --> C[Assess cost, risk and scope]
- C --> D[Obtain sponsor and approval]
- D --> E[Implement via change / project]
- E --> F[Measure benefit and side<br/>effects]
- F --> G[Update SOP and close]
+ A[Improvement<br/>opportunity] --> B[Baseline and<br/>quantify<br/>benefit]
+ B --> C[Assess cost,<br/>risk and scope]
+ C --> D[Obtain sponsor<br/>and approval]
+ D --> E[Implement via<br/>change /<br/>project]
+ E --> F[Measure benefit<br/>and side<br/>effects]
+ F --> G[Update SOP and<br/>close]
 ```
 
 
