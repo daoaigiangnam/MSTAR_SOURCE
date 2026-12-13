@@ -39,21 +39,21 @@ Each activity must have exactly one A. Multiple R roles are permitted. A custome
 | Approve service scope | I | R | A | C | I | C | C/A* |
 | Technical assessment | I | C | A | R | R | C | C |
 | Approve proposal/cost | A | R | C | C | I | I | I |
-| Execute contract | A* | R | C | I | I | C | A* |
+| Execute contract | A | R | C | I | I | C | A* |
 | Operations handover | I | R | A | C | C | C | I |
 | Discover customer environment | I | I | A | R | R | C | C |
-| Grant customer access | I | I | C | R | I | C | A |
+| Grant customer access | I | I | C | R | I | A/R | A* |
 | Authorize Go-live | I | C | A/R | C | C | C | A* |
 | Triage ticket | I | I | A | C | R | C | I |
 | Coordinate major incident | I | I | A/R | R | R | C | I/C |
-| Approve customer-impacting change | I | I | R | C | R | C | A |
+| Approve customer-impacting change | I | I | A | C | R | C | A* |
 | Implement approved change | I | I | A | R | R | C | I |
 | Validate backup/restore | I | I | A | R | R | C | I/C |
 | Monthly service report | I | C | A/R | C | C | C | I |
-| Accept risk exception | A* | I | R | C | I | C | A* |
+| Accept risk exception | A | I | R | C | I | C | A* |
 | Plan service exit | I | R | A | C | C | C | C |
 | Revoke MSP access | I | I | A | R | R | R | C |
-| Sign service closure | A* | R | R | C | I | C | A* |
+| Sign service closure | I | R | A | C | I | C | A* |
 
 `A*` indicates authority depends on the contract, delegation of authority and customer approval matrix. The organization must identify the actual authorized signatory; never infer authority from job title alone.
 
