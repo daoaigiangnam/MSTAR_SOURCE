@@ -67,13 +67,13 @@ All completed records must be retained in the designated system of record with t
 
 ```mermaid
 flowchart TD
- A[Define workload, RPO/RTO and retention] --> B[Configure and monitor backup]
+ A[Define workload, RPO/RTO<br/>and retention] --> B[Configure and monitor backup]
  B --> C{Job successful?}
  C -- No --> D[Investigate and remediate]
  D --> B
- C -- Yes --> E[Schedule representative restore test]
- E --> F[Validate integrity and application]
- F --> G[Record achieved RPO/RTO and gaps]
+ C -- Yes --> E[Schedule representative<br/>restore test]
+ E --> F[Validate integrity and<br/>application]
+ F --> G[Record achieved RPO/RTO and<br/>gaps]
  G --> H[DR exercise and improvement]
 ```
 
