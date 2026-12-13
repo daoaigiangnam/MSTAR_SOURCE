@@ -28,13 +28,13 @@ Service Manager A for closure; Security Owner A/R for access assurance; Technica
 ### Flow
 ```mermaid
 flowchart TD
- A[Approved cutover] --> B[Confirm receiver and<br/>continuity]
- B --> C[Revoke provider access and<br/>rotate secrets]
- C --> D[Remove tools, agents and<br/>integrations]
- D --> E[Reconcile assets, data,<br/>suppliers and finance]
- E --> F[Transfer open work and<br/>residual risks]
- F --> G[Verify evidence and<br/>customer sign-off]
- G --> H[Close service and archive<br/>records]
+ A[Approved<br/>cutover] --> B[Confirm<br/>receiver and<br/>continuity]
+ B --> C[Revoke provider<br/>access and<br/>rotate secrets]
+ C --> D[Remove tools,<br/>agents and<br/>integrations]
+ D --> E[Reconcile<br/>assets, data,<br/>suppliers and<br/>finance]
+ E --> F[Transfer open<br/>work and<br/>residual risks]
+ F --> G[Verify evidence<br/>and customer<br/>sign-off]
+ G --> H[Close service<br/>and archive<br/>records]
 ```
 
 ### Procedure
