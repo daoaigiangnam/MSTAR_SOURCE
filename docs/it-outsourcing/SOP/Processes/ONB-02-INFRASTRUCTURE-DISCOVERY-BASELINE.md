@@ -79,7 +79,7 @@ flowchart TD
  A[Authorize scope and methods] --> B[Collect customer inventory]
  B --> C[Discover and record CIs]
  C --> D[Map service dependencies]
- D --> E[Reconcile and validate with owners]
+ D --> E[Reconcile and validate with<br/>owners]
  E --> F[Publish CMDB baseline and gaps]
 ```
 
