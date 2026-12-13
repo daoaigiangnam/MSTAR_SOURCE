@@ -112,3 +112,37 @@ Cross-functional standards define minimum controls. Process SOPs define executio
 | EXT-01 | [EXT-01-CONTRACT-TERMINATION-EXIT-PLANNING.md](../SOP/Processes/EXT-01-CONTRACT-TERMINATION-EXIT-PLANNING.md) |
 | EXT-02 | [EXT-02-SERVICE-ASSET-DATA-KNOWLEDGE-HANDOVER.md](../SOP/Processes/EXT-02-SERVICE-ASSET-DATA-KNOWLEDGE-HANDOVER.md) |
 | EXT-03 | [EXT-03-ACCESS-REVOCATION-RECONCILIATION-CLOSURE.md](../SOP/Processes/EXT-03-ACCESS-REVOCATION-RECONCILIATION-CLOSURE.md) |
+
+
+## Process-to-form and evidence mapping
+
+| Process | Primary form(s) | System records / evidence |
+|---|---|---|
+| PRE-01 | FRM-001 | Opportunity record, qualification decision |
+| PRE-02 | FRM-002 | Approved requirements and scope baseline |
+| PRE-03 | FRM-003, FRM-008 | Assessment evidence, risk/gap register |
+| PRE-04 | FRM-021 | Solution design, capacity plan, costing and approval |
+| PRE-05 | FRM-004, FRM-022 | Signed contract, SLA, service catalog and obligation register |
+| ONB-01 | FRM-005 | Handover pack, commitments and action log |
+| ONB-02 | FRM-006, FRM-008 | CMDB baseline, diagrams, dependencies and risks |
+| ONB-03 | FRM-007, FRM-023, FRM-027 | Access approvals, competency and data/security exceptions |
+| ONB-04 | FRM-006 | CMDB reconciliation, document index and knowledge review |
+| ONB-05 | FRM-009, FRM-005 | Readiness tests, internal/customer Go-live acceptance |
+| OPS-01 | FRM-010 | ITSM ticket, communications and shift handover |
+| OPS-02 | FRM-013 (major incidents) | Incident timeline, impact, restoration and PIR |
+| OPS-03 | FRM-010 (shift handover as applicable) | ITSM request, entitlement and approval trail |
+| OPS-04 | FRM-026 | RCA, known error, corrective action and effectiveness review |
+| OPS-05 | FRM-012 | Change approval, test, rollback and post-implementation review |
+| OPS-06 | FRM-025 | Monitoring coverage, alert tests, event history and incident links |
+| OPS-07 | FRM-011 | Work order, maintenance approval and pre/post-check |
+| OPS-08 | FRM-014 | Backup jobs, restore test, DR exercise and RPO/RTO evidence |
+| OPS-09 | FRM-007, FRM-027 | Access review, endpoint compliance, data handling and security evidence |
+| GOV-01 | FRM-016, FRM-029 | Raw metric data, calculation, validation and scorecard |
+| GOV-02 | FRM-015, FRM-017 | Monthly report, customer review minutes and actions |
+| GOV-03 | FRM-008, FRM-024, FRM-030 | Risk, supplier assessment, control tests and CAPA |
+| GOV-04 | FRM-018 | Improvement register, benefit baseline and effectiveness |
+| EXT-01 | FRM-019, FRM-022 | Approved exit plan and contract obligation reconciliation |
+| EXT-02 | FRM-019, FRM-027 | Asset/data/knowledge transfer and receiver acceptance |
+| EXT-03 | FRM-020, FRM-007, FRM-027 | Access revocation, data disposition and closure certificate |
+
+The referenced form is a template, not a substitute for the authoritative ITSM, CMDB, vault, HR or finance transaction record. Store the evidence reference and system ID in the form.
