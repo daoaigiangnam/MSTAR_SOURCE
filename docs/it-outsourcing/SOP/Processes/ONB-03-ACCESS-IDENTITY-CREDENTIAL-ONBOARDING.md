@@ -75,13 +75,13 @@ Escalate missing/contradictory approval, identity mismatch, privileged access, s
 
 ```mermaid
 flowchart TD
- A[Access request] --> B[Verify identity, sponsor<br/>and purpose]
- B --> C{Approvals complete?}
- C -- No --> D[Reject / clarify]
- C -- Yes --> E[Provision named<br/>least-privilege access]
- E --> F[Test MFA, logging and vault]
- F --> G[Register expiry and review]
- G --> H[Periodic review / revoke]
+ A[Access request] --> B[Verify<br/>identity,<br/>sponsor and<br/>purpose]
+ B --> C{Approvals<br/>complete?}
+ C -- No --> D[Reject /<br/>clarify]
+ C -- Yes --> E[Provision named<br/>least-privilege<br/>access]
+ E --> F[Test MFA,<br/>logging and<br/>vault]
+ F --> G[Register expiry<br/>and review]
+ G --> H[Periodic review<br/>/ revoke]
 ```
 
 
