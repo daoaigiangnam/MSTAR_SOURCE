@@ -1,0 +1,35 @@
+# GOV-01 — Quản lý SLA và KPI
+
+**Mã tài liệu:** MSTAR-ITOS-GOV-01-SOP-001 | **Phiên bản:** 1.0.0 | **Trạng thái:** Dự thảo  
+**Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI cấp quy trình](../06-PROCESS-RACI-MATRIX.md)
+
+**Mục đích/điều kiện kích hoạt:** đo hiệu suất dịch vụ theo nghĩa vụ đã ký và mục tiêu vận hành nội bộ. RACI: Service Manager A; ITSM/Data Owner R; Process Owner R; Finance/Quality C; Customer Service Owner C/A về nghiệm thu hợp đồng.
+
+## Quy trình
+1. Duy trì sổ chỉ số gồm tên, loại (SLA hợp đồng hay KPI/OLA nội bộ), định nghĩa, chủ sở hữu, công thức, tử số, mẫu số, ưu tiên, phạm vi, lịch, múi giờ, sự kiện bắt đầu/kết thúc, tạm dừng, loại trừ, nguồn và phê duyệt mục tiêu.
+2. Sao chép mục tiêu/quy tắc đồng hồ hợp đồng từ thỏa thuận đã ký; không suy diễn điều khoản còn thiếu.
+3. Cấu hình đồng hồ ITSM và kiểm thử P1-P4, ngoài giờ, tạm dừng, mở lại và phụ thuộc khách hàng.
+4. Chốt kỳ báo cáo; trích xuất dữ liệu thô bất biến từ hệ thống có thẩm quyền; lưu truy vấn/phiên bản.
+5. Xác thực trùng, dấu thời gian thiếu, ưu tiên sai, tạm dừng không hợp lệ, hồ sơ mở lại, ticket loại trừ và outage nguồn dữ liệu.
+6. Tính kết quả theo khách hàng/dịch vụ/ưu tiên; hiển thị cỡ mẫu và ngoại lệ chất lượng dữ liệu.
+7. So sánh với mục tiêu; xác định vi phạm, nguy cơ vi phạm, xu hướng và nguyên nhân; phân biệt phụ thuộc nhà cung cấp/khách hàng với nguyên nhân do nhà cung cấp kiểm soát nhưng không che giấu tác động dịch vụ tổng thể.
+8. Giao hành động khắc phục có chủ sở hữu/hạn; rà soát với khách hàng; lưu phê duyệt và phiên bản báo cáo.
+
+## Kiểm soát
+Phải công khai mẫu số/trường hợp loại trừ; không đổi công thức sau khi chốt kỳ nếu chưa có phiên bản và báo cáo điều chỉnh. KPI: độ đầy đủ dữ liệu, báo cáo đúng hạn, tranh chấp chỉ số, vi phạm SLA và vi phạm lặp lại. Hồ sơ: từ điển KPI, trích xuất thô, workbook/query tính toán, xác nhận dữ liệu và scorecard.
+
+## Phê duyệt
+Process Owner [Chờ] | Người rà soát [Chờ] | Người phê duyệt [Chờ] | Ngày hiệu lực [Chờ].  
+Điều kiện sử dụng: phê duyệt SOP, cấu hình phạm vi/thẩm quyền/SLA khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự trước khi vận hành.
+
+## Biểu mẫu và hồ sơ liên quan
+FRM-016 — Scorecard SLA/KPI; FRM-029 — Chất lượng Dữ liệu KPI và Xác thực SLA; trích xuất dữ liệu nguồn.
+
+## Cổng kết thúc
+Kỳ báo cáo hoàn tất khi định nghĩa chỉ số và điều khoản hợp đồng nguồn được xác nhận, dữ liệu thô được bảo toàn, phép tính/trường hợp loại trừ được xác thực, scorecard được rà soát độc lập khi khả thi, vi phạm/hành động được giao, tranh chấp được ghi nhận và phiên bản báo cáo đã duyệt được lưu.
+
+## Đầu vào và điều kiện tiên quyết
+Hợp đồng/SLA đã ký; từ điển chỉ số và phiên bản được duyệt; lịch dịch vụ/múi giờ; dữ liệu nguồn ITSM/monitoring; mức ưu tiên/sự kiện đồng hồ; quy tắc tạm dừng/loại trừ; thời điểm chốt báo cáo; xác nhận Process Owner.
+
+## Chuyển cấp và ngoại lệ
+Chuyển cấp nghi ngờ thao túng chỉ số, thiếu/không tin cậy dữ liệu nguồn, tranh chấp quy tắc đồng hồ, loại trừ trái phép, vi phạm SLA lặp lại, trễ báo cáo hoặc nguy cơ service credit tới Service Manager, Data Owner, Account/Finance và quản trị khách hàng. Không chứng nhận chỉ số không thể tái lập; công khai giới hạn và thực hiện điều chỉnh có kiểm soát.
