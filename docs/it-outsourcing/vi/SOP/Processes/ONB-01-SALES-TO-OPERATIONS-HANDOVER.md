@@ -30,11 +30,11 @@ Account Manager A/R về tính đầy đủ; Service Manager A về nghiệm thu
 
 ```mermaid
 flowchart TD
- A[Trao hợp đồng / Ủy quyền chuyển đổi] --> B[Tập hợp cam kết và bằng chứng]
+ A[Trao hợp đồng / Ủy quyền<br/>chuyển đổi] --> B[Tập hợp cam kết và bằng chứng]
  B --> C[Họp bàn giao]
- C --> D[Rà soát khoảng trống, rủi ro và năng lực]
+ C --> D[Rà soát khoảng trống, rủi<br/>ro và năng lực]
  D --> E{Vận hành chấp nhận?}
- E -- Không --> F[Khắc phục khoảng trống và trình lại]
+ E -- Không --> F[Khắc phục khoảng trống và<br/>trình lại]
  F --> C
  E -- Có --> G[Tạo hồ sơ dịch vụ khách hàng]
 ```
