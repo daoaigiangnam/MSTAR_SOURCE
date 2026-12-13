@@ -8,6 +8,10 @@
 **Owner:** IT Service Management / Service Operations  
 **Applies to:** IT Outsourcing, Managed Services Provider (MSP), IT Support, Infrastructure, Network, Cloud and Security Operations.
 
+## English edition
+
+The English document set is maintained in this directory. Use [`START-HERE.md`](START-HERE.md) as the single entry point for the ordered reading guide and direct links to all 26 standalone SOPs. The English and Vietnamese editions share the same lifecycle, process IDs, FRM IDs, governance structure and controlled-document requirements.
+
 ## Vietnamese edition
 
 The complete Vietnamese document set is maintained in [`vi/README.md`](vi/README.md). The Vietnamese edition mirrors the lifecycle, SOP library, forms, governance standards, KPI, service-line model and Mermaid flowcharts. Both editions share process IDs, form IDs and control references.
