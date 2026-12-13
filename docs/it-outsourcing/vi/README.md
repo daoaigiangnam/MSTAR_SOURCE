@@ -135,39 +135,39 @@ Nội dung trong repository này là **đường cơ sở dự thảo có kiểm
 ## 10. Thư viện SOP chi tiết
 
 Hướng dẫn công việc vận hành được quản lý riêng, không gộp chung với phần mô tả vòng đời:
-- [Danh mục thư viện SOP](../SOP/README.md)
-- [Tiêu chuẩn quản trị SOP](../SOP/00-SOP-GOVERNANCE-STANDARD.md)
-- [SOP trước khi cung cấp dịch vụ](../SOP/01-PRE-SERVICE-SOPS.md)
-- [SOP tiếp nhận khách hàng](../SOP/02-ONBOARDING-SOPS.md)
-- [SOP vận hành dịch vụ](../SOP/03-SERVICE-OPERATIONS-SOPS.md)
-- [SOP quản trị dịch vụ](../SOP/04-SERVICE-GOVERNANCE-SOPS.md)
-- [SOP kết thúc dịch vụ](../SOP/05-SERVICE-EXIT-SOPS.md)
-- [Ma trận RACI cấp quy trình](../SOP/06-PROCESS-RACI-MATRIX.md)
-- [Mẫu danh mục SLA / OLA / Dịch vụ](../SOP/07-SLA-OLA-CATALOG-TEMPLATE.md)
-- [Checklist vận hành](../SOP/08-OPERATIONAL-CHECKLISTS.md)
-- [Lưu đồ vòng đời](../SOP/09-LIFECYCLE-FLOWCHARTS.md)
-- [Biểu mẫu FRM-001 đến FRM-020](../06-Templates/FRM-001-020-FILLABLE-FORMS.md)
-- [Biểu mẫu mở rộng FRM-021 đến FRM-030](../06-Templates/FRM-021-030-EXTENDED-FORMS.md)
-- [Danh mục FRM-001 đến FRM-030](../06-Templates/FRM-001-020-TEMPLATE-CATALOG.md)
+- [Danh mục thư viện SOP](SOP/README.md)
+- [Tiêu chuẩn quản trị SOP](SOP/00-SOP-GOVERNANCE-STANDARD.md)
+- [SOP trước khi cung cấp dịch vụ](SOP/01-PRE-SERVICE-SOPS.md)
+- [SOP tiếp nhận khách hàng](SOP/02-ONBOARDING-SOPS.md)
+- [SOP vận hành dịch vụ](SOP/03-SERVICE-OPERATIONS-SOPS.md)
+- [SOP quản trị dịch vụ](SOP/04-SERVICE-GOVERNANCE-SOPS.md)
+- [SOP kết thúc dịch vụ](SOP/05-SERVICE-EXIT-SOPS.md)
+- [Ma trận RACI cấp quy trình](SOP/06-PROCESS-RACI-MATRIX.md)
+- [Mẫu danh mục SLA / OLA / Dịch vụ](SOP/07-SLA-OLA-CATALOG-TEMPLATE.md)
+- [Checklist vận hành](SOP/08-OPERATIONAL-CHECKLISTS.md)
+- [Lưu đồ vòng đời](SOP/09-LIFECYCLE-FLOWCHARTS.md)
+- [Biểu mẫu FRM-001 đến FRM-020](06-Templates/FRM-001-020-FILLABLE-FORMS.md)
+- [Biểu mẫu mở rộng FRM-021 đến FRM-030](06-Templates/FRM-021-030-EXTENDED-FORMS.md)
+- [Danh mục FRM-001 đến FRM-030](06-Templates/FRM-001-020-TEMPLATE-CATALOG.md)
 
-Tham khảo [Sổ đăng ký quy trình tổng thể](../00-Governance/PROCESS-REGISTER.md), [Chính sách vận hành](../00-Governance/IT-OUTSOURCING-POLICY.md) và [Lộ trình triển khai](../IMPLEMENTATION-ROADMAP.md).
+Tham khảo [Sổ đăng ký quy trình tổng thể](00-Governance/PROCESS-REGISTER.md), [Chính sách vận hành](00-Governance/IT-OUTSOURCING-POLICY.md) và [Lộ trình triển khai](IMPLEMENTATION-ROADMAP.md).
 
-- [Mô hình vận hành các tuyến dịch vụ MSTAR](../SERVICE-LINE-OPERATING-MODEL.md) — các nhóm B2P/B2C, trách nhiệm L1-L6 và nguyên tắc định tuyến.
+- [Mô hình vận hành các tuyến dịch vụ MSTAR](SERVICE-LINE-OPERATING-MODEL.md) — các nhóm B2P/B2C, trách nhiệm L1-L6 và nguyên tắc định tuyến.
 
-- [Danh mục SOP độc lập — đủ 26 quy trình](../SOP/Processes/README.md)
+- [Danh mục SOP độc lập — đủ 26 quy trình](SOP/Processes/README.md)
 
 ## 11. Các tiêu chuẩn kiểm soát liên chức năng
 
 Các tiêu chuẩn này hỗ trợ và ràng buộc 26 quy trình vòng đời:
-- [Kiểm soát hợp đồng, SOW và dịch vụ thương mại](../00-Governance/CONTRACT-AND-SOW-MANAGEMENT.md)
-- [Ma trận phân quyền và thẩm quyền phê duyệt](../00-Governance/DELEGATION-OF-AUTHORITY-MATRIX.md)
-- [Tiêu chuẩn kiểm soát an toàn thông tin, quyền riêng tư và tuân thủ](../00-Governance/SECURITY-PRIVACY-AND-COMPLIANCE-CONTROLS.md)
-- [Tiêu chuẩn công cụ ITSM, hệ thống hồ sơ và bằng chứng](../00-Governance/ITSM-TOOLING-AND-EVIDENCE-STANDARD.md)
-- [Quản lý nhân sự, năng lực và phạm vi hỗ trợ](../09-Training-Audit/WORKFORCE-COMPETENCY-AND-COVERAGE.md)
-- [Quản lý tài chính dịch vụ](../04-Governance/SERVICE-FINANCIAL-MANAGEMENT.md)
-- [Từ điển KPI và tiêu chuẩn tính toán](../07-KPI-Reporting/KPI-METRIC-DICTIONARY-AND-CALCULATION.md)
-- [Kế hoạch bảo đảm dịch vụ và kiểm thử kiểm soát](../04-Governance/SERVICE-ASSURANCE-AND-CONTROL-TEST-PLAN.md)
-- [Kế hoạch kiểm thử triển khai và nghiệm thu](../IMPLEMENTATION-ACCEPTANCE-TEST-PLAN.md)
+- [Kiểm soát hợp đồng, SOW và dịch vụ thương mại](00-Governance/CONTRACT-AND-SOW-MANAGEMENT.md)
+- [Ma trận phân quyền và thẩm quyền phê duyệt](00-Governance/DELEGATION-OF-AUTHORITY-MATRIX.md)
+- [Tiêu chuẩn kiểm soát an toàn thông tin, quyền riêng tư và tuân thủ](00-Governance/SECURITY-PRIVACY-AND-COMPLIANCE-CONTROLS.md)
+- [Tiêu chuẩn công cụ ITSM, hệ thống hồ sơ và bằng chứng](00-Governance/ITSM-TOOLING-AND-EVIDENCE-STANDARD.md)
+- [Quản lý nhân sự, năng lực và phạm vi hỗ trợ](09-Training-Audit/WORKFORCE-COMPETENCY-AND-COVERAGE.md)
+- [Quản lý tài chính dịch vụ](04-Governance/SERVICE-FINANCIAL-MANAGEMENT.md)
+- [Từ điển KPI và tiêu chuẩn tính toán](07-KPI-Reporting/KPI-METRIC-DICTIONARY-AND-CALCULATION.md)
+- [Kế hoạch bảo đảm dịch vụ và kiểm thử kiểm soát](04-Governance/SERVICE-ASSURANCE-AND-CONTROL-TEST-PLAN.md)
+- [Kế hoạch kiểm thử triển khai và nghiệm thu](IMPLEMENTATION-ACCEPTANCE-TEST-PLAN.md)
 
 ## 12. Quản trị phát hành
 
