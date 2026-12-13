@@ -13,3 +13,8 @@
 ---
 **Approval:** Process Owner [Pending] | Reviewer [Pending] | Approver [Pending] | Effective date [Pending].
 **Use condition:** approve this SOP, configure customer-specific scope/authority/SLA, identify the system of record and train affected staff before operational use.
+
+## Related forms and records
+FRM-008 — Risk & Gap Register; FRM-024 — Supplier & Service Dependency Assessment; FRM-030 — Control Test, Finding & CAPA.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
