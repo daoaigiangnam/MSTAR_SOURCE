@@ -11,6 +11,17 @@
 | Phê duyệt chuyển giao/cutover | C | R | C | C | A |
 | Phê duyệt xử lý dữ liệu | C | R | I | A/R | A* |
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Thông báo chấm dứt] --> B[Xác thực hợp đồng và chỉ định Exit Manager]
+ B --> C[Kiểm kê phạm vi chuyển giao và nghĩa vụ]
+ C --> D[Lập kế hoạch cutover, liên tục dịch vụ và xử lý dữ liệu]
+ D --> E[Nhận phê duyệt nội bộ và khách hàng]
+ E --> F[Thực hiện kế hoạch kết thúc]
+```
+
 ## Đầu vào và luồng
 Hợp đồng, thông báo, kiểm kê dịch vụ, quyền sở hữu tài sản/dữ liệu, ticket/change/risk còn mở, điều khoản nhà cung cấp, nghĩa vụ lưu giữ và thông tin bên tiếp nhận. Luồng: Thông báo → xác thực điều khoản → chỉ định Exit Owner → xác định luồng công việc → thống nhất cutover/chuyển giao → duyệt kế hoạch kết thúc.
 
