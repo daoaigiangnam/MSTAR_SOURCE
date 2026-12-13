@@ -44,3 +44,6 @@ Close only when fulfillment or rejection outcome is documented, approvals and re
 FRM-010 — Daily Operations & Shift Handover where shift transfer applies; ITSM request, entitlement and approval records.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Escalation and exception handling
+Escalate requests that exceed catalog entitlement, volume, cost, risk, SLA or delegated authority to the Service Manager and appropriate customer approver. Security-sensitive access, data export and production changes must be routed to their dedicated approval process; never fulfil while approval is pending.
