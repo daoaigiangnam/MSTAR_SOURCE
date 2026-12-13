@@ -69,12 +69,12 @@ Incident closes only when service restoration or disposition is validated, impac
 flowchart TD
  A[Incident detected] --> B[Assess impact and priority]
  B --> C{Major / security incident?}
- C -- Yes --> D[Incident command and escalation]
+ C -- Yes --> D[Incident command and<br/>escalation]
  C -- No --> E[Assign resolver]
  D --> F[Contain and restore]
  E --> F
  F --> G[Validate service and notify]
- G --> H[Review / problem / corrective actions]
+ G --> H[Review / problem /<br/>corrective actions]
 ```
 
 
