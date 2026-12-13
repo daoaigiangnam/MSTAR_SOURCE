@@ -21,3 +21,8 @@
 ---
 **Approval:** Process Owner [Pending] | Reviewer [Pending] | Approver [Pending] | Effective date [Pending].
 **Use condition:** approve this SOP, configure customer-specific scope/authority/SLA, identify the system of record and train affected staff before operational use.
+
+## Related forms and records
+FRM-016 — SLA/KPI Scorecard; FRM-029 — KPI Data Quality & SLA Validation; raw source extract.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
