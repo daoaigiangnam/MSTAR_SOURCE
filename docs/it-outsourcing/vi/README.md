@@ -1,174 +1,139 @@
-# Khung Quản lý Dịch vụ Thuê ngoài CNTT
+# Khung Quản lý Dịch vụ Thuê ngoài CNTT — MSTAR
 
-**Mã khung:** MSTAR-ITOS-FWK-001  
-**Phiên bản:** 1.0.0 (Đường cơ sở kiểm soát ban đầu)  
-**Trạng thái:** Dự thảo để rà soát nội bộ  
-**Đơn vị sở hữu:** Quản lý Dịch vụ CNTT / Vận hành Dịch vụ  
-**Phạm vi áp dụng:** Dịch vụ thuê ngoài CNTT, Nhà cung cấp Dịch vụ Quản lý (MSP), Hỗ trợ CNTT, Hạ tầng, Mạng, Cloud và Vận hành An toàn thông tin.
-
-> Đây là bản tiếng Việt tương ứng với tài liệu gốc. Mã quy trình, mã biểu mẫu và tên file nguồn được giữ nguyên để bảo đảm khả năng đối chiếu.
+**Mã khung:** MSTAR-ITOS-FWK-001 | **Phiên bản:** 1.0.0 | **Trạng thái:** Dự thảo để rà soát nội bộ  
+**Chủ sở hữu:** Quản lý Dịch vụ CNTT / Vận hành Dịch vụ  
+**Phạm vi:** IT Outsourcing, MSP, IT Support, Infrastructure, Network, Cloud và Security Operations.
 
 ## 1. Mục đích
+Khung này xác định mô hình vận hành có kiểm soát, có thể lặp lại cho toàn bộ vòng đời khách hàng và dịch vụ: đánh giá cơ hội, hợp đồng, chuyển đổi, cung cấp dịch vụ ổn định, quản trị, cải tiến liên tục và kết thúc. Mục tiêu là bảo đảm dịch vụ nằm trong phạm vi đã duyệt; môi trường khách hàng được tiếp nhận với rủi ro và truy cập được ghi nhận; công việc truy vết qua hồ sơ có thẩm quyền; SLA/trách nhiệm/phê duyệt đo lường được; truy cập đặc quyền/dữ liệu/thay đổi được kiểm soát; dịch vụ không phụ thuộc một cá nhân; và kết thúc hợp đồng an toàn, có kế hoạch và bằng chứng.
 
-Khung này xác định mô hình vận hành có kiểm soát và có thể lặp lại cho toàn bộ vòng đời khách hàng và dịch vụ: đánh giá cơ hội, ký kết hợp đồng, chuyển giao, cung cấp dịch vụ ổn định, quản trị, cải tiến liên tục và kết thúc dịch vụ.
-
-Khung được xây dựng nhằm bảo đảm:
-- dịch vụ được cung cấp trong phạm vi đã được phê duyệt rõ ràng;
-- môi trường khách hàng được tiếp nhận với các rủi ro đã biết và quyền truy cập được ghi nhận;
-- mọi công việc có thể truy vết thông qua hồ sơ quản lý dịch vụ có thẩm quyền;
-- mức dịch vụ, trách nhiệm và phê duyệt có thể đo lường;
-- quyền truy cập đặc quyền, dữ liệu khách hàng và thay đổi vận hành được kiểm soát;
-- dịch vụ duy trì khả năng hoạt động khi nhân sự vắng mặt hoặc nghỉ việc; và
-- việc kết thúc hợp đồng được lập kế hoạch, bảo đảm an toàn và có bằng chứng.
-
-## 2. Cấu trúc phân cấp của khung
-
+## 2. Cấu trúc tài liệu
 | Cấp | Tài liệu được kiểm soát | Mục đích |
 |---|---|---|
-| L1 | Chính sách và tiêu chuẩn quản trị | Các nguyên tắc bắt buộc, thẩm quyền và yêu cầu kiểm soát |
-| L2 | Quy trình | Luồng công việc đầu-cuối, điều kiện kích hoạt, vai trò, kiểm soát và đầu ra |
-| L3 | SOP / Hướng dẫn công việc | Các bước thao tác và điểm ra quyết định ở cấp thực thi |
-| L4 | Biểu mẫu / Hồ sơ / Bằng chứng | Biểu mẫu được phê duyệt, sổ đăng ký, nhật ký và bằng chứng hoàn thành |
+| L1 | Chính sách và tiêu chuẩn quản trị | Nguyên tắc bắt buộc, thẩm quyền và kiểm soát |
+| L2 | Quy trình | Workflow đầu-cuối, điều kiện kích hoạt, vai trò, kiểm soát, đầu ra |
+| L3 | SOP / Hướng dẫn công việc | Các bước thao tác và điểm quyết định |
+| L4 | Biểu mẫu / Hồ sơ / Bằng chứng | Mẫu, sổ đăng ký, log và chứng minh hoàn thành |
 
-## 3. Vòng đời dịch vụ
-
-1. **TRƯỚC KHI CUNG CẤP DỊCH VỤ (PRE-SERVICE):** đánh giá cơ hội, tìm hiểu yêu cầu, đánh giá môi trường, tính chi phí dịch vụ và phê duyệt hợp đồng/SLA.
-2. **CHUYỂN ĐỔI VÀ TIẾP NHẬN (TRANSITION & ONBOARDING):** bàn giao khách hàng, kiểm kê tài sản và quan hệ phụ thuộc, thiết lập quyền truy cập an toàn và tài liệu, xử lý các khoảng trống chuyển đổi và phê duyệt Go-live.
-3. **VẬN HÀNH DỊCH VỤ (SERVICE OPERATIONS):** vận hành Service Desk, sự cố, yêu cầu, vấn đề, thay đổi, giám sát, bảo trì, sao lưu/khôi phục và kiểm soát truy cập.
-4. **QUẢN TRỊ DỊCH VỤ (SERVICE GOVERNANCE):** đo lường SLA/KPI, báo cáo và rà soát dịch vụ, quản lý rủi ro/tuân thủ và thúc đẩy cải tiến.
-5. **KẾT THÚC DỊCH VỤ (SERVICE EXIT):** lập kế hoạch chấm dứt, chuyển giao dịch vụ/tài sản/dữ liệu/tri thức, thu hồi quyền truy cập, đối soát nghĩa vụ và đóng dịch vụ chính thức.
+## 3. Vòng đời
+1. **TRƯỚC DỊCH VỤ:** đánh giá cơ hội, yêu cầu, hạ tầng, chi phí và phê duyệt hợp đồng/SLA.
+2. **CHUYỂN ĐỔI & TIẾP NHẬN:** bàn giao khách hàng, khảo sát tài sản/phụ thuộc, thiết lập truy cập an toàn/tài liệu, xử lý khoảng trống và phê duyệt Go-live.
+3. **VẬN HÀNH DỊCH VỤ:** Service Desk, Incident, Request, Problem, Change, monitoring, maintenance, backup/recovery và access control.
+4. **QUẢN TRỊ DỊCH VỤ:** đo SLA/KPI, báo cáo/rá soát, quản lý rủi ro/tuân thủ và cải tiến.
+5. **KẾT THÚC DỊCH VỤ:** lập kế hoạch chấm dứt, chuyển giao dịch vụ/tài sản/dữ liệu/tri thức, thu hồi truy cập, đối soát nghĩa vụ và đóng chính thức.
 
 ## 4. Danh mục quy trình
-
 | Mã | Quy trình |
 |---|---|
-| PRE-01 | Đánh giá và sàng lọc khách hàng/cơ hội |
-| PRE-02 | Đánh giá yêu cầu và phạm vi dịch vụ |
-| PRE-03 | Đánh giá hạ tầng CNTT |
-| PRE-04 | Đề xuất dịch vụ, giải pháp và tính giá |
-| PRE-05 | Quản lý hợp đồng, SLA và danh mục dịch vụ |
-| ONB-01 | Bàn giao khách hàng từ Kinh doanh sang Vận hành |
-| ONB-02 | Khảo sát và thiết lập đường cơ sở hạ tầng |
-| ONB-03 | Tiếp nhận danh tính, quyền truy cập và thông tin xác thực |
-| ONB-04 | Thiết lập tài liệu, CMDB và tri thức |
-| ONB-05 | Chuyển đổi dịch vụ, nghiệm thu và Go-live |
-| OPS-01 | Quản lý Service Desk và ticket |
-| OPS-02 | Quản lý sự cố (Incident Management) |
-| OPS-03 | Quản lý yêu cầu dịch vụ (Service Request) |
-| OPS-04 | Quản lý vấn đề (Problem Management) |
-| OPS-05 | Quản lý thay đổi và phát hành |
-| OPS-06 | Quản lý giám sát và sự kiện |
-| OPS-07 | Bảo trì phòng ngừa |
-| OPS-08 | Sao lưu, khôi phục và khôi phục thảm họa (DR) |
-| OPS-09 | Quản trị truy cập, an toàn thông tin và thiết bị đầu cuối |
+| PRE-01 | Đánh giá và Sàng lọc Khách hàng |
+| PRE-02 | Đánh giá Yêu cầu và Phạm vi Dịch vụ |
+| PRE-03 | Đánh giá Hạ tầng CNTT |
+| PRE-04 | Đề xuất Dịch vụ, Giải pháp và Tính Chi phí |
+| PRE-05 | Quản lý Hợp đồng, SLA và Danh mục Dịch vụ |
+| ONB-01 | Bàn giao Khách hàng từ Kinh doanh sang Vận hành |
+| ONB-02 | Khảo sát và Thiết lập Đường cơ sở Hạ tầng |
+| ONB-03 | Tiếp nhận Truy cập, Danh tính và Thông tin xác thực |
+| ONB-04 | Thiết lập Tài liệu, CMDB và Tri thức |
+| ONB-05 | Chuyển đổi Dịch vụ, Nghiệm thu và Go-live |
+| OPS-01 | Quản lý Service Desk và Ticket |
+| OPS-02 | Quản lý Sự cố |
+| OPS-03 | Quản lý Yêu cầu Dịch vụ |
+| OPS-04 | Quản lý Vấn đề |
+| OPS-05 | Quản lý Thay đổi và Phát hành |
+| OPS-06 | Quản lý Giám sát và Sự kiện |
+| OPS-07 | Bảo trì Phòng ngừa |
+| OPS-08 | Sao lưu, Khôi phục và Khôi phục Thảm họa |
+| OPS-09 | Quản trị Truy cập, An toàn Thông tin và Endpoint |
 | GOV-01 | Quản lý SLA và KPI |
-| GOV-02 | Báo cáo dịch vụ và họp rà soát với khách hàng |
-| GOV-03 | Quản lý rủi ro, tuân thủ và nhà cung cấp |
-| GOV-04 | Cải tiến dịch vụ liên tục |
-| EXT-01 | Chấm dứt hợp đồng và lập kế hoạch kết thúc dịch vụ |
-| EXT-02 | Bàn giao dịch vụ, tài sản, dữ liệu và tri thức |
-| EXT-03 | Thu hồi quyền truy cập, đối soát và đóng dịch vụ |
+| GOV-02 | Báo cáo Dịch vụ và Rà soát Khách hàng |
+| GOV-03 | Quản lý Rủi ro, Tuân thủ và Nhà cung cấp |
+| GOV-04 | Cải tiến Dịch vụ Liên tục |
+| EXT-01 | Chấm dứt Hợp đồng và Lập kế hoạch Kết thúc |
+| EXT-02 | Bàn giao Dịch vụ, Tài sản, Dữ liệu và Tri thức |
+| EXT-03 | Thu hồi Truy cập, Đối soát và Đóng Dịch vụ |
 
 ## 5. Mô hình kiểm soát bắt buộc
+Mỗi quy trình phải định nghĩa: trigger/entry criteria; input và nguồn có thẩm quyền; process owner/executor/approver/consulted/informed; các bước/cổng quyết định/escalation; kiểm soát tác động khách hàng/Security; mục tiêu thời gian/SLA nếu hợp đồng áp dụng; output/evidence/vị trí lưu giữ; ngoại lệ/thẩm quyền; KPI và chu kỳ rà soát.
 
-Mỗi quy trình phải xác định:
-- điều kiện kích hoạt và điều kiện bắt đầu;
-- đầu vào bắt buộc và nguồn dữ liệu có thẩm quyền;
-- chủ sở hữu quy trình, người thực hiện, người phê duyệt và các bên được tham vấn/nhận thông tin;
-- các bước thực hiện, điểm quyết định và tuyến chuyển cấp;
-- kiểm soát ảnh hưởng đến khách hàng và an toàn thông tin;
-- thời gian mục tiêu / SLA khi được quy định trong hợp đồng;
-- đầu ra, bằng chứng bắt buộc và nơi lưu trữ;
-- cách xử lý ngoại lệ và thẩm quyền phê duyệt;
-- KPI và chu kỳ rà soát.
-
-**Không thực hiện công việc vận hành không có hồ sơ:** công việc ảnh hưởng đến khách hàng phải truy vết được tới ticket, thay đổi đã phê duyệt, hồ sơ sự cố, lệnh công việc bảo trì hoặc hồ sơ được phê duyệt khác. Công việc khẩn cấp phải được ghi nhận hồi tố trong khoảng thời gian xử lý thay đổi khẩn cấp đã quy định.
+**Không thực hiện công việc vận hành không có hồ sơ:** công việc ảnh hưởng khách hàng phải truy vết tới ticket, Change đã duyệt, Incident record, maintenance work order hoặc hồ sơ được duyệt khác. Công việc khẩn cấp phải được ghi nhận hồi tố trong thời hạn emergency-change đã định nghĩa.
 
 ## 6. Hồ sơ và hệ thống có thẩm quyền
+Tổ chức phải chỉ định system of record cho từng lớp dữ liệu:
+- ITSM: ticket, Incident, Request, Problem, Change, SLA, service record và trao đổi khách hàng.
+- Monitoring: telemetry, lịch sử cảnh báo và bằng chứng availability.
+- CMDB/Asset Register: CI, ownership, dependency và lifecycle.
+- Document Repository: hợp đồng, quy trình, sơ đồ, báo cáo và bằng chứng bàn giao.
+- Vault/PAM: credentials, secrets, privileged sessions và access audit.
+- Collaboration: chỉ điều phối; quyết định ảnh hưởng dịch vụ phải được ghi vào system of record.
 
-Tổ chức phải chỉ định hệ thống lưu trữ hồ sơ chính thức cho từng nhóm dữ liệu. Khuyến nghị phân tách:
-- Nền tảng ITSM: ticket, sự cố, yêu cầu, vấn đề, thay đổi, SLA, hồ sơ dịch vụ và trao đổi với khách hàng;
-- Nền tảng giám sát: dữ liệu telemetry, lịch sử cảnh báo và bằng chứng tính sẵn sàng;
-- CMDB / sổ đăng ký tài sản: cấu hình, chủ sở hữu, quan hệ phụ thuộc và vòng đời;
-- Kho tài liệu được phê duyệt: hợp đồng, quy trình, sơ đồ, báo cáo và bằng chứng bàn giao;
-- Vault / PAM: thông tin xác thực, bí mật, phiên truy cập đặc quyền và nhật ký truy cập;
-- Nền tảng cộng tác: chỉ dùng để phối hợp; các quyết định ảnh hưởng đến dịch vụ phải được cập nhật vào hệ thống hồ sơ chính thức.
-
-Tên công cụ trong khung chỉ mang tính minh họa. Ban quản lý phải chính thức chỉ định hệ thống thực tế dùng trong môi trường Production và chủ sở hữu dữ liệu của hệ thống đó.
+Tên công cụ trong khung chỉ mang tính minh họa. Ban quản lý phải chính thức chỉ định hệ thống Production và Data Owner thực tế.
 
 ## 7. Kiểm soát tài liệu
-
-| Trường thông tin | Giá trị |
+| Trường | Giá trị |
 |---|---|
-| Chủ sở hữu tài liệu | Quản lý Dịch vụ CNTT |
-| Người phê duyệt | Trưởng bộ phận CNTT / Giám đốc Dịch vụ |
-| Chu kỳ rà soát | Ít nhất hằng năm và sau sự cố lớn, phát hiện kiểm toán hoặc thay đổi đáng kể mô hình dịch vụ |
+| Chủ sở hữu | Quản lý Dịch vụ CNTT |
+| Người phê duyệt | Head of IT / Service Director |
+| Chu kỳ rà soát | Ít nhất hằng năm và sau Major Incident, audit finding hoặc thay đổi mô hình dịch vụ trọng yếu |
 | Phân loại | Nội bộ |
-| Quy tắc phiên bản | Major.Minor.Patch |
-| Kiểm soát thay đổi | Nhật ký thay đổi kèm phê duyệt được ghi nhận |
-| Bản bị thay thế | Đánh dấu hết hiệu lực và ngăn việc tiếp tục sử dụng trong vận hành |
+| Phiên bản | Major.Minor.Patch |
+| Kiểm soát thay đổi | Change log và phê duyệt được ghi nhận |
+| Bản thay thế | Đánh dấu hết hiệu lực và ngăn sử dụng vận hành |
 
 ## 8. Phê duyệt và triển khai
+Nội dung repository là **đường cơ sở dự thảo có kiểm soát**, không chứng minh tổ chức đã phê duyệt hoặc triển khai. Trước Production:
+1. Gán Process Owner và approver cụ thể.
+2. Đối chiếu kiểm soát với từng hợp đồng và pháp luật áp dụng.
+3. Xác định mục tiêu phản hồi/khôi phục và giờ hỗ trợ thực tế.
+4. Cấu hình system of record và access control.
+5. Pilot với một khách hàng, thu thập evidence và điều chỉnh.
+6. Nhận phê duyệt Ban quản lý và công bố ngày hiệu lực.
 
-Nội dung trong repository này là **đường cơ sở dự thảo có kiểm soát**, không phải bằng chứng tổ chức đã phê duyệt hoặc triển khai. Trước khi áp dụng Production:
-1. chỉ định chủ sở hữu và người phê duyệt cụ thể cho từng quy trình;
-2. đối chiếu kiểm soát với từng hợp đồng và quy định pháp luật áp dụng;
-3. xác định mục tiêu phản hồi/khôi phục thực tế và giờ hỗ trợ;
-4. cấu hình hệ thống hồ sơ chính thức và kiểm soát truy cập đã chọn;
-5. thí điểm với một khách hàng, thu thập bằng chứng và hiệu chỉnh;
-6. nhận phê duyệt của Ban quản lý và thông báo ngày hiệu lực.
-
-## 9. Cấu trúc repository
-
-- `00-Governance/`: chính sách, vai trò, RACI, phân quyền phê duyệt, mô hình kiểm soát và kiểm soát tài liệu.
-- `01-Pre-Service/`: từ đánh giá cơ hội đến hợp đồng/SLA.
-- `02-Onboarding/`: chuyển đổi và nghiệm thu khách hàng.
-- `03-Operations/`: quy trình cung cấp dịch vụ hằng ngày.
-- `04-Governance/`: đo lường dịch vụ, báo cáo, rủi ro và cải tiến.
-- `05-Exit/`: chấm dứt và kết thúc dịch vụ có kiểm soát.
-- `06-Templates/`: biểu mẫu vận hành và sổ đăng ký.
-- `07-KPI-Reporting/`: từ điển chỉ số và tiêu chuẩn báo cáo.
-- `08-Customer-Runbook/`: mẫu Service Pack theo từng khách hàng.
-- `09-Training-Audit/`: tiêu chuẩn năng lực, đào tạo và kiểm toán.
-- `SOP/`: thư viện SOP chi tiết, RACI cấp quy trình, mẫu SLA/OLA, lưu đồ vòng đời và checklist vận hành.
+## 9. Bản đồ thư mục
+- [00-Governance](00-Governance/): chính sách, vai trò, RACI, phân quyền, kiểm soát và quản lý tài liệu.
+- [01-Pre-Service](01-Pre-Service/): đánh giá cơ hội tới hợp đồng/SLA.
+- [02-Onboarding](02-Onboarding/): chuyển đổi và nghiệm thu khách hàng.
+- [03-Operations](03-Operations/): vận hành dịch vụ hằng ngày.
+- [04-Governance](04-Governance/): đo lường, báo cáo, rủi ro và cải tiến.
+- [05-Exit](05-Exit/): chấm dứt và kết thúc có kiểm soát.
+- [06-Templates](06-Templates/): biểu mẫu và sổ đăng ký.
+- [07-KPI-Reporting](07-KPI-Reporting/): từ điển chỉ số và chuẩn báo cáo.
+- [08-Customer-Runbook](08-Customer-Runbook/): mẫu Service Pack khách hàng.
+- [09-Training-Audit](09-Training-Audit/): năng lực, đào tạo và kiểm toán.
+- [SOP](SOP/): thư viện SOP, RACI, mẫu SLA/OLA, lưu đồ và checklist.
 
 ## 10. Thư viện SOP chi tiết
-
-Hướng dẫn công việc vận hành được quản lý riêng, không gộp chung với phần mô tả vòng đời:
-- [Danh mục thư viện SOP](SOP/README.md)
-- [Tiêu chuẩn quản trị SOP](SOP/00-SOP-GOVERNANCE-STANDARD.md)
-- [SOP trước khi cung cấp dịch vụ](SOP/01-PRE-SERVICE-SOPS.md)
-- [SOP tiếp nhận khách hàng](SOP/02-ONBOARDING-SOPS.md)
-- [SOP vận hành dịch vụ](SOP/03-SERVICE-OPERATIONS-SOPS.md)
-- [SOP quản trị dịch vụ](SOP/04-SERVICE-GOVERNANCE-SOPS.md)
-- [SOP kết thúc dịch vụ](SOP/05-SERVICE-EXIT-SOPS.md)
+- [Mục lục thư viện SOP](SOP/README.md)
+- [Tiêu chuẩn Quản trị SOP](SOP/00-SOP-GOVERNANCE-STANDARD.md)
+- [SOP Trước Dịch vụ](SOP/01-PRE-SERVICE-SOPS.md)
+- [SOP Tiếp nhận](SOP/02-ONBOARDING-SOPS.md)
+- [SOP Vận hành](SOP/03-SERVICE-OPERATIONS-SOPS.md)
+- [SOP Quản trị](SOP/04-SERVICE-GOVERNANCE-SOPS.md)
+- [SOP Kết thúc](SOP/05-SERVICE-EXIT-SOPS.md)
 - [Ma trận RACI cấp quy trình](SOP/06-PROCESS-RACI-MATRIX.md)
-- [Mẫu danh mục SLA / OLA / Dịch vụ](SOP/07-SLA-OLA-CATALOG-TEMPLATE.md)
-- [Checklist vận hành](SOP/08-OPERATIONAL-CHECKLISTS.md)
-- [Lưu đồ vòng đời](SOP/09-LIFECYCLE-FLOWCHARTS.md)
+- [Mẫu SLA / OLA / Danh mục](SOP/07-SLA-OLA-CATALOG-TEMPLATE.md)
+- [Checklist Vận hành](SOP/08-OPERATIONAL-CHECKLISTS.md)
+- [Lưu đồ Vòng đời](SOP/09-LIFECYCLE-FLOWCHARTS.md)
+- [Ma trận Kiểm thử Kiểm soát và Kiểm toán](SOP/10-CONTROL-TEST-AUDIT-MATRIX.md)
+- [Lưu đồ Cấp Quy trình — 26 quy trình](SOP/11-PROCESS-LEVEL-FLOWCHARTS.md)
+- [Sổ đăng ký 26 SOP độc lập](SOP/Processes/README.md)
 - [Biểu mẫu FRM-001 đến FRM-020](06-Templates/FRM-001-020-FILLABLE-FORMS.md)
 - [Biểu mẫu mở rộng FRM-021 đến FRM-030](06-Templates/FRM-021-030-EXTENDED-FORMS.md)
 - [Danh mục FRM-001 đến FRM-030](06-Templates/FRM-001-020-TEMPLATE-CATALOG.md)
 
-Tham khảo [Sổ đăng ký quy trình tổng thể](00-Governance/PROCESS-REGISTER.md), [Chính sách vận hành](00-Governance/IT-OUTSOURCING-POLICY.md) và [Lộ trình triển khai](IMPLEMENTATION-ROADMAP.md).
-
-- [Mô hình vận hành các tuyến dịch vụ MSTAR](SERVICE-LINE-OPERATING-MODEL.md) — các nhóm B2P/B2C, trách nhiệm L1-L6 và nguyên tắc định tuyến.
-
-- [Danh mục SOP độc lập — đủ 26 quy trình](SOP/Processes/README.md)
-
-## 11. Các tiêu chuẩn kiểm soát liên chức năng
-
-Các tiêu chuẩn này hỗ trợ và ràng buộc 26 quy trình vòng đời:
-- [Kiểm soát hợp đồng, SOW và dịch vụ thương mại](00-Governance/CONTRACT-AND-SOW-MANAGEMENT.md)
-- [Ma trận phân quyền và thẩm quyền phê duyệt](00-Governance/DELEGATION-OF-AUTHORITY-MATRIX.md)
-- [Tiêu chuẩn kiểm soát an toàn thông tin, quyền riêng tư và tuân thủ](00-Governance/SECURITY-PRIVACY-AND-COMPLIANCE-CONTROLS.md)
-- [Tiêu chuẩn công cụ ITSM, hệ thống hồ sơ và bằng chứng](00-Governance/ITSM-TOOLING-AND-EVIDENCE-STANDARD.md)
-- [Quản lý nhân sự, năng lực và phạm vi hỗ trợ](09-Training-Audit/WORKFORCE-COMPETENCY-AND-COVERAGE.md)
-- [Quản lý tài chính dịch vụ](04-Governance/SERVICE-FINANCIAL-MANAGEMENT.md)
-- [Từ điển KPI và tiêu chuẩn tính toán](07-KPI-Reporting/KPI-METRIC-DICTIONARY-AND-CALCULATION.md)
-- [Kế hoạch bảo đảm dịch vụ và kiểm thử kiểm soát](04-Governance/SERVICE-ASSURANCE-AND-CONTROL-TEST-PLAN.md)
-- [Kế hoạch kiểm thử triển khai và nghiệm thu](IMPLEMENTATION-ACCEPTANCE-TEST-PLAN.md)
+## 11. Chuẩn kiểm soát liên chức năng
+- [Quản lý Hợp đồng và SOW](00-Governance/CONTRACT-AND-SOW-MANAGEMENT.md)
+- [Ma trận Phân quyền và Thẩm quyền Phê duyệt](00-Governance/DELEGATION-OF-AUTHORITY-MATRIX.md)
+- [An toàn thông tin, Quyền riêng tư và Tuân thủ](00-Governance/SECURITY-PRIVACY-AND-COMPLIANCE-CONTROLS.md)
+- [Công cụ ITSM và Tiêu chuẩn Bằng chứng](00-Governance/ITSM-TOOLING-AND-EVIDENCE-STANDARD.md)
+- [Quản lý Nhân lực và Năng lực](09-Training-Audit/WORKFORCE-COMPETENCY-AND-COVERAGE.md)
+- [Quản lý Tài chính Dịch vụ](04-Governance/SERVICE-FINANCIAL-MANAGEMENT.md)
+- [Từ điển KPI và Tính toán](07-KPI-Reporting/KPI-METRIC-DICTIONARY-AND-CALCULATION.md)
+- [Đảm bảo Dịch vụ và Kiểm thử Kiểm soát](04-Governance/SERVICE-ASSURANCE-AND-CONTROL-TEST-PLAN.md)
+- [Kế hoạch Kiểm thử Nghiệm thu](IMPLEMENTATION-ACCEPTANCE-TEST-PLAN.md)
+- [Mô hình Vận hành theo Tuyến Dịch vụ B2P/B2C](SERVICE-LINE-OPERATING-MODEL.md)
 
 ## 12. Quản trị phát hành
+Khung vẫn ở trạng thái **Dự thảo để rà soát có kiểm soát** cho đến khi có checklist phát hành, pilot acceptance, phân công owner, ánh xạ hợp đồng riêng khách hàng, rà soát Security và phê duyệt Ban quản lý. Hoàn tất tài liệu không đồng nghĩa đã triển khai vận hành hoặc được chứng nhận.
 
-Khung vẫn ở trạng thái **Dự thảo để rà soát có kiểm soát** cho đến khi có bằng chứng về checklist phát hành, nghiệm thu pilot, phân công chủ sở hữu, ánh xạ hợp đồng theo khách hàng, rà soát an toàn thông tin và phê duyệt của Ban quản lý. Hoàn thành bộ tài liệu không đồng nghĩa với việc đã triển khai vận hành hoặc được chứng nhận.
+## 13. Tài liệu gốc tiếng Anh
+Bản tiếng Anh được duy trì tại thư mục cha của thư mục tiếng Việt. Hai ngôn ngữ dùng chung mã quy trình, biểu mẫu và mã kiểm soát để thuận tiện đối chiếu.
