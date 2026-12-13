@@ -50,8 +50,23 @@ Tỷ lệ sự cố lặp lại; thời gian có workaround; tuổi Problem; ho�
 ## 8. Cổng kết thúc
 Chỉ đóng khi nguyên nhân/mức độ chưa chắc chắn được ghi nhận, workaround hoặc phương án sửa lỗi lâu dài được xác định, hành động bắt buộc đã xác minh hoặc rủi ro được chấp nhận, tri thức/CMDB đã cập nhật.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-026 — RCA Vấn đề và Hành động Khắc phục; hồ sơ Incident, lỗi đã biết và Change liên kết.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-026 — RCA Vấn đề và Hành động Khắc phục
+Mã Problem / sự cố liên kết / dịch vụ / CI:  
+Mô tả vấn đề / ảnh hưởng kinh doanh / phạm vi:  
+Dòng thời gian / bằng chứng nguồn / lịch sử thay đổi:  
+Giả thuyết / kiểm thử / kết quả / độ tin cậy:  
+Nguyên nhân đã xác nhận / yếu tố góp phần / nội dung chưa rõ:  
+Giải pháp tạm thời / lỗi đã biết / rủi ro / ngày hết hạn:  
+Phương án khắc phục lâu dài / tham chiếu thay đổi:  
+Hành động khắc phục / phòng ngừa / người phụ trách / hạn:  
+Chỉ số hiệu quả / cửa sổ quan sát / kiểm thử lại:  
+Rà soát / phê duyệt / quyết định đóng:
 
 ## Chuyển cấp và ngoại lệ
 Chuyển cấp ảnh hưởng khách hàng lớn, nghi ngờ xâm phạm Security, kiểm thử chẩn đoán không an toàn, tranh chấp nguyên nhân, nhà cung cấp không hợp tác, hành động khắc phục rủi ro cao quá hạn hoặc tái diễn tới Service Manager/chuyên gia liên quan. Khắc phục lâu dài phải đi qua Change Management.
