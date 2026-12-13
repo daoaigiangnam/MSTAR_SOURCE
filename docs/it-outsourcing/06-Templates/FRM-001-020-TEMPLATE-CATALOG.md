@@ -1,4 +1,4 @@
-# FRM-001 to FRM-020 — Template Catalog
+# FRM-001 to FRM-030 — Template Catalog
 
 Never include secret values. Convert these schemas to controlled forms in the chosen ITSM/document platform.
 
@@ -24,5 +24,16 @@ Never include secret values. Convert these schemas to controlled forms in the ch
 | FRM-018 | Improvement | Source, baseline, outcome, benefit, effort, risk, sponsor, owner, milestones, verified result |
 | FRM-019 | Exit Checklist | Contract, service, asset, data, knowledge, access, suppliers, finance, acceptance |
 | FRM-020 | Closure Certificate | End date, receiver, handover, data disposition, revocation, assets, obligations, approvals |
+
+| FRM-021 | Service Solution & Costing Approval | Demand, staffing, cost model, pricing, margin, capacity, assumptions, approvals |
+| FRM-022 | Contract Obligation Register | Clause, obligation, owner, due date, process, evidence, consequence, status |
+| FRM-023 | Workforce Competency & Coverage | Role, primary/backup, skills, assessment, authorization, shift, training |
+| FRM-024 | Supplier & Service Dependency | Supplier, service, support, access, security, continuity, SLA dependency |
+| FRM-025 | Monitoring Coverage & Alert Matrix | CI, metric, threshold, routing, suppression, collector, test, coverage gap |
+| FRM-026 | Problem RCA & Corrective Action | Incidents, evidence, hypothesis, cause, workaround, actions, effectiveness |
+| FRM-027 | Data Transfer & Security Exception | Data class, purpose, recipient, transfer, approval, retention, deletion |
+| FRM-028 | Monthly Service Financial Reconciliation | Billing unit, volume, rates, overage, credits, source, certification |
+| FRM-029 | KPI Data Quality & SLA Validation | Metric, source, population, numerator, denominator, exclusions, recalculation |
+| FRM-030 | Control Test, Finding & CAPA | Control, sample, evidence, result, severity, root cause, action, retest |
 
 Universal metadata: record ID, customer ID, service, owner, date, version, status, approver, evidence reference, classification and retention rule.
