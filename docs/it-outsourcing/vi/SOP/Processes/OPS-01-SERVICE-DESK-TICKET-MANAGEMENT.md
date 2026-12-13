@@ -27,12 +27,12 @@ Kênh hỗ trợ được duyệt, ma trận danh tính/thẩm quyền khách h�
 
 ```mermaid
 flowchart TD
- A[Liên hệ / Cảnh báo] --> B[Ghi nhận và xác minh người<br/>yêu cầu]
- B --> C[Phân loại, xác định ưu tiên<br/>và liên kết CI]
- C --> D[Phân công người phụ trách<br/>và xác nhận tiếp nhận]
- D --> E[Xử lý hoặc chuyển cấp]
- E --> F[Xác thực và trao đổi kết quả]
- F --> G[Đóng ticket kèm bằng chứng]
+ A[Liên hệ / Cảnh<br/>báo] --> B[Ghi nhận và xác<br/>minh người yêu<br/>cầu]
+ B --> C[Phân loại, xác<br/>định ưu tiên và<br/>liên kết CI]
+ C --> D[Phân công người<br/>phụ trách và<br/>xác nhận tiếp<br/>nhận]
+ D --> E[Xử lý hoặc<br/>chuyển cấp]
+ E --> F[Xác thực và<br/>trao đổi kết<br/>quả]
+ F --> G[Đóng ticket kèm<br/>bằng chứng]
 ```
 
 Tiếp nhận → xác minh danh tính/ủy quyền → phân loại → xác định ưu tiên → phân công → xác nhận tiếp nhận → xử lý/chuyển cấp → xác thực → đóng.
