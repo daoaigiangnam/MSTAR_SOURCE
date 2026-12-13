@@ -1,6 +1,6 @@
 # Sổ Đăng ký SOP Độc lập theo Quy trình
 
-Mỗi quy trình dưới đây có một SOP riêng, có thể truy cập độc lập. Các bộ SOP theo vòng đời vẫn là nguồn tham chiếu cho tổng quan theo giai đoạn và bối cảnh kết hợp giữa các quy trình.
+Mỗi quy trình dưới đây có một SOP riêng, có thể sao chép và sử dụng độc lập. Mỗi SOP tích hợp trực tiếp: mục đích/phạm vi, vai trò và RACI, đầu vào, sơ đồ luồng Mermaid, hướng dẫn từng bước, kiểm soát, SLA/KPI, đầu ra/bằng chứng, điều kiện đóng, chuyển cấp/ngoại lệ, phê duyệt và biểu mẫu áp dụng đầy đủ để điền. Người đọc không cần mở file biểu mẫu riêng để tìm mẫu sử dụng. Các bộ SOP theo vòng đời chỉ đóng vai trò tham chiếu tổng quan.
 
 ## TRƯỚC KHI CUNG CẤP DỊCH VỤ
 - [PRE-01 Đánh giá và Sàng lọc Khách hàng](PRE-01-CUSTOMER-QUALIFICATION.md)
@@ -41,5 +41,8 @@ Mỗi quy trình dưới đây có một SOP riêng, có thể truy cập độc
 ## Vòng đời tài liệu
 Mọi SOP vẫn ở trạng thái Dự thảo cho đến khi chủ sở hữu quy trình, người rà soát và người phê duyệt được chỉ định hoàn tất rà soát, thẩm quyền/SLA riêng của khách hàng được ánh xạ, hệ thống hồ sơ chính thức được chỉ định và nhân sự liên quan được đào tạo. Ngày hiệu lực phải được ghi nhận trong sổ kiểm soát tài liệu.
 
-## Sơ đồ luồng được tích hợp trong từng SOP
-Mỗi SOP độc lập trong thư mục này đã tích hợp sơ đồ luồng Mermaid ngay trong nội dung quy trình. Người đọc chỉ cần mở SOP tương ứng để xem sơ đồ và hướng dẫn thực hiện tại cùng một nơi. [Danh mục 26 lưu đồ cấp quy trình](../11-PROCESS-LEVEL-FLOWCHARTS.md) được giữ lại như phụ lục tra cứu tổng hợp, không phải tài liệu bắt buộc phải mở khi đọc SOP.
+## Nguyên tắc tài liệu độc lập – đầy đủ để sao chép
+- Sơ đồ luồng Mermaid được đặt ngay trong SOP tương ứng.
+- Biểu mẫu FRM áp dụng được chèn toàn văn trong SOP dưới mục **Biểu mẫu áp dụng – bản tích hợp để sao chép**, kèm metadata hồ sơ chung và lưu ý bảo vệ thông tin xác thực.
+- Danh mục 26 lưu đồ và thư mục biểu mẫu FRM riêng vẫn được duy trì để quản trị phiên bản/tra cứu tập trung; đây không phải bước bắt buộc khi nhân viên thực hiện SOP.
+- Khi cập nhật biểu mẫu gốc, Process Owner phải đồng bộ bản tích hợp trong SOP liên quan và kiểm tra chéo mã FRM/phiên bản trước khi phát hành.
