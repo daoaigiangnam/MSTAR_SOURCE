@@ -45,8 +45,8 @@ Opportunity/RFP; customer profile; business outcomes; known scope/sites/users/vo
 flowchart TD
  A[Lead / RFP / Renewal] --> B[Register opportunity and owner]
  B --> C[Discovery and stakeholder map]
- C --> D[Capability, capacity and risk review]
- D --> E{Feasible and commercially viable?}
+ C --> D[Capability, capacity and<br/>risk review]
+ D --> E{Feasible and commercially<br/>viable?}
  E -- No --> F[Decline or document conditions]
  E -- Yes --> G[Approve pursuit and discovery]
  F --> H[Record decision and notify]
