@@ -31,3 +31,9 @@ A reporting period is closed only when source data is preserved, calculations ar
 FRM-018 — Continual Improvement Register; benefit validation and closure evidence.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+A validated KPI/SLA trend, recurring incident, customer feedback, audit finding, risk, capacity constraint, automation opportunity or service review decision.
+
+## Exit gate
+Close an improvement only after implementation evidence, baseline-to-result comparison, benefit/side-effect review, required customer acceptance and updates to affected SOPs, knowledge, monitoring or training are recorded.
