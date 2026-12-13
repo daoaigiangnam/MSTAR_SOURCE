@@ -32,3 +32,8 @@ Contract, notice, service inventory, asset/data ownership, open tickets/changes/
 ---
 **Approval:** Process Owner [Pending] | Reviewer [Pending] | Approver [Pending] | Effective date [Pending].
 **Use condition:** approve this SOP, configure customer-specific scope/authority/SLA, identify the system of record and train affected staff before operational use.
+
+## Related forms and records
+FRM-019 — Customer Exit Checklist; FRM-022 — Contract Obligation Register; approved exit plan.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
