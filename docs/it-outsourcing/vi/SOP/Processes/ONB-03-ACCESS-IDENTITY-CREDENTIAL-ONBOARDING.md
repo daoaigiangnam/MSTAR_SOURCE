@@ -48,8 +48,47 @@ Không dùng email/điện thoại cá nhân làm kênh khôi phục tổ chức
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-007 — Sổ Truy cập; FRM-023 — Năng lực và Phạm vi Hỗ trợ Nhân sự; FRM-027 — Chuyển Dữ liệu và Ngoại lệ An toàn Thông tin khi áp dụng.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-007 — Sổ Truy cập (chỉ metadata)
+Mã yêu cầu truy cập / Khách hàng:  
+Người dùng được định danh / Danh tính tổ chức:  
+Hệ thống / Môi trường / Vai trò / Đặc quyền:  
+Mục đích / Người bảo trợ / Người phê duyệt khách hàng:  
+Yêu cầu MFA / Giới hạn nguồn / PAM:  
+Tham chiếu Vault (không ghi giá trị bí mật):  
+Người cấp / Ngày cấp:  
+Ngày hết hạn / Ngày tái xác nhận:  
+Lần rà soát gần nhất / Người rà soát:  
+Ngày thu hồi / Phương thức / Bằng chứng:
+
+### FRM-023 — Ma trận Năng lực và Phạm vi Hỗ trợ Nhân sự
+Khách hàng / tower dịch vụ / vai trò / cấp L1-L6:  
+Nhân sự chính / dự phòng được chỉ định (chỉ lưu tham chiếu danh tính):  
+Kỹ năng kỹ thuật bắt buộc / tri thức riêng khách hàng / ngôn ngữ:  
+Đào tạo / chứng chỉ / ngày hết hạn:  
+Đánh giá năng lực quan sát được / người đánh giá / ngày / kết quả:  
+Tác vụ được ủy quyền / hồ sơ truy cập / tham chiếu phê duyệt:  
+Ca trực / on-call / phạm vi thay thế khi nghỉ phép:  
+Phụ thuộc vào một cá nhân / biện pháp giảm thiểu:  
+Khắc phục / chủ sở hữu / hạn / đánh giá lại:
+
+### FRM-027 — Chuyển Dữ liệu và Ngoại lệ An toàn Thông tin
+Khách hàng / chủ sở hữu dữ liệu / mã yêu cầu / mục đích:  
+Phân loại dữ liệu / nhóm dữ liệu / chủ thể dữ liệu nếu áp dụng:  
+Tập dữ liệu / sản lượng / nguồn / đích / người nhận:  
+Căn cứ pháp lý/hợp đồng và tham chiếu ủy quyền:  
+Phương thức chuyển / mã hóa / kiểm soát truy cập:  
+Tối thiểu hóa / che dữ liệu / xác thực toàn vẹn:  
+Thời hạn lưu / ngày xóa / kiểm tra legal hold:  
+Bên thứ ba/bên xử lý phụ / địa điểm:  
+Rủi ro / kiểm soát bù trừ / ngày hết hạn ngoại lệ:  
+Phê duyệt Security/Privacy / khách hàng:  
+Bằng chứng chuyển / biên nhận / xác nhận xóa:
 
 ## Điều kiện kích hoạt và đầu vào
 Nhân sự/nhà cung cấp được định danh cần quyền khách hàng, đổi vai trò, đổi đặc quyền, tái xác nhận hoặc thu hồi quyền.
