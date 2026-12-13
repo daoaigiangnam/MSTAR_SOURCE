@@ -12,6 +12,20 @@ Backup/DR Owner chịu trách nhiệm thiết kế/bằng chứng; backup operat
 ## 3. Đầu vào
 Kiểm kê workload/CI; chủ dữ liệu/phân loại; RPO/RTO; lưu giữ/legal hold; phạm vi/ngoại lệ backup; kiến trúc/phụ thuộc; mã hóa/chủ khóa; runbook khôi phục; ủy quyền restore; lịch kiểm thử; trách nhiệm nhà cung cấp.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Xác định workload, RPO/RTO và thời hạn lưu] --> B[Cấu hình và giám sát sao lưu]
+ B --> C{Job sao lưu thành công?}
+ C -- Không --> D[Điều tra và khắc phục]
+ D --> B
+ C -- Có --> E[Lên lịch kiểm thử khôi phục đại diện]
+ E --> F[Xác thực toàn vẹn và ứng dụng]
+ F --> G[Ghi nhận RPO/RTO đạt được và khoảng trống]
+ G --> H[Diễn tập DR và cải tiến]
+```
+
 ## 4. Quy trình
 1. Phân loại từng workload/dataset; xác định chủ sở hữu, mức trọng yếu, phụ thuộc, vị trí dữ liệu và phạm vi hợp đồng.
 2. Thống nhất RPO, RTO, lưu giữ, tần suất backup, ưu tiên restore, nhất quán ứng dụng, ngoại lệ và ranh giới trách nhiệm với khách hàng.
