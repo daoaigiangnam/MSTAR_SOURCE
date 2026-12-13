@@ -37,7 +37,39 @@ FRM-019, manifest chuyển giao, báo cáo hash/toàn vẹn, gói tài liệu đ
 Process Owner [Chờ] | Người rà soát [Chờ] | Người phê duyệt [Chờ] | Ngày hiệu lực [Chờ].  
 Điều kiện sử dụng: phê duyệt SOP, cấu hình phạm vi/thẩm quyền/SLA khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự trước vận hành.
 
-## Biểu mẫu và hồ sơ liên quan
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-019 — Checklist Kết thúc Dịch vụ
+Thông báo chấm dứt / Điều khoản hợp đồng / Ngày hiệu lực:  
+Exit Manager / Chủ sở hữu bên tiếp nhận:  
+Kiểm kê dịch vụ / tài sản / cấu hình / dữ liệu / tri thức:  
+Quyền chuyển giao / Phân loại / Phương thức an toàn:  
+Ticket / thay đổi / rủi ro / nhà cung cấp còn mở:  
+Manifest bàn giao / Bằng chứng toàn vẹn:  
+Hướng dẫn runbook / Bên nhận nghiệm thu:  
+Kiểm kê truy cập / Thu hồi / Xoay vòng bí mật:  
+Thẩm quyền trả / lưu / xóa dữ liệu:  
+Đối soát tài sản / license / nhà cung cấp / tài chính:  
+Ngoại lệ / Nghĩa vụ còn lại / Người phụ trách:
+
+### FRM-027 — Chuyển Dữ liệu và Ngoại lệ An toàn Thông tin
+Khách hàng / chủ sở hữu dữ liệu / mã yêu cầu / mục đích:  
+Phân loại dữ liệu / nhóm dữ liệu / chủ thể dữ liệu nếu áp dụng:  
+Tập dữ liệu / sản lượng / nguồn / đích / người nhận:  
+Căn cứ pháp lý/hợp đồng và tham chiếu ủy quyền:  
+Phương thức chuyển / mã hóa / kiểm soát truy cập:  
+Tối thiểu hóa / che dữ liệu / xác thực toàn vẹn:  
+Thời hạn lưu / ngày xóa / kiểm tra legal hold:  
+Bên thứ ba/bên xử lý phụ / địa điểm:  
+Rủi ro / kiểm soát bù trừ / ngày hết hạn ngoại lệ:  
+Phê duyệt Security/Privacy / khách hàng:  
+Bằng chứng chuyển / biên nhận / xác nhận xóa:
+
+
 FRM-019 — Checklist Kết thúc Khách hàng; FRM-027 — Chuyển Dữ liệu và Ngoại lệ An toàn Thông tin; nghiệm thu bàn giao của bên nhận.
 
 ## Điều kiện kích hoạt và đầu vào
