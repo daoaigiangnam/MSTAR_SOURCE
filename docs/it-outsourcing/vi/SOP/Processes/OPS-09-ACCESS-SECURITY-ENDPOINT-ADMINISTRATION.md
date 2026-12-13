@@ -47,8 +47,36 @@ Mọi ticket đang hoạt động có chủ sở hữu/hành động tiếp theo
 Process Owner [Chờ] | Người rà soát [Chờ] | Người phê duyệt [Chờ] | Ngày hiệu lực [Chờ].  
 Điều kiện sử dụng: phê duyệt SOP, cấu hình phạm vi/thẩm quyền/SLA khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự trước khi vận hành.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-007 — Sổ Truy cập; FRM-027 — Chuyển Dữ liệu và Ngoại lệ An toàn Thông tin; bằng chứng tuân thủ endpoint và audit truy cập.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-007 — Sổ Truy cập (chỉ metadata)
+Mã yêu cầu truy cập / Khách hàng:  
+Người dùng được định danh / Danh tính tổ chức:  
+Hệ thống / Môi trường / Vai trò / Đặc quyền:  
+Mục đích / Người bảo trợ / Người phê duyệt khách hàng:  
+Yêu cầu MFA / Giới hạn nguồn / PAM:  
+Tham chiếu Vault (không ghi giá trị bí mật):  
+Người cấp / Ngày cấp:  
+Ngày hết hạn / Ngày tái xác nhận:  
+Lần rà soát gần nhất / Người rà soát:  
+Ngày thu hồi / Phương thức / Bằng chứng:
+
+### FRM-027 — Chuyển Dữ liệu và Ngoại lệ An toàn Thông tin
+Khách hàng / chủ sở hữu dữ liệu / mã yêu cầu / mục đích:  
+Phân loại dữ liệu / nhóm dữ liệu / chủ thể dữ liệu nếu áp dụng:  
+Tập dữ liệu / sản lượng / nguồn / đích / người nhận:  
+Căn cứ pháp lý/hợp đồng và tham chiếu ủy quyền:  
+Phương thức chuyển / mã hóa / kiểm soát truy cập:  
+Tối thiểu hóa / che dữ liệu / xác thực toàn vẹn:  
+Thời hạn lưu / ngày xóa / kiểm tra legal hold:  
+Bên thứ ba/bên xử lý phụ / địa điểm:  
+Rủi ro / kiểm soát bù trừ / ngày hết hạn ngoại lệ:  
+Phê duyệt Security/Privacy / khách hàng:  
+Bằng chứng chuyển / biên nhận / xác nhận xóa:
 
 ## Điều kiện kích hoạt và đầu vào
 Sự kiện nhân sự vào/chuyển/rời; yêu cầu truy cập/đặc quyền; cấp phát/thay đổi endpoint; rà soát truy cập định kỳ; cảnh báo tuân thủ endpoint hoặc thay đổi khách hàng/hợp đồng.
