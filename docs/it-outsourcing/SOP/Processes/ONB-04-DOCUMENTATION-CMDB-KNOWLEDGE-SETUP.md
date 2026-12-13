@@ -35,3 +35,9 @@
 FRM-006 — Infrastructure Inventory; CMDB reconciliation record; knowledge/runbook review log.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+Customer handover and discovery outputs are available, or a material CI, dependency, runbook or service ownership change occurs.
+
+## Exit gate
+Documentation baseline is accepted when required records have owner, source, version, classification and review date; critical service dependencies and runbooks are peer-reviewed; and gaps are linked to risk/action records.
