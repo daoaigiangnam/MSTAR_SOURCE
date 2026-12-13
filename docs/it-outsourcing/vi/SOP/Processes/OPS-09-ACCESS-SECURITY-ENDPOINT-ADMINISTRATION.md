@@ -5,6 +5,20 @@
 
 **RACI:** Security Owner A về kiểm soát Security; chủ hệ thống khách hàng A về ủy quyền khách hàng; Technical Lead R; Engineer R; Service Manager C.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Sự kiện nhân sự vào / chuyển / rời hoặc yêu cầu truy cập] --> B[Xác minh danh tính, người bảo trợ và phạm vi]
+ B --> C[Phê duyệt thao tác theo đặc quyền tối thiểu]
+ C --> D[Cấp / sửa đổi / bảo vệ thiết bị đầu cuối]
+ D --> E[Ghi log và tái xác nhận quyền]
+ E --> F{Vai trò kết thúc hoặc có dấu hiệu xâm phạm?}
+ F -- Có --> G[Thu hồi / Cô lập / Xoay vòng thông tin xác thực]
+ F -- Không --> H[Tiếp tục rà soát định kỳ]
+ G --> I[Xác minh và đóng]
+```
+
 ## Quy trình
 1. Phân loại sự kiện nhân sự vào/chuyển/rời, yêu cầu truy cập/đặc quyền, tác vụ endpoint, rà soát định kỳ, cảnh báo tuân thủ hoặc thay đổi hợp đồng.
 2. Xác minh danh tính, người bảo trợ, quyền sở hữu thiết bị/người dùng và phạm vi.
