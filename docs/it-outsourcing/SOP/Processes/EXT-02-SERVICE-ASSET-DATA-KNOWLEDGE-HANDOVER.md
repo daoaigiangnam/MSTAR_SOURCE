@@ -23,3 +23,8 @@ Exit Manager A; Technical Lead R for technical pack; Configuration Owner R for a
 ---
 **Approval:** Process Owner [Pending] | Reviewer [Pending] | Approver [Pending] | Effective date [Pending].
 **Use condition:** approve this SOP, configure customer-specific scope/authority/SLA, identify the system of record and train affected staff before operational use.
+
+## Related forms and records
+FRM-019 — Customer Exit Checklist; FRM-027 — Data Transfer & Security Exception; receiver handover acceptance.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
