@@ -56,3 +56,11 @@ flowchart TD
 | Phiên bản | Ngày | Thay đổi | Người soạn | Người rà soát | Người phê duyệt | Trạng thái |
 |---|---|---|---|---|---|---|
 | 1.0.0 | 2026-12-13 | Tiêu chuẩn quản trị SOP ban đầu | ITSM | Chờ rà soát | Chờ phê duyệt | Dự thảo |
+
+
+## 11. Nguyên tắc SOP độc lập và biểu mẫu tích hợp
+Mỗi SOP độc lập phải là tài liệu có thể sử dụng riêng lẻ, không yêu cầu người thực thi ghép nội dung từ nhiều file. Trong cùng một SOP phải có tối thiểu: mục đích/phạm vi/điều kiện kích hoạt; định nghĩa cần thiết; vai trò và RACI; đầu vào/điều kiện tiên quyết; sơ đồ luồng; quy trình từng bước; cổng quyết định; kiểm soát; SLA/OLA/KPI; đầu ra và bằng chứng; điều kiện đóng; chuyển cấp/ngoại lệ; hồ sơ phê duyệt; và biểu mẫu áp dụng.
+
+Toàn văn từng biểu mẫu FRM thực sự được quy trình sử dụng phải được nhúng trong mục **Biểu mẫu áp dụng – bản tích hợp để sao chép** của chính SOP đó. Không chỉ ghi mã FRM hoặc đường dẫn tới thư mục biểu mẫu. Mỗi biểu mẫu phải có metadata hồ sơ chung, trường điền đủ dùng và hướng dẫn bảo vệ dữ liệu. Danh mục FRM tập trung vẫn được duy trì làm bản master kiểm soát phiên bản; mọi thay đổi phải được đồng bộ với các SOP sử dụng biểu mẫu đó.
+
+Không nhúng mật khẩu, token, private key, mã khôi phục hoặc dữ liệu khách hàng thật vào SOP/biểu mẫu mẫu. Chỉ sử dụng trường trống, mã tham chiếu và vị trí lưu bằng chứng trong hệ thống hồ sơ được phê duyệt.
