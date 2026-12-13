@@ -24,14 +24,14 @@
 
 ```mermaid
 flowchart TD
- A[Sự kiện nhân sự vào /<br/>chuyển / rời hoặc yêu cầu<br/>truy cập] --> B[Xác minh danh tính, người<br/>bảo trợ và phạm vi]
- B --> C[Phê duyệt thao tác theo đặc<br/>quyền tối thiểu]
- C --> D[Cấp / sửa đổi / bảo vệ<br/>thiết bị đầu cuối]
- D --> E[Ghi log và tái xác nhận quyền]
- E --> F{Vai trò kết thúc hoặc có<br/>dấu hiệu xâm phạm?}
- F -- Có --> G[Thu hồi / Cô lập / Xoay<br/>vòng thông tin xác thực]
- F -- Không --> H[Tiếp tục rà soát định kỳ]
- G --> I[Xác minh và đóng]
+ A[Sự kiện nhân sự<br/>vào / chuyển /<br/>rời hoặc yêu<br/>cầu truy cập] --> B[Xác minh danh<br/>tính, người bảo<br/>trợ và phạm vi]
+ B --> C[Phê duyệt thao<br/>tác theo đặc<br/>quyền tối thiểu]
+ C --> D[Cấp / sửa đổi /<br/>bảo vệ thiết bị<br/>đầu cuối]
+ D --> E[Ghi log và tái<br/>xác nhận quyền]
+ E --> F{Vai trò kết<br/>thúc hoặc có<br/>dấu hiệu xâm<br/>phạm?}
+ F -- Có --> G[Thu hồi / Cô<br/>lập / Xoay vòng<br/>thông tin xác<br/>thực]
+ F -- Không --> H[Tiếp tục rà<br/>soát định kỳ]
+ G --> I[Xác minh và<br/>đóng]
 ```
 
 ## Quy trình
