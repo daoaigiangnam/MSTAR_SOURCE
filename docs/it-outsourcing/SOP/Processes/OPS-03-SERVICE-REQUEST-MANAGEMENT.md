@@ -71,13 +71,13 @@ Escalate requests that exceed catalog entitlement, volume, cost, risk, SLA or de
 
 ```mermaid
 flowchart TD
- A[Catalog request] --> B[Verify identity and<br/>eligibility]
- B --> C[Obtain required approvals]
- C --> D{In scope and authorized?}
- D -- No --> E[Reject / route to change or<br/>quote]
- D -- Yes --> F[Assign and fulfill standard<br/>task]
- F --> G[Validate and update records]
- G --> H[Notify and close]
+ A[Catalog request] --> B[Verify identity<br/>and eligibility]
+ B --> C[Obtain required<br/>approvals]
+ C --> D{In scope and<br/>authorized?}
+ D -- No --> E[Reject / route<br/>to change or<br/>quote]
+ D -- Yes --> F[Assign and<br/>fulfill<br/>standard task]
+ F --> G[Validate and<br/>update records]
+ G --> H[Notify and<br/>close]
 ```
 
 
