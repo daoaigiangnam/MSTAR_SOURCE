@@ -1,0 +1,18 @@
+# TRANSITION & ONBOARDING — Process Pack
+
+**Status:** Draft | **Owner:** Service Manager
+
+## ONB-01 Sales-to-Operations Handover
+Confirm contract effective or authorized transition. Transfer approved contract, scope, SLA, pricing boundaries, assumptions and proposal. Review commitments, exclusions, assessment findings, risks and remediation promises. Confirm customer stakeholders, authorized requesters/approvers, emergency contacts and escalation. Identify sites, systems, suppliers, dependencies, milestones, primary/backup engineers and capacity. Create customer record, catalog, queues, SLA calendars and report profile. Record actions/owners/due dates. Service Manager accepts ownership or rejects with gaps. Output: handover minutes, customer pack, risk/action list and operations acceptance.
+
+## ONB-02 Infrastructure Discovery
+Confirm written scope, methods and non-disruptive windows. Inventory sites, WAN, network, security, compute, storage, endpoints, cloud, applications, identity and backup. Record CI ID, hostname/IP, model/version, location, owner, criticality, lifecycle and support. Map service/application/infrastructure/supplier dependencies. Validate critical assets, identify EOL/capacity/single points of failure/monitoring gaps, reconcile with customer inventory and update CMDB. Discovery must be authorized; no secrets in CMDB; record source/date/verifier/confidence. Output: inventory, dependency map, baseline and gap list.
+
+## ONB-03 Access and Credential Onboarding
+Specify system, purpose, role, named operator, sponsor and expiry. Request unique named identity and MFA where supported. Apply least privilege, customer isolation and time-bound access. Obtain customer system-owner approval. Store privileged secrets only in approved Vault/PAM, never Git/email/chat/tickets/spreadsheets. Validate access and logging; record metadata and vault reference only. Define break-glass custodian and post-use review. Schedule recertification and revoke on role/assignment/contract change. Output: approval, access metadata, test evidence and review schedule.
+
+## ONB-04 Documentation, CMDB & Knowledge
+Create customer-controlled space with role permissions. Index contract, scope, SLA, contacts, diagrams, IP/VLAN/DNS, inventory, dependencies, backup/DR, monitoring, access model, supplier contacts, SOPs, runbooks and risks. Apply document ID/version/owner/classification/review date. Create CI relationships and link tickets/changes/maintenance. Peer-review runbooks; assign owners/due dates to stale/missing/conflicting records; obtain baseline acceptance and schedule reviews. Mark unverified sources; restrict sensitive data; never document secret values. Output: document index, CMDB, knowledge articles and gap register.
+
+## ONB-05 Transition, Acceptance & Go-live
+Readiness gates: contract/scope/SLA effective; contacts/authority validated; ticket routes/clocks tested; critical CIs/dependencies recorded; monitoring tested; secure access working; backup responsibilities understood; runbooks/supplier contacts available; primary/backup coverage confirmed; risks disclosed/owned; communications agreed. Maintain transition plan and evidence. Test intake, priority, escalation, change approval, alert handling and notifications. Classify gaps as blocker/conditional/accepted risk. Block Go-live for unresolved critical security/access/recovery/coverage gaps unless authorized exception exists. Obtain internal and customer acceptance; publish activation/hypercare; activate only after approval; review hypercare before steady state. Output: signed checklist, approvals, exceptions, activation and hypercare report.
