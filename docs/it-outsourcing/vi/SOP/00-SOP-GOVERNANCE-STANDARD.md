@@ -39,15 +39,15 @@ Mỗi Process Owner rà soát tuân thủ, ngoại lệ quá hạn, lỗi lặp 
 ## 9. Lưu đồ vòng đời Mermaid tiêu chuẩn
 ```mermaid
 flowchart TD
- A[Kích hoạt / Yêu cầu] --> B[Xác thực danh tính, phạm vi và hồ sơ]
- B --> C{Được ủy quyền và nằm trong phạm vi?}
- C -- Không --> D[Từ chối, làm rõ hoặc chuyển sang thay đổi/thương mại]
- C -- Có --> E[Đánh giá rủi ro và phân công chủ sở hữu]
+ A[Kích hoạt / Yêu cầu] --> B[Xác thực danh tính, phạm vi<br/>và hồ sơ]
+ B --> C{Được ủy quyền và nằm trong<br/>phạm vi?}
+ C -- Không --> D[Từ chối, làm rõ hoặc chuyển<br/>sang thay đổi/thương mại]
+ C -- Có --> E[Đánh giá rủi ro và phân<br/>công chủ sở hữu]
  E --> F{Có yêu cầu phê duyệt?}
  F -- Có --> G[Nhận phê duyệt]
- G --> H[Thực hiện theo quy trình đã duyệt]
+ G --> H[Thực hiện theo quy trình đã<br/>duyệt]
  F -- Không --> H
- H --> I[Xác minh kết quả và thu thập bằng chứng]
+ H --> I[Xác minh kết quả và thu<br/>thập bằng chứng]
  I --> J[Trao đổi và cập nhật hồ sơ]
  J --> K[Đóng / Rà soát / Cải tiến]
 ```
