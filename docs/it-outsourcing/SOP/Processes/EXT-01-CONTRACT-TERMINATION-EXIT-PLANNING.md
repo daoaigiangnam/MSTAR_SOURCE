@@ -71,10 +71,10 @@ Escalate disputed notice/termination rights, unclear data ownership, legal hold,
 
 ```mermaid
 flowchart TD
- A[Termination notice] --> B[Validate contract and appoint Exit Manager]
- B --> C[Inventory transfer scope and obligations]
- C --> D[Plan cutover, continuity and data handling]
- D --> E[Obtain customer and internal approval]
+ A[Termination notice] --> B[Validate contract and<br/>appoint Exit Manager]
+ B --> C[Inventory transfer scope<br/>and obligations]
+ C --> D[Plan cutover, continuity<br/>and data handling]
+ D --> E[Obtain customer and<br/>internal approval]
  E --> F[Execute exit plan]
 ```
 
