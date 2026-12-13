@@ -59,8 +59,36 @@ Tỷ lệ xác minh tài sản; tỷ lệ bao phủ phụ thuộc trọng yếu;
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-003 — Đánh giá Hạ tầng; FRM-008 — Sổ Rủi ro và Khoảng trống.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-003 — Đánh giá Hạ tầng
+Tham chiếu ủy quyền / Phạm vi / Phương pháp được phép:  
+Ngày đánh giá / Người đánh giá / Liên hệ khách hàng:  
+Tài sản/dịch vụ / CI:  
+Hiện trạng / Nguồn / Độ tin cậy:  
+Phát hiện / Bằng chứng:  
+Tác động / Khả năng xảy ra / Mức rủi ro:  
+Ảnh hưởng an toàn thông tin / vòng đời / năng lực / khả năng phục hồi:  
+Khuyến nghị / Khắc phục bắt buộc:  
+Người phụ trách / Hạn / Người duyệt rủi ro còn lại:  
+Giới hạn / Xác nhận của khách hàng:
+
+### FRM-008 — Sổ Rủi ro và Khoảng trống
+Mã rủi ro / Khách hàng / Dịch vụ / CI:  
+Nguyên nhân:  
+Sự kiện chưa chắc chắn:  
+Tác động:  
+Khả năng xảy ra / Mức rủi ro vốn có:  
+Kiểm soát hiện hữu:  
+Mức rủi ro còn lại:  
+Phương án xử lý: Tránh / Giảm thiểu / Chuyển giao / Chấp nhận  
+Kiểm soát bù trừ:  
+Người phụ trách / Người phê duyệt / Hạn / Ngày hết hạn:  
+Trạng thái / Bằng chứng / Xác minh đóng:
 
 ## Cổng kết thúc
 Đóng khi phát hiện được khách hàng xác minh, bằng chứng/giới hạn được ghi nhận, rủi ro trọng yếu có chủ sở hữu/phương án xử lý và báo cáo đường cơ sở được bàn giao, xác nhận.
