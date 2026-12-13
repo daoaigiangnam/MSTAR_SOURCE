@@ -79,6 +79,12 @@ flowchart TD
 
 ## Embedded Controlled Forms — Applicable to This SOP
 
+
+**Common record metadata (complete for every form instance):** Record ID: ____ | Customer/Service: ____ | Process ID: ____ | Date/Time/Time zone: ____ | Prepared by: ____ | Reviewed by: ____ | Approved by: ____ | Status: ____ | Classification: ____ | Evidence reference: ____ | Version/Retention reference: ____.
+
+**Information protection:** enter only approved reference IDs for credentials or secrets. Never record passwords, tokens, private keys, recovery codes or actual customer secrets in this form. Store evidence only in the designated approved system of record.
+
+
 Complete and retain the applicable controlled record in the designated system of record. The central FRM library remains the master template register.
 
 ## FRM-025 — Monitoring Coverage & Alert Matrix
