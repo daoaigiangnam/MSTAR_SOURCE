@@ -97,3 +97,21 @@ Production release is blocked until critical acceptance tests pass, high risks a
 - Kept the English and Vietnamese process IDs, FRM IDs, lifecycle sequence and Draft/not-effective control status aligned.
 
 **Remaining bilingual QA:** the structural changes above do not constitute a line-by-line translation or semantic equivalence audit. The full text of each English SOP, every Mermaid decision/branch, each FRM field, RACI assignment, SLA/OLA rule, approval authority, cross-reference and governance document must still be compared against its Vietnamese counterpart. Any discrepancy must be corrected in the relevant English file and verified before either edition is approved for operational release. No merge to `main` and no pull request were created.
+
+
+## 11. Mermaid flowchart display QA — 2026-12-13
+
+**Scope inspected and updated:** all 26 Vietnamese process SOPs and all 26 English process SOPs; the six lifecycle flowcharts in each language; and the governance-standard workflow in each language.
+
+**Corrections applied:** long node and decision labels have been given explicit `<br/>` line breaks at readable word boundaries. The wording and process logic were retained; this is a presentation/layout correction, not a process redesign. Vietnamese and English files were updated in parallel.
+
+**Post-change source inspection:**
+- 26/26 Vietnamese process SOPs contain one Mermaid flowchart block each.
+- 26/26 English process SOPs contain one Mermaid flowchart block each.
+- 6/6 lifecycle flowchart blocks in Vietnamese and 6/6 in English are present.
+- 1/1 governance-standard flowchart block in Vietnamese and 1/1 in English are present.
+- Total inspected: 66 Mermaid flowchart blocks.
+- All inspected blocks begin with a recognized `flowchart` direction declaration.
+- No remaining node/decision labels longer than 34 characters were found without an explicit line break in the source-level check.
+
+**Validation limitation:** this was a source-level Mermaid structure and label-wrapping inspection. A rendered visual regression test in GitHub/browser was not available in this pass. Therefore, final visual confirmation at the actual display width remains a release QA item; any renderer-specific clipping or unusual branch collision must be corrected after visual review.
