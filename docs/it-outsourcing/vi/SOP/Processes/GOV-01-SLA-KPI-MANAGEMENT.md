@@ -33,7 +33,35 @@ Phải công khai mẫu số/trường hợp loại trừ; không đổi công t
 Process Owner [Chờ] | Người rà soát [Chờ] | Người phê duyệt [Chờ] | Ngày hiệu lực [Chờ].  
 Điều kiện sử dụng: phê duyệt SOP, cấu hình phạm vi/thẩm quyền/SLA khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự trước khi vận hành.
 
-## Biểu mẫu và hồ sơ liên quan
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-016 — Scorecard SLA/KPI
+Mã chỉ số / Định nghĩa / Loại SLA hay KPI nội bộ:  
+Mục tiêu / Nguồn / Lịch / Mức ưu tiên:  
+Tử số / Mẫu số / Mẫu đủ điều kiện:  
+Số lượng đạt / không đạt / bị loại trừ:  
+Kết quả / Quy tắc làm tròn / Kỳ báo cáo:  
+Lý do loại trừ / Vấn đề chất lượng dữ liệu:  
+Xu hướng / Phân tích vi phạm / Hành động khắc phục:  
+Người lập / Người xác thực độc lập / Người phê duyệt:
+
+### FRM-029 — Chất lượng Dữ liệu KPI và Xác thực SLA
+Khách hàng / kỳ báo cáo / mã chỉ số / phiên bản chỉ số:  
+Điều khoản hợp đồng / mục tiêu / lịch / múi giờ:  
+Hệ thống nguồn / truy vấn / dấu thời gian trích xuất:  
+Tổng thể / tử số / mẫu số:  
+Hồ sơ tạm dừng / loại trừ / hiệu chỉnh:  
+Kiểm tra trùng / null / dấu thời gian không hợp lệ:  
+Xác thực mẫu / người rà soát độc lập:  
+Kết quả tính lại / sai lệch / giải thích:  
+Giới hạn chất lượng dữ liệu / ảnh hưởng báo cáo:  
+Xác nhận / phê duyệt / tham chiếu báo cáo điều chỉnh:
+
+
 FRM-016 — Scorecard SLA/KPI; FRM-029 — Chất lượng Dữ liệu KPI và Xác thực SLA; trích xuất dữ liệu nguồn.
 
 ## Cổng kết thúc
