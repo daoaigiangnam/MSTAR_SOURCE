@@ -29,17 +29,17 @@
 
 ```mermaid
 flowchart TD
- A[Yêu cầu thay đổi] --> B[Phân loại và đánh giá rủi ro]
- B --> C[Lập kế hoạch kiểm thử, sao<br/>lưu và rollback]
- C --> D[Nhận phê duyệt kỹ thuật và<br/>khách hàng]
- D --> E{Được duyệt và đúng cửa sổ<br/>thay đổi?}
- E -- Không --> F[Điều chỉnh / Lên lịch lại]
+ A[Yêu cầu thay<br/>đổi] --> B[Phân loại và<br/>đánh giá rủi ro]
+ B --> C[Lập kế hoạch<br/>kiểm thử, sao<br/>lưu và rollback]
+ C --> D[Nhận phê duyệt<br/>kỹ thuật và<br/>khách hàng]
+ D --> E{Được duyệt và<br/>đúng cửa sổ<br/>thay đổi?}
+ E -- Không --> F[Điều chỉnh /<br/>Lên lịch lại]
  F --> C
- E -- Có --> G[Triển khai và kiểm thử]
+ E -- Có --> G[Triển khai và<br/>kiểm thử]
  G --> H{Thành công?}
- H -- Không --> I[Rollback / Tạo sự cố]
- H -- Có --> J[Cập nhật CMDB và đóng]
- I --> K[Rà soát sau triển khai]
+ H -- Không --> I[Rollback / Tạo<br/>sự cố]
+ H -- Có --> J[Cập nhật CMDB<br/>và đóng]
+ I --> K[Rà soát sau<br/>triển khai]
  J --> K
 ```
 
