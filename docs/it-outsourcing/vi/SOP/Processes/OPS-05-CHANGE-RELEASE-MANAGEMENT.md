@@ -10,6 +10,24 @@
 - **Normal:** được đánh giá rủi ro và phê duyệt.
 - **Emergency:** khẩn cấp để khôi phục/bảo vệ; phê duyệt rút gọn và rà soát hồi tố.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Yêu cầu thay đổi] --> B[Phân loại và đánh giá rủi ro]
+ B --> C[Lập kế hoạch kiểm thử, sao lưu và rollback]
+ C --> D[Nhận phê duyệt kỹ thuật và khách hàng]
+ D --> E{Được duyệt và đúng cửa sổ thay đổi?}
+ E -- Không --> F[Điều chỉnh / Lên lịch lại]
+ F --> C
+ E -- Có --> G[Triển khai và kiểm thử]
+ G --> H{Thành công?}
+ H -- Không --> I[Rollback / Tạo sự cố]
+ H -- Có --> J[Cập nhật CMDB và đóng]
+ I --> K[Rà soát sau triển khai]
+ J --> K
+```
+
 ## Quy trình
 1. Gửi yêu cầu thay đổi; xác định dịch vụ/CI/ảnh hưởng khách hàng.
 2. Đánh giá rủi ro, an toàn thông tin/quyền riêng tư, gián đoạn, phụ thuộc và nhà cung cấp.
