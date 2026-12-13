@@ -6,6 +6,10 @@
 **Owner:** IT Service Management / Service Operations  
 **Applies to:** IT Outsourcing, Managed Services Provider (MSP), IT Support, Infrastructure, Network, Cloud and Security Operations.
 
+## Vietnamese edition
+
+The complete Vietnamese document set is maintained in [`vi/README.md`](vi/README.md). The Vietnamese edition mirrors the lifecycle, SOP library, forms, governance standards, KPI, service-line model and Mermaid flowcharts. Both editions share process IDs, form IDs and control references.
+
 ## 1. Purpose
 
 This framework defines a controlled, repeatable operating model for the complete customer and service lifecycle: qualification, contracting, transition, steady-state service delivery, governance, continual improvement and service exit.
