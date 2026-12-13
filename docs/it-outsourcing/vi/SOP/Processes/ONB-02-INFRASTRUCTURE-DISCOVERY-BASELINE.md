@@ -14,6 +14,17 @@
 ## Luồng
 Ủy quyền → thu thập hồ sơ → khảo sát → xác thực → đối soát → công bố đường cơ sở.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Phê duyệt phạm vi và phương pháp] --> B[Thu thập kiểm kê từ khách hàng]
+ B --> C[Khảo sát và ghi nhận CI]
+ C --> D[Lập bản đồ quan hệ phụ thuộc dịch vụ]
+ D --> E[Đối soát và xác thực với chủ sở hữu]
+ E --> F[Công bố đường cơ sở CMDB và khoảng trống]
+```
+
 ## Quy trình
 1. Xác nhận phạm vi khảo sát, phương pháp, hệ thống nguồn, thông tin xác thực được phép, cửa sổ, hoạt động bị cấm và liên hệ dừng.
 2. Thu thập kiểm kê/sơ đồ khách hàng trước khi khảo sát chủ động.
