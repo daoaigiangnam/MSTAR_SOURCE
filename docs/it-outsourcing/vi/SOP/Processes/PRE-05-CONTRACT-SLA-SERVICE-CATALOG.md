@@ -39,13 +39,13 @@ Chuyển giải pháp đã duyệt thành nghĩa vụ có hiệu lực và dịc
 
 ```mermaid
 flowchart TD
- A[Đề xuất đã duyệt] --> B[Rà soát Pháp chế, Security và Finance]
- B --> C[Định nghĩa đồng hồ SLA, lịch và trường hợp loại trừ]
- C --> D[Xử lý điều khoản chỉnh sửa và sai khác]
+ A[Đề xuất đã duyệt] --> B[Rà soát Pháp chế, Security<br/>và Finance]
+ B --> C[Định nghĩa đồng hồ SLA,<br/>lịch và trường hợp loại trừ]
+ C --> D[Xử lý điều khoản chỉnh sửa<br/>và sai khác]
  D --> E{Đã có chữ ký đúng thẩm quyền?}
  E -- Không --> D
  E -- Có --> F[Đăng ký hợp đồng và nghĩa vụ]
- F --> G[Cấu hình và kiểm thử danh mục dịch vụ / SLA]
+ F --> G[Cấu hình và kiểm thử danh<br/>mục dịch vụ / SLA]
  G --> H[Bàn giao cho Vận hành]
 ```
 
