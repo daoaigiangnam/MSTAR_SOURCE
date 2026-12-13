@@ -44,3 +44,9 @@ Close only when handover accepted, customer data disposition authorized/evidence
 FRM-020 — Service Handover & Closure Certificate; FRM-007 — Access Register; FRM-027 — Data Transfer & Security Exception.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+Approved cutover, contract end date, customer instruction to decommission provider access or completion of transfer workstreams.
+
+## Exit gate
+Close only after provider and supplier access are revoked and independently verified, data disposition is authorized and evidenced, assets/licenses/finance are reconciled, open work is transferred, and closure approvals are recorded.
