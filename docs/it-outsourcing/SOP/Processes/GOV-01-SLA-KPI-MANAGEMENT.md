@@ -26,3 +26,6 @@
 FRM-016 — SLA/KPI Scorecard; FRM-029 — KPI Data Quality & SLA Validation; raw source extract.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Exit gate
+A reporting cycle is complete only when the metric definitions and contractual source clauses are confirmed, raw source data is preserved, calculations and exclusions are validated, the scorecard is independently reviewed where feasible, breaches/actions are assigned, disputes are logged and the approved report version is retained.
