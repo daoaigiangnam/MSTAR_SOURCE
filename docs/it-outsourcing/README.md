@@ -1,5 +1,7 @@
 # IT Outsourcing Service Management Framework
 
+> **Single entry point:** [START HERE — complete English document set, ordered reading guide and direct links to all 26 SOPs](START-HERE.md). Bookmark this page.
+
 **Framework ID:** MSTAR-ITOS-FWK-001  
 **Version:** 1.0.0 (Initial controlled baseline)  
 **Status:** Draft for internal review  
