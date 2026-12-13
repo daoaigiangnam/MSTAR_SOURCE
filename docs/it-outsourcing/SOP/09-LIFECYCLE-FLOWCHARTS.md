@@ -5,95 +5,95 @@
 ## End-to-end customer lifecycle
 ```mermaid
 flowchart TD
- A[Lead / Opportunity] --> B[PRE-SERVICE]
- B --> C{Contract and scope approved?}
+ A[Lead /<br/>Opportunity] --> B[PRE-SERVICE]
+ B --> C{Contract and<br/>scope approved?}
  C -- No --> B
- C -- Yes --> D[Transition and Onboarding]
- D --> E{Readiness and customer<br/>acceptance?}
- E -- No --> F[Remediate / approved exception]
+ C -- Yes --> D[Transition and<br/>Onboarding]
+ D --> E{Readiness and<br/>customer<br/>acceptance?}
+ E -- No --> F[Remediate /<br/>approved<br/>exception]
  F --> D
- E -- Yes --> G[Steady-State Operations]
- G --> H[Service Governance]
+ E -- Yes --> G[Steady-State<br/>Operations]
+ G --> H[Service<br/>Governance]
  H --> G
- H --> I{Renew, expand or exit?}
+ H --> I{Renew, expand<br/>or exit?}
  I -- Renew / Expand --> B
- I -- Exit --> J[Exit Planning and Handover]
- J --> K[Access Revocation and<br/>Reconciliation]
- K --> L[Closure and Archive]
+ I -- Exit --> J[Exit Planning<br/>and Handover]
+ J --> K[Access<br/>Revocation and<br/>Reconciliation]
+ K --> L[Closure and<br/>Archive]
 ```
 
 ## PRE-SERVICE gate
 ```mermaid
 flowchart LR
- A[Qualify] --> B[Requirements and scope]
- B --> C[Infrastructure assessment]
- C --> D[Solution and costing]
- D --> E[Contract and SLA]
- E --> F{Approved and effective?}
+ A[Qualify] --> B[Requirements<br/>and scope]
+ B --> C[Infrastructure<br/>assessment]
+ C --> D[Solution and<br/>costing]
+ D --> E[Contract and<br/>SLA]
+ E --> F{Approved and<br/>effective?}
  F -- No --> B
- F -- Yes --> G[Operations handover]
+ F -- Yes --> G[Operations<br/>handover]
 ```
 
 ## Onboarding gate
 ```mermaid
 flowchart TD
- A[Sales handover] --> B[Discover and baseline]
- B --> C[Access and documentation]
- C --> D[Configure ITSM, SLA and<br/>monitoring]
- D --> E[Test staffing, runbooks and<br/>escalation]
+ A[Sales handover] --> B[Discover and<br/>baseline]
+ B --> C[Access and<br/>documentation]
+ C --> D[Configure ITSM,<br/>SLA and<br/>monitoring]
+ D --> E[Test staffing,<br/>runbooks and<br/>escalation]
  E --> F{Critical gaps?}
- F -- Yes --> G[Remediate or authorized<br/>exception]
+ F -- Yes --> G[Remediate or<br/>authorized<br/>exception]
  G --> E
- F -- No --> H[Internal approval]
- H --> I[Customer acceptance]
- I --> J[Go-live and hypercare]
+ F -- No --> H[Internal<br/>approval]
+ H --> I[Customer<br/>acceptance]
+ I --> J[Go-live and<br/>hypercare]
 ```
 
 ## Operations control loop
 ```mermaid
 flowchart TD
- A[Ticket / Alert / Request] --> B[Verify identity, authority<br/>and scope]
- B --> C{Authorized and in scope?}
- C -- No --> D[Reject / clarify /<br/>commercial change]
- C -- Yes --> E[Classify and prioritize]
- E --> F[Assign owner and SLA clock]
- F --> G[Diagnose / fulfill / change]
- G --> H{Approval or escalation needed?}
- H -- Yes --> I[Obtain approval / escalate]
+ A[Ticket / Alert<br/>/ Request] --> B[Verify<br/>identity,<br/>authority and<br/>scope]
+ B --> C{Authorized and<br/>in scope?}
+ C -- No --> D[Reject /<br/>clarify /<br/>commercial<br/>change]
+ C -- Yes --> E[Classify and<br/>prioritize]
+ E --> F[Assign owner<br/>and SLA clock]
+ F --> G[Diagnose /<br/>fulfill /<br/>change]
+ G --> H{Approval or<br/>escalation<br/>needed?}
+ H -- Yes --> I[Obtain approval<br/>/ escalate]
  I --> G
- H -- No --> J[Validate outcome]
- J --> K[Communicate and update<br/>evidence]
- K --> L[Close / link problem / improve]
+ H -- No --> J[Validate<br/>outcome]
+ J --> K[Communicate and<br/>update evidence]
+ K --> L[Close / link<br/>problem /<br/>improve]
 ```
 
 ## Governance loop
 ```mermaid
 flowchart TD
- A[Period close] --> B[Extract source records]
- B --> C[Validate data and SLA rules]
- C --> D[Build KPI and service report]
- D --> E[Quality approval]
- E --> F[Customer service review]
- F --> G[Actions, owners and due dates]
- G --> H[Track and verify effectiveness]
+ A[Period close] --> B[Extract source<br/>records]
+ B --> C[Validate data<br/>and SLA rules]
+ C --> D[Build KPI and<br/>service report]
+ D --> E[Quality<br/>approval]
+ E --> F[Customer<br/>service review]
+ F --> G[Actions, owners<br/>and due dates]
+ G --> H[Track and<br/>verify<br/>effectiveness]
  H --> A
 ```
 
 ## Exit control
 ```mermaid
 flowchart TD
- A[Termination notice] --> B[Validate contract and<br/>appoint Exit Manager]
- B --> C[Inventory service, assets,<br/>data and open work]
- C --> D[Approve exit and transfer plan]
- D --> E[Transfer knowledge and assets]
- E --> F{Receiver accepts?}
- F -- No --> G[Resolve defects / exception]
+ A[Termination<br/>notice] --> B[Validate<br/>contract and<br/>appoint Exit<br/>Manager]
+ B --> C[Inventory<br/>service,<br/>assets, data<br/>and open work]
+ C --> D[Approve exit<br/>and transfer<br/>plan]
+ D --> E[Transfer<br/>knowledge and<br/>assets]
+ E --> F{Receiver<br/>accepts?}
+ F -- No --> G[Resolve defects<br/>/ exception]
  G --> E
- F -- Yes --> H[Cutover and revoke access]
- H --> I[Remove agents, tools and<br/>integrations]
- I --> J[Reconcile data, finance and<br/>suppliers]
- J --> K[Customer closure sign-off]
- K --> L[Archive evidence]
+ F -- Yes --> H[Cutover and<br/>revoke access]
+ H --> I[Remove agents,<br/>tools and<br/>integrations]
+ I --> J[Reconcile data,<br/>finance and<br/>suppliers]
+ J --> K[Customer<br/>closure<br/>sign-off]
+ K --> L[Archive<br/>evidence]
 ```
 
 ## Decision gates — no bypass without authorized exception
