@@ -34,3 +34,7 @@ An approved exit plan, named receiving party, agreed cutover milestone or reques
 
 ## Exit gate
 Handover is complete only when the receiver confirms receipt, integrity and usability; defects and residual risks have owners; CMDB/service ownership is updated; and customer acceptance is recorded.
+
+
+## Inputs and prerequisites
+Approved exit plan; source and receiving owners; transfer inventory; data classification and permission; contract/retention restrictions; CMDB and asset baseline; runbooks/knowledge; open work and risk; approved transfer channel and acceptance criteria.
