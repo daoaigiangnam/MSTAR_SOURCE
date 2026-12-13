@@ -63,3 +63,20 @@ A customer is ready for steady-state service only when:
 - service acceptance and Go-live are authorized.
 
 Any unmet requirement must be recorded as an exception with owner, due date, risk acceptance and compensating control. A high-risk unresolved issue may block Go-live.
+
+
+## 6. Additional control workstreams
+
+| Workstream | Deliverables | Exit criteria |
+|---|---|---|
+| W9 Contract assurance | Obligation register, clause-to-control mapping, scope-change and renewal controls | All pilot obligations mapped and approved |
+| W10 Workforce assurance | Role profiles, competency matrix, coverage and joiner/mover/leaver controls | Critical roles have competent primary and backup coverage |
+| W11 Security & privacy | Access lifecycle, privileged access, data handling, incident and supplier controls | Security owner accepts evidence and residual risks |
+| W12 Financial assurance | Cost baseline, pricing approval, monthly reconciliation and dispute process | One pilot billing cycle reconciled |
+| W13 Evidence architecture | Systems of record, field dictionary, retention and evidence pack | End-to-end evidence traceability demonstrated |
+| W14 KPI assurance | Metric dictionary, clock rules, raw data validation and reproducible scorecard | One reporting period independently recalculated |
+| W15 Acceptance & release | Scenario tests, defects, retest, management decision | All critical tests pass and release gate signed |
+
+## 7. Release decision rule
+
+Do not declare production-ready based on document completion or repository statistics. Production release requires approved owners and authority, customer-specific baseline, working systems, trained personnel, passed acceptance tests, treated high risks and documented management approval. The [Implementation Acceptance Test Plan](IMPLEMENTATION-ACCEPTANCE-TEST-PLAN.md) and [Implementation Checklist](IMPLEMENTATION-CHECKLIST.md) are mandatory release evidence.
