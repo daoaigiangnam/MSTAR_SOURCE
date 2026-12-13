@@ -58,14 +58,14 @@ Named identity and employment/engagement status; customer/system owner; access r
 
 ```mermaid
 flowchart TD
- A[Joiner / mover / leaver /<br/>access event] --> B[Verify identity, sponsor<br/>and scope]
- B --> C[Approve least-privilege action]
- C --> D[Provision / modify / secure<br/>endpoint]
- D --> E[Log and recertify]
- E --> F{Role ended or compromise?}
- F -- Yes --> G[Revoke / isolate / rotate]
- F -- No --> H[Continue periodic review]
- G --> I[Verify and close]
+ A[Joiner / mover<br/>/ leaver /<br/>access event] --> B[Verify<br/>identity,<br/>sponsor and<br/>scope]
+ B --> C[Approve<br/>least-privilege<br/>action]
+ C --> D[Provision /<br/>modify / secure<br/>endpoint]
+ D --> E[Log and<br/>recertify]
+ E --> F{Role ended or<br/>compromise?}
+ F -- Yes --> G[Revoke /<br/>isolate /<br/>rotate]
+ F -- No --> H[Continue<br/>periodic review]
+ G --> I[Verify and<br/>close]
 ```
 
 
