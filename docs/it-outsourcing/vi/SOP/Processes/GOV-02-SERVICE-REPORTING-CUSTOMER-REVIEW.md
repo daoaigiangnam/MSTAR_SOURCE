@@ -55,3 +55,31 @@ Kỳ báo cáo đóng khi báo cáo đã xác thực được phát hành, quy�
 
 ## Biểu mẫu và hồ sơ liên quan
 FRM-015 — Báo cáo Dịch vụ Hằng tháng; FRM-017 — Biên bản Rà soát Dịch vụ Khách hàng.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-015 — Báo cáo Dịch vụ Hằng tháng
+Khách hàng / Dịch vụ / Kỳ báo cáo:  
+Tóm tắt điều hành / Thay đổi phạm vi:  
+Sản lượng ticket / Backlog / Tuổi tồn:  
+Scorecard SLA/KPI / Mẫu số / Trường hợp loại trừ:  
+Sự cố lớn và tái diễn / RCA:  
+Thay đổi / Thành công / Thất bại:  
+Bảo trì / Monitoring / Tính sẵn sàng / Năng lực:  
+Ngoại lệ backup/restore và security/access (nếu thuộc phạm vi):  
+Hiệu suất nhà cung cấp / Phụ thuộc khách hàng:  
+Rủi ro / Cải tiến / Quyết định cần thiết:  
+Người lập / Người rà soát / Ngày phát hành:
+
+### FRM-017 — Biên bản Rà soát Dịch vụ
+Khách hàng / Ngày / Người tham dự / Kỳ:  
+Chương trình / Scorecard đã rà soát:  
+Sự cố lớn / Rủi ro / Vấn đề nhà cung cấp:  
+Phản hồi khách hàng / Quyết định:  
+Mã hành động / Hành động / Người phụ trách / Hạn / Ưu tiên:  
+Phụ thuộc khách hàng / Phê duyệt cần thiết:  
+Trạng thái hành động kỳ trước:  
+Phê duyệt biên bản / Danh sách phân phối:
