@@ -1,5 +1,23 @@
 # SOP Governance Standard — MSTAR IT Outsourcing
 
+## 0. Document Control
+
+| Field | Controlled value |
+|---|---|
+| Document ID | MSTAR-ITOS-SOP-STD-001 |
+| Version | 1.1.0 |
+| Status | DRAFT — NOT EFFECTIVE |
+| Document owner | IT Service Management |
+| Reviewer | Pending formal assignment |
+| Approver | Service Director / delegated authority, pending approval |
+| Effective date | Pending approval |
+| Review cycle | Annual and upon material change |
+| Classification | Internal |
+| Controlled master | MSTAR_SOURCE repository, approved release |
+
+> Internal controlled-document standard referencing relevant ISO 9001:2015, ISO/IEC 20000-1:2018 and ISO/IEC 27001:2022 practices where applicable. This does not constitute certification or a claim of conformity.
+
+
 **Document ID:** MSTAR-ITOS-SOP-STD-001 | **Version:** 1.0.0 | **Status:** Draft  
 **Owner:** IT Service Management | **Approver:** Service Director
 
@@ -55,3 +73,18 @@ flowchart TD
 | Version | Date | Change | Author | Reviewer | Approver | Status |
 |---|---|---|---|---|---|---|
 | 1.0.0 | 2026-12-13 | Initial SOP governance standard | ITSM | Pending | Pending | Draft |
+
+## 11. Documented Information and Records Control
+Each SOP must define record owner, authoritative system, classification, access, retrieval, retention and disposition. Evidence must be attributable, timestamped, linked to the customer/service/work item and protected from unauthorized alteration. Obsolete documents must be withdrawn or clearly marked.
+
+## 12. Nonconformity and Corrective Action (CAPA)
+Deviations and control failures require containment, impact/risk assessment, root-cause analysis proportionate to severity, corrective action, accountable owner, due date, effectiveness verification and closure evidence. Exceptions are authorized, time-bound and subject to compensating controls.
+
+## 13. Competence and Communication
+Process Owners define competence prerequisites, communicate approved changes, assess training impact and retain training/competence evidence before a revised SOP becomes effective.
+
+## 14. Document Review and Release
+Each SOP must contain controlled metadata, revision history, named author/reviewer/approver, effective date, next review date and release gate. Release requires validated RACI/authority, customer-specific scope and SLA mapping, approved FRM/system-of-record mapping, applicable specialist reviews, pilot acceptance, staff training and management approval.
+
+## 15. Reference Standards
+This internal framework uses relevant concepts from ISO 9001:2015 (documented information, competence, operational control, nonconformity and improvement), ISO/IEC 20000-1:2018 (service management system and service lifecycle controls) and ISO/IEC 27001:2022 (information security management controls). Applicability must be assessed against the organization's scope and obligations. No certification or conformity claim is made.
