@@ -26,3 +26,9 @@
 FRM-012 — Change Request; test, rollback, approval and post-implementation review evidence.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+A planned production modification, release, configuration change, maintenance requiring change control or urgent action to restore/protect service is proposed.
+
+## Exit gate
+Change closes only after implementation or rollback result is validated, customer communication is complete, CMDB/runbook is updated, incidents are linked, and required post-implementation review and emergency retrospective approval are recorded.
