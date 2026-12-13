@@ -67,7 +67,7 @@ Documentation baseline is accepted when required records have owner, source, ver
 flowchart TD
  A[Collect source documents] --> B[Classify and index]
  B --> C[Create CMDB links and runbooks]
- C --> D[Peer review and safe validation]
+ C --> D[Peer review and safe<br/>validation]
  D --> E{Complete and accurate?}
  E -- No --> F[Assign gaps and update]
  F --> C
