@@ -1,0 +1,56 @@
+# PRE-05 — Hợp đồng, SLA và Danh mục Dịch vụ
+
+**Mã tài liệu:** MSTAR-ITOS-PRE-05-SOP-001 | **Phiên bản:** 1.0.0 | **Trạng thái:** Dự thảo  
+**Chủ sở hữu:** Theo RACI quy trình và Service Pack khách hàng.  
+**Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI cấp quy trình](../06-PROCESS-RACI-MATRIX.md)
+
+## Mục đích và điều kiện kích hoạt
+Chuyển giải pháp đã duyệt thành nghĩa vụ có hiệu lực và dịch vụ được cấu hình trong vận hành. Kích hoạt khi được chọn nhà thầu, đàm phán hợp đồng, gia hạn hoặc điều chỉnh trọng yếu.
+
+## RACI
+| Hoạt động | Account Manager | Service Manager | Legal/Finance | Security | Người ký khách hàng có thẩm quyền |
+|---|---|---|---|---|---|
+| Điều phối hợp đồng | A/R | C | R | C | C |
+| Xác thực SLA vận hành | C | A/R | C | C | C |
+| Rà soát điều khoản quyền riêng tư/an toàn thông tin | C | C | C | A/R | C |
+| Ký thỏa thuận | R | I | C | I | A* |
+| Cấu hình danh mục dịch vụ | C | A | I | C | C |
+
+## Đầu vào
+Đề xuất, phạm vi, giải pháp, giá, sổ rủi ro đã duyệt, điều khoản mua sắm khách hàng, yêu cầu an toàn thông tin/quyền riêng tư, điều khoản nhà cung cấp và ma trận thẩm quyền.
+
+## Quy trình và hướng dẫn công việc
+1. Tập hợp phạm vi, mô tả dịch vụ, giả định, ngoại lệ, sản lượng, giờ dịch vụ, giá và nghĩa vụ chuyển đổi/kết thúc.
+2. Rà soát pháp nhân, thời hạn, gia hạn, thông báo chấm dứt, trách nhiệm, bồi thường, bảo hiểm, bảo mật, IP, quyền sở hữu dữ liệu, quyền riêng tư, thầu phụ và tranh chấp với người rà soát đủ chuyên môn.
+3. Định nghĩa riêng từng chỉ số SLA: phản hồi, cập nhật, khôi phục, giải quyết, tính sẵn sàng, hoàn thành Service Request và báo cáo.
+4. Với mỗi SLA xác định mức ưu tiên, bắt đầu/dừng đồng hồ, lịch/múi giờ, điều kiện tạm dừng, ngoại lệ, nguồn đo, tổng thể mẫu và biện pháp khắc phục/credit nếu áp dụng.
+5. Xác thực khả năng đáp ứng mục tiêu theo nhân sự, nhà cung cấp, công cụ, trách nhiệm khách hàng và giả định phụ thuộc.
+6. Xác định phụ lục an toàn thông tin: truy cập, MFA, truy cập đặc quyền, logging, thông báo sự cố, vị trí/chuyển dữ liệu, lưu giữ/xóa và quyền kiểm toán.
+7. Xác định ma trận phê duyệt khách hàng, thẩm quyền thay đổi, cửa sổ bảo trì, liên hệ khẩn cấp và nhịp trao đổi.
+8. Xác định mục danh mục dịch vụ, ủy quyền yêu cầu tiêu chuẩn, sản lượng bao gồm, giới hạn, ngoại lệ, công việc tính phí và tuyến thay đổi/dự án.
+9. Xử lý nội dung chỉnh sửa và ghi nhận sai khác đã duyệt. Không để đề xuất và hợp đồng mâu thuẫn.
+10. Nhận chữ ký đúng thẩm quyền; đăng ký phiên bản hợp đồng, ngày hiệu lực/hết hạn/thông báo, nghĩa vụ và chủ sở hữu.
+11. Cấu hình hồ sơ dịch vụ, đồng hồ SLA, hàng đợi, danh mục, báo cáo và nhắc gia hạn; kiểm thử bằng ví dụ.
+12. Phổ biến cho đội cung cấp dịch vụ và khách hàng; lưu hợp đồng đã ký trong kho hạn chế truy cập.
+
+## Kiểm soát và bằng chứng
+Thỏa thuận và phụ lục đã ký là căn cứ có thẩm quyền. Không thay đổi phạm vi/SLA bằng lời nói. Điều khoản pháp lý/quyền riêng tư cần người đủ chuyên môn rà soát. Bằng chứng: hợp đồng đã ký, lịch SLA, danh mục dịch vụ, ma trận thẩm quyền, phê duyệt và kiểm thử cấu hình.
+
+## SLA/OLA và chuyển cấp
+SLA hợp đồng chính là mục tiêu và quy tắc đồng hồ đã ký. Sai khác cấu hình phải được chuyển cấp trước kích hoạt. Đóng khi hợp đồng có hiệu lực, nghĩa vụ đã đăng ký, cấu hình danh mục/SLA được kiểm thử và chủ sở hữu vận hành chấp nhận bàn giao.
+
+## KPI và hồ sơ
+Mức độ đầy đủ hợp đồng; lỗi cấu hình SLA; bỏ lỡ ngày gia hạn/thông báo; tranh chấp phạm vi. Hồ sơ: sổ hợp đồng, lịch nghĩa vụ, bảng định nghĩa SLA, danh mục và FRM-004.
+
+## CỔNG KẾT THÚC GIAI ĐOẠN TRƯỚC DỊCH VỤ
+Không bàn giao cho Operations cho đến khi có: phạm vi được duyệt; hợp đồng đã ký/có hiệu lực hoặc ủy quyền chuyển đổi rõ ràng; SLA và lịch được xác thực; giải pháp dịch vụ và năng lực; ma trận thẩm quyền/liên hệ khách hàng; nghĩa vụ an toàn thông tin/quyền riêng tư; giả định/rủi ro chuyển đổi; Account/Service Owner được chỉ định. Mọi ngoại lệ cần thẩm quyền được ghi nhận, rủi ro, ngày hết hạn và kiểm soát bù trừ.
+
+## Hồ sơ phê duyệt
+| Phiên bản | Ngày | Thay đổi | Process Owner | Rà soát | Phê duyệt | Trạng thái |
+|---|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-13 | SOP độc lập ban đầu | Chờ phân công | Chờ rà soát | Chờ phê duyệt | Dự thảo |
+
+**Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
+
+## Biểu mẫu và hồ sơ liên quan
+FRM-004 — Ma trận Phạm vi và SLA; FRM-022 — Sổ Nghĩa vụ Hợp đồng; thỏa thuận đã ký.
