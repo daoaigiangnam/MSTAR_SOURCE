@@ -59,8 +59,25 @@ Dự báo so với công sức thực tế; sai lệch biên lợi nhuận gộp
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-021 — Phê duyệt Giải pháp Dịch vụ và Tính Chi phí; đề xuất và mô hình chi phí đã duyệt.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-021 — Phê duyệt Giải pháp Dịch vụ và Tính Chi phí
+Cơ hội / khách hàng / tower dịch vụ / phiên bản phạm vi:  
+Giả định nhu cầu và sản lượng theo từng khoảng thời gian:  
+Giờ hỗ trợ / mô hình ca / ngôn ngữ / yêu cầu onsite:  
+Cơ cấu vai trò và kỹ năng / phạm vi nhân sự chính và dự phòng:  
+Công sức chuyển đổi / công sức định kỳ / công sức kết thúc:  
+Chi phí lao động / làm thêm / tuyển dụng / đào tạo / công cụ / license / nhà cung cấp / di chuyển / overhead:  
+Chi phí một lần và chi phí định kỳ:  
+Đơn vị giá / số lượng / đơn giá / tiền tệ / sản lượng bao gồm / vượt mức:  
+Biên lợi nhuận gộp / độ nhạy / kịch bản:  
+Năng lực và tính khả thi kỹ thuật:  
+Rủi ro / giả định / ngoại lệ:  
+Thẩm quyền phê duyệt / quyết định / điều kiện / ngày hiệu lực:
 
 ## Điều kiện kích hoạt và đầu vào
 Có phạm vi và đánh giá đã duyệt; khách hàng yêu cầu giải pháp, đề xuất, giá gia hạn hoặc thay đổi phạm vi trọng yếu.
