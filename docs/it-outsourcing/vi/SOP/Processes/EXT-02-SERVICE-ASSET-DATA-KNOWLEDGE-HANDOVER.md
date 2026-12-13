@@ -6,6 +6,19 @@
 ## RACI
 Exit Manager A; Technical Lead R về bộ hồ sơ kỹ thuật; Configuration Owner R về đối soát tài sản; Security/Privacy R về chuyển giao an toàn; khách hàng/bên nhận A về nghiệm thu; Account Manager C.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Phạm vi chuyển giao đã duyệt] --> B[Chuẩn bị bộ hồ sơ dịch vụ và tài sản đã làm sạch]
+ B --> C[Chuyển giao an toàn kèm manifest]
+ C --> D[Hướng dẫn và xác thực bởi bên nhận]
+ D --> E{Được chấp nhận?}
+ E -- Không --> F[Khắc phục lỗi / Ngoại lệ]
+ F --> C
+ E -- Có --> G[Ký biên bản bàn giao và chuyển quyền sở hữu]
+```
+
 ## Quy trình
 1. Chốt và đóng dấu thời gian kiểm kê chuyển giao; xác định chủ sở hữu nguồn, phân loại và quyền chuyển cho từng mục.
 2. Chuẩn bị lịch sử phạm vi/SLA, liên hệ dịch vụ, sơ đồ, xuất CMDB, quyền sở hữu/bảo hành tài sản, cấu hình, runbook, lỗi đã biết, lịch sử bảo trì, ngưỡng monitoring, bằng chứng backup/restore, liên hệ nhà cung cấp và công việc đang mở.
