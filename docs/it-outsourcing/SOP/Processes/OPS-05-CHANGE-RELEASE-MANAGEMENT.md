@@ -64,17 +64,17 @@ Escalate failed implementation, rollback trigger, unplanned outage, security/pri
 
 ```mermaid
 flowchart TD
- A[Change request] --> B[Classify and assess risk]
- B --> C[Plan test, backup and rollback]
- C --> D[Obtain technical and<br/>customer approvals]
- D --> E{Approved and window valid?}
- E -- No --> F[Rework / reschedule]
+ A[Change request] --> B[Classify and<br/>assess risk]
+ B --> C[Plan test,<br/>backup and<br/>rollback]
+ C --> D[Obtain<br/>technical and<br/>customer<br/>approvals]
+ D --> E{Approved and<br/>window valid?}
+ E -- No --> F[Rework /<br/>reschedule]
  F --> C
- E -- Yes --> G[Implement and test]
+ E -- Yes --> G[Implement and<br/>test]
  G --> H{Successful?}
- H -- No --> I[Rollback / incident]
- H -- Yes --> J[Update CMDB and close]
- I --> K[Post-implementation review]
+ H -- No --> I[Rollback /<br/>incident]
+ H -- Yes --> J[Update CMDB and<br/>close]
+ I --> K[Post-implementation<br/>review]
  J --> K
 ```
 
