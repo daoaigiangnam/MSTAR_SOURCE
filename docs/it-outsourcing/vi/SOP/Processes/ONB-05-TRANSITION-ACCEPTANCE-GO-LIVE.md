@@ -27,7 +27,7 @@ Phạm vi/hợp đồng đã ký, bàn giao, CMDB, sổ truy cập, runbook, s�
 ```mermaid
 flowchart TD
  A[Kế hoạch chuyển đổi] --> B[Thu thập bằng chứng sẵn sàng]
- B --> C[Kiểm thử vận hành và an toàn thông tin]
+ B --> C[Kiểm thử vận hành và an<br/>toàn thông tin]
  C --> D{Còn điểm chặn trọng yếu?}
  D -- Có --> E[Khắc phục / Hoãn Go-live]
  E --> B
