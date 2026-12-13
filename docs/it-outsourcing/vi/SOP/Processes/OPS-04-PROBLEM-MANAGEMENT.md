@@ -12,6 +12,18 @@ Problem Manager chịu trách nhiệm quy trình; Technical Lead/người điề
 ## 3. Đầu vào và điều kiện tiên quyết
 Hồ sơ sự cố liên kết; dữ liệu event/monitoring; bản đồ dịch vụ/CI; lịch sử thay đổi; log/timeline; lỗi đã biết; case nhà cung cấp; ảnh hưởng nghiệp vụ; trao đổi khách hàng; yêu cầu bảo toàn bằng chứng.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Vấn đề tái diễn / nghiêm trọng / chưa rõ nguyên nhân] --> B[Đăng ký và liên kết sự cố]
+ B --> C[Điều tra bằng chứng và giả thuyết]
+ C --> D[Giải pháp tạm thời / Lỗi đã biết]
+ D --> E[Phê duyệt thay đổi khắc phục]
+ E --> F[Triển khai và xác minh hiệu quả]
+ F --> G[Công bố RCA và đóng]
+```
+
 ## 4. Quy trình
 1. Đăng ký Problem ID và liên kết sự cố, event, change, CI và case nhà cung cấp liên quan.
 2. Ưu tiên theo tác động, tái diễn, mức trọng yếu nghiệp vụ, khả năng workaround và rủi ro; chỉ định chủ sở hữu/ngày rà soát.
