@@ -147,3 +147,5 @@ The operational work instructions are maintained separately from the lifecycle s
 - [Fillable Forms FRM-001 to FRM-020](06-Templates/FRM-001-020-FILLABLE-FORMS.md)
 
 See [Master Process Register](00-Governance/PROCESS-REGISTER.md), [Operating Policy](00-Governance/IT-OUTSOURCING-POLICY.md), and [Implementation Roadmap](IMPLEMENTATION-ROADMAP.md).
+
+- [MSTAR Service-Line Operating Model](SERVICE-LINE-OPERATING-MODEL.md) — B2P/B2C towers, L1-L6 responsibilities and routing.
