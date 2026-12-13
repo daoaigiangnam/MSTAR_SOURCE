@@ -32,17 +32,17 @@
 **Flow:**
 ```mermaid
 flowchart TD
- A[Transition plan] --> B[Collect readiness evidence]
- B --> C[Operational and security tests]
- C --> D{Critical blockers?}
- D -- Yes --> E[Remediate / defer Go-live]
+ A[Transition plan] --> B[Collect<br/>readiness<br/>evidence]
+ B --> C[Operational and<br/>security tests]
+ C --> D{Critical<br/>blockers?}
+ D -- Yes --> E[Remediate /<br/>defer Go-live]
  E --> B
- D -- No --> F[Internal readiness approval]
- F --> G[Customer acceptance]
+ D -- No --> F[Internal<br/>readiness<br/>approval]
+ F --> G[Customer<br/>acceptance]
  G --> H{Both approved?}
  H -- No --> E
- H -- Yes --> I[Activate service and hypercare]
- I --> J[Hypercare exit review]
+ H -- Yes --> I[Activate<br/>service and<br/>hypercare]
+ I --> J[Hypercare exit<br/>review]
 ```
 
 **Procedure:**
