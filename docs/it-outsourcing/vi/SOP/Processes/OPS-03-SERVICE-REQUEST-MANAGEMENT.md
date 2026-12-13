@@ -12,6 +12,19 @@ Service Desk Lead sở hữu quy trình; analyst xác thực và định tuyến
 ## 3. Đầu vào và điều kiện tiên quyết
 Danh mục dịch vụ đã duyệt; danh tính và ma trận thẩm quyền người yêu cầu; quy tắc đủ điều kiện; runbook thực hiện tiêu chuẩn; phê duyệt bắt buộc; license/tài sản/năng lực; SLA/OLA; quy tắc xử lý dữ liệu khách hàng.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Yêu cầu theo danh mục] --> B[Xác minh danh tính và điều kiện]
+ B --> C[Nhận các phê duyệt bắt buộc]
+ C --> D{Trong phạm vi và được ủy quyền?}
+ D -- Không --> E[Từ chối / Chuyển sang thay đổi hoặc báo giá]
+ D -- Có --> F[Phân công và thực hiện tác vụ tiêu chuẩn]
+ F --> G[Xác thực và cập nhật hồ sơ]
+ G --> H[Thông báo và đóng]
+```
+
 ## 4. Quy trình
 1. Tạo hồ sơ yêu cầu với người yêu cầu, người thụ hưởng, khách hàng, mục danh mục, số lượng, nhu cầu nghiệp vụ, ngày cần và CI/dịch vụ liên quan.
 2. Xác minh danh tính và entitlement; xác nhận mục yêu cầu được phép với người dùng/địa điểm/vai trò đó.
