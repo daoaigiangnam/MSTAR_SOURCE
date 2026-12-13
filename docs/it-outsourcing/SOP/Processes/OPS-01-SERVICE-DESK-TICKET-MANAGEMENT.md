@@ -71,7 +71,7 @@ Ticket work closes only when classification, owner, action history, resolution/f
 ```mermaid
 flowchart TD
  A[Contact / alert] --> B[Log and verify requester]
- B --> C[Classify, prioritize and link CI]
+ B --> C[Classify, prioritize and<br/>link CI]
  C --> D[Assign owner and acknowledge]
  D --> E[Resolve or escalate]
  E --> F[Validate and communicate]
