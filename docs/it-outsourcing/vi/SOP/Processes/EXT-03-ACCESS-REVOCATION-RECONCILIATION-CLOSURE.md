@@ -40,7 +40,53 @@ Chỉ đóng khi bàn giao được nghiệm thu, xử lý dữ liệu được 
 Process Owner [Chờ] | Người rà soát [Chờ] | Người phê duyệt [Chờ] | Ngày hiệu lực [Chờ].  
 Điều kiện sử dụng: phê duyệt SOP, cấu hình phạm vi/thẩm quyền/SLA khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự trước vận hành.
 
-## Biểu mẫu và hồ sơ liên quan
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-020 — Chứng nhận Bàn giao và Đóng Dịch vụ
+Khách hàng / Dịch vụ / Mã hợp đồng:  
+Ngày kết thúc dịch vụ / Tổ chức tiếp nhận:  
+Tham chiếu nghiệm thu bàn giao:  
+Tài sản và license đã đối soát:  
+Xử lý dữ liệu và bằng chứng:  
+Quyền nhà cung cấp đã thu hồi và xác minh:  
+Agent / tunnel / công cụ từ xa / tích hợp đã gỡ:  
+Công việc còn mở và nghĩa vụ còn lại đã chuyển giao:  
+Đối soát nhà cung cấp / tài chính:  
+Phê duyệt Security / Service Manager / Account:  
+Khách hàng ký xác nhận đúng thẩm quyền / Ngày:  
+Chủ sở hữu sau kết thúc / Hạn theo dõi:  
+Trạng thái cuối: Đã đóng / Đã đóng với nghĩa vụ còn lại được phê duyệt.
+
+### FRM-007 — Sổ Truy cập (chỉ metadata)
+Mã yêu cầu truy cập / Khách hàng:  
+Người dùng được định danh / Danh tính tổ chức:  
+Hệ thống / Môi trường / Vai trò / Đặc quyền:  
+Mục đích / Người bảo trợ / Người phê duyệt khách hàng:  
+Yêu cầu MFA / Giới hạn nguồn / PAM:  
+Tham chiếu Vault (không ghi giá trị bí mật):  
+Người cấp / Ngày cấp:  
+Ngày hết hạn / Ngày tái xác nhận:  
+Lần rà soát gần nhất / Người rà soát:  
+Ngày thu hồi / Phương thức / Bằng chứng:
+
+### FRM-027 — Chuyển Dữ liệu và Ngoại lệ An toàn Thông tin
+Khách hàng / chủ sở hữu dữ liệu / mã yêu cầu / mục đích:  
+Phân loại dữ liệu / nhóm dữ liệu / chủ thể dữ liệu nếu áp dụng:  
+Tập dữ liệu / sản lượng / nguồn / đích / người nhận:  
+Căn cứ pháp lý/hợp đồng và tham chiếu ủy quyền:  
+Phương thức chuyển / mã hóa / kiểm soát truy cập:  
+Tối thiểu hóa / che dữ liệu / xác thực toàn vẹn:  
+Thời hạn lưu / ngày xóa / kiểm tra legal hold:  
+Bên thứ ba/bên xử lý phụ / địa điểm:  
+Rủi ro / kiểm soát bù trừ / ngày hết hạn ngoại lệ:  
+Phê duyệt Security/Privacy / khách hàng:  
+Bằng chứng chuyển / biên nhận / xác nhận xóa:
+
+
 FRM-020 — Chứng nhận Bàn giao và Đóng Dịch vụ; FRM-007 — Sổ Truy cập; FRM-027 — Chuyển Dữ liệu và Ngoại lệ An toàn Thông tin.
 
 ## Điều kiện kích hoạt và đầu vào
