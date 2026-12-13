@@ -24,11 +24,11 @@
 
 ```mermaid
 flowchart TD
- A[Chốt kỳ báo cáo] --> B[Trích xuất dữ liệu có thẩm<br/>quyền]
- B --> C[Xác thực nguồn, đồng hồ và<br/>trường hợp loại trừ]
- C --> D[Tính chỉ số và cỡ mẫu]
- D --> E[Rà soát vi phạm và chất<br/>lượng dữ liệu]
- E --> F[Phê duyệt scorecard và hành<br/>động]
+ A[Chốt kỳ báo cáo] --> B[Trích xuất dữ<br/>liệu có thẩm<br/>quyền]
+ B --> C[Xác thực nguồn,<br/>đồng hồ và<br/>trường hợp loại<br/>trừ]
+ C --> D[Tính chỉ số và<br/>cỡ mẫu]
+ D --> E[Rà soát vi phạm<br/>và chất lượng<br/>dữ liệu]
+ E --> F[Phê duyệt<br/>scorecard và<br/>hành động]
 ```
 
 ## Quy trình
