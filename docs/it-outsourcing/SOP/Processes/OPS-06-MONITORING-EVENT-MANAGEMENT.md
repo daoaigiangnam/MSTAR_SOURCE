@@ -67,13 +67,13 @@ All completed records must be retained in the designated system of record with t
 
 ```mermaid
 flowchart TD
- A[Define scope and metrics] --> B[Configure secure collection and thresholds]
+ A[Define scope and metrics] --> B[Configure secure collection<br/>and thresholds]
  B --> C[Test alert and routing]
  C --> D[Detect and correlate event]
  D --> E{Actionable impact?}
  E -- No --> F[Tune / suppress with expiry]
  E -- Yes --> G[Create incident and assign]
- G --> H[Track acknowledgement and resolution]
+ G --> H[Track acknowledgement and<br/>resolution]
 ```
 
 
