@@ -85,13 +85,13 @@ All completed records must be retained in the designated system of record with t
 
 ```mermaid
 flowchart TD
- A[Approved proposal] --> B[Legal, security and finance review]
- B --> C[Define SLA clocks, calendar and exclusions]
- C --> D[Resolve redlines and deviations]
+ A[Approved proposal] --> B[Legal, security and finance<br/>review]
+ B --> C[Define SLA clocks, calendar<br/>and exclusions]
+ C --> D[Resolve redlines and<br/>deviations]
  D --> E{Authorized signatures?}
  E -- No --> D
- E -- Yes --> F[Register contract and obligations]
- F --> G[Configure and test catalog / SLA]
+ E -- Yes --> F[Register contract and<br/>obligations]
+ F --> G[Configure and test catalog<br/>/ SLA]
  G --> H[Handover to Operations]
 ```
 
