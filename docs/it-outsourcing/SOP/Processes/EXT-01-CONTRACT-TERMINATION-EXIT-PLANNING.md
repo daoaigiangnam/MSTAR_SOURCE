@@ -37,3 +37,9 @@ Contract, notice, service inventory, asset/data ownership, open tickets/changes/
 FRM-019 — Customer Exit Checklist; FRM-022 — Contract Obligation Register; approved exit plan.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+Customer termination/non-renewal notice, contract expiry, material service reduction, provider/customer exit decision or an approved transition to another provider.
+
+## Exit gate
+Exit planning is complete only when contractual notice and obligations are validated, named workstream owners and receiver are confirmed, data/asset/access workstreams are planned, cutover and rollback are defined, and customer/internal approvals are recorded.
