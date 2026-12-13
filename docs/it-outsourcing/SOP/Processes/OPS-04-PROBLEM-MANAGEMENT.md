@@ -44,3 +44,6 @@ Close only when cause/uncertainty is documented, workaround or permanent fix dis
 FRM-026 — Problem RCA & Corrective Action; linked incident, known-error and change records.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Escalation and exception handling
+Escalate major customer impact, suspected security compromise, unsafe diagnostic testing, disputed root cause, supplier non-cooperation, overdue high-risk corrective action or repeated recurrence to the Service Manager and relevant specialist owner. Permanent remediation must use Change Management.
