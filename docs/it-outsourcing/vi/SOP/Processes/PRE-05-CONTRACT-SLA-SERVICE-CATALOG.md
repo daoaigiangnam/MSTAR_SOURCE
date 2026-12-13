@@ -19,6 +19,20 @@ Chuyển giải pháp đã duyệt thành nghĩa vụ có hiệu lực và dịc
 ## Đầu vào
 Đề xuất, phạm vi, giải pháp, giá, sổ rủi ro đã duyệt, điều khoản mua sắm khách hàng, yêu cầu an toàn thông tin/quyền riêng tư, điều khoản nhà cung cấp và ma trận thẩm quyền.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Đề xuất đã duyệt] --> B[Rà soát Pháp chế, Security và Finance]
+ B --> C[Định nghĩa đồng hồ SLA, lịch và trường hợp loại trừ]
+ C --> D[Xử lý điều khoản chỉnh sửa và sai khác]
+ D --> E{Đã có chữ ký đúng thẩm quyền?}
+ E -- Không --> D
+ E -- Có --> F[Đăng ký hợp đồng và nghĩa vụ]
+ F --> G[Cấu hình và kiểm thử danh mục dịch vụ / SLA]
+ G --> H[Bàn giao cho Vận hành]
+```
+
 ## Quy trình và hướng dẫn công việc
 1. Tập hợp phạm vi, mô tả dịch vụ, giả định, ngoại lệ, sản lượng, giờ dịch vụ, giá và nghĩa vụ chuyển đổi/kết thúc.
 2. Rà soát pháp nhân, thời hạn, gia hạn, thông báo chấm dứt, trách nhiệm, bồi thường, bảo hiểm, bảo mật, IP, quyền sở hữu dữ liệu, quyền riêng tư, thầu phụ và tranh chấp với người rà soát đủ chuyên môn.
