@@ -59,8 +59,28 @@ Thời gian đánh giá cơ hội; tỷ lệ tiếp tục/từ chối; cơ hội
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-001 — Đánh giá khách hàng; sổ cơ hội; hồ sơ phê duyệt quyết định.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-001 — Đánh giá và Sàng lọc Khách hàng
+Mã cơ hội:  
+Khách hàng / Ngành nghề / Địa điểm:  
+Kết quả kinh doanh mong muốn:  
+Người ra quyết định / Chủ sở hữu dịch vụ / Kỹ thuật / Mua sắm / Pháp lý:  
+Tower dịch vụ và phạm vi hỗ trợ yêu cầu:  
+Người dùng / Endpoint / Sản lượng / Giai đoạn cao điểm:  
+Công nghệ / Phụ thuộc nhà cung cấp:  
+Ràng buộc an toàn thông tin / quyền riêng tư / tuân thủ:  
+Đánh giá năng lực:  
+Đánh giá năng lực nguồn lực và tính liên tục:  
+Mức độ phù hợp thương mại / Giá trị ước tính:  
+Rủi ro và nội dung chưa rõ:  
+Quyết định: Tiếp tục / Có điều kiện / Từ chối  
+Điều kiện / Người phụ trách / Hạn hoàn thành:  
+Người phê duyệt / Ngày:
 
 ## Cổng kết thúc
 Đóng đánh giá khi quyết định Tiếp tục/Có điều kiện/Từ chối, lý do, người phê duyệt, điều kiện chưa giải quyết, chủ sở hữu và hạn đã được ghi nhận, thông báo.
