@@ -151,3 +151,20 @@ See [Master Process Register](00-Governance/PROCESS-REGISTER.md), [Operating Pol
 - [MSTAR Service-Line Operating Model](SERVICE-LINE-OPERATING-MODEL.md) — B2P/B2C towers, L1-L6 responsibilities and routing.
 
 - [Standalone SOP Register — all 26 processes](SOP/Processes/README.md)
+
+
+## 11. Cross-functional control standards
+
+These standards support and constrain the 26 lifecycle processes:
+- [Contract, SOW & Commercial Service Control](00-Governance/CONTRACT-AND-SOW-MANAGEMENT.md)
+- [Security, Privacy & Compliance Control Standard](00-Governance/SECURITY-PRIVACY-AND-COMPLIANCE-CONTROLS.md)
+- [ITSM Tooling, System of Record & Evidence Standard](00-Governance/ITSM-TOOLING-AND-EVIDENCE-STANDARD.md)
+- [Workforce, Competency & Service Coverage Management](09-Training-Audit/WORKFORCE-COMPETENCY-AND-COVERAGE.md)
+- [Service Financial Management](04-Governance/SERVICE-FINANCIAL-MANAGEMENT.md)
+- [KPI Metric Dictionary & Calculation Standard](07-KPI-Reporting/KPI-METRIC-DICTIONARY-AND-CALCULATION.md)
+- [Service Assurance & Control Testing Plan](04-Governance/SERVICE-ASSURANCE-AND-CONTROL-TEST-PLAN.md)
+- [Implementation & Acceptance Test Plan](IMPLEMENTATION-ACCEPTANCE-TEST-PLAN.md)
+
+## 12. Release governance
+
+The framework remains **Draft for controlled review** until the release checklist, pilot acceptance tests, named ownership, customer-specific contract mapping, security review and management approval are evidenced. A completed document set does not itself constitute operational implementation or certification.
