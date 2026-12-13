@@ -10,6 +10,17 @@
 Kênh hỗ trợ được duyệt, ma trận danh tính/thẩm quyền khách hàng, danh mục dịch vụ, ma trận ưu tiên, danh mục CI/dịch vụ, lịch SLA và cơ sở tri thức.
 
 ## Luồng
+
+```mermaid
+flowchart TD
+ A[Liên hệ / Cảnh báo] --> B[Ghi nhận và xác minh người yêu cầu]
+ B --> C[Phân loại, xác định ưu tiên và liên kết CI]
+ C --> D[Phân công người phụ trách và xác nhận tiếp nhận]
+ D --> E[Xử lý hoặc chuyển cấp]
+ E --> F[Xác thực và trao đổi kết quả]
+ F --> G[Đóng ticket kèm bằng chứng]
+```
+
 Tiếp nhận → xác minh danh tính/ủy quyền → phân loại → xác định ưu tiên → phân công → xác nhận tiếp nhận → xử lý/chuyển cấp → xác thực → đóng.
 
 ## Quy trình
