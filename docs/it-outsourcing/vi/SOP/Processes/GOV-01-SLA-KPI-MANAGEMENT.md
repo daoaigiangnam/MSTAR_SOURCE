@@ -5,6 +5,17 @@
 
 **Mục đích/điều kiện kích hoạt:** đo hiệu suất dịch vụ theo nghĩa vụ đã ký và mục tiêu vận hành nội bộ. RACI: Service Manager A; ITSM/Data Owner R; Process Owner R; Finance/Quality C; Customer Service Owner C/A về nghiệm thu hợp đồng.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Chốt kỳ báo cáo] --> B[Trích xuất dữ liệu có thẩm quyền]
+ B --> C[Xác thực nguồn, đồng hồ và trường hợp loại trừ]
+ C --> D[Tính chỉ số và cỡ mẫu]
+ D --> E[Rà soát vi phạm và chất lượng dữ liệu]
+ E --> F[Phê duyệt scorecard và hành động]
+```
+
 ## Quy trình
 1. Duy trì sổ chỉ số gồm tên, loại (SLA hợp đồng hay KPI/OLA nội bộ), định nghĩa, chủ sở hữu, công thức, tử số, mẫu số, ưu tiên, phạm vi, lịch, múi giờ, sự kiện bắt đầu/kết thúc, tạm dừng, loại trừ, nguồn và phê duyệt mục tiêu.
 2. Sao chép mục tiêu/quy tắc đồng hồ hợp đồng từ thỏa thuận đã ký; không suy diễn điều khoản còn thiếu.
