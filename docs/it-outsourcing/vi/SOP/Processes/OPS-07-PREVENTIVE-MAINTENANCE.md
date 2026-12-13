@@ -12,6 +12,18 @@ Technical Lead sở hữu kế hoạch/chất lượng kỹ thuật; kỹ sư đ
 ## 3. Đầu vào
 CMDB/đường cơ sở tài sản; hướng dẫn nhà sản xuất; lịch sử bảo trì; rủi ro; bản đồ phụ thuộc; cửa sổ đã duyệt; runbook; phê duyệt truy cập; kế hoạch backup/rollback; liên hệ/chuyển cấp khách hàng; hồ sơ Change nếu cần.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Đến hạn kế hoạch bảo trì] --> B[Đánh giá rủi ro, cửa sổ và quan hệ phụ thuộc]
+ B --> C[Nhận phê duyệt khách hàng / thay đổi]
+ C --> D[Kiểm tra trước và sao lưu]
+ D --> E[Thực hiện công việc đã duyệt]
+ E --> F[Kiểm tra sau và xác thực]
+ F --> G[Ghi nhận bằng chứng và công việc tiếp theo]
+```
+
 ## 4. Quy trình
 1. Duy trì lịch bảo trì cuốn chiếu theo CI, mức trọng yếu, hợp đồng, khuyến nghị nhà cung cấp, rủi ro và bảo hành.
 2. Tạo work order gồm mục đích, phạm vi, tài sản cụ thể, checklist, thời lượng, chủ sở hữu, phụ thuộc, tác động, điều kiện tiên quyết và tiêu chí thành công.
