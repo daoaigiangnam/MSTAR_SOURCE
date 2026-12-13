@@ -26,17 +26,17 @@ Phạm vi/hợp đồng đã ký, bàn giao, CMDB, sổ truy cập, runbook, s�
 ## Luồng
 ```mermaid
 flowchart TD
- A[Kế hoạch chuyển đổi] --> B[Thu thập bằng chứng sẵn sàng]
- B --> C[Kiểm thử vận hành và an<br/>toàn thông tin]
- C --> D{Còn điểm chặn trọng yếu?}
- D -- Có --> E[Khắc phục / Hoãn Go-live]
+ A[Kế hoạch chuyển<br/>đổi] --> B[Thu thập bằng<br/>chứng sẵn sàng]
+ B --> C[Kiểm thử vận<br/>hành và an toàn<br/>thông tin]
+ C --> D{Còn điểm chặn<br/>trọng yếu?}
+ D -- Có --> E[Khắc phục /<br/>Hoãn Go-live]
  E --> B
- D -- Không --> F[Phê duyệt sẵn sàng nội bộ]
- F --> G[Khách hàng nghiệm thu]
- G --> H{Cả hai bên đã duyệt?}
+ D -- Không --> F[Phê duyệt sẵn<br/>sàng nội bộ]
+ F --> G[Khách hàng<br/>nghiệm thu]
+ G --> H{Cả hai bên đã<br/>duyệt?}
  H -- Không --> E
- H -- Có --> I[Kích hoạt dịch vụ và hypercare]
- I --> J[Rà soát kết thúc hypercare]
+ H -- Có --> I[Kích hoạt dịch<br/>vụ và hypercare]
+ I --> J[Rà soát kết<br/>thúc hypercare]
 ```
 
 ## Quy trình
