@@ -28,3 +28,9 @@ Exit Manager A; Technical Lead R for technical pack; Configuration Owner R for a
 FRM-019 — Customer Exit Checklist; FRM-027 — Data Transfer & Security Exception; receiver handover acceptance.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+An approved exit plan, named receiving party, agreed cutover milestone or request to transfer service, assets, data, knowledge or open work.
+
+## Exit gate
+Handover is complete only when the receiver confirms receipt, integrity and usability; defects and residual risks have owners; CMDB/service ownership is updated; and customer acceptance is recorded.
