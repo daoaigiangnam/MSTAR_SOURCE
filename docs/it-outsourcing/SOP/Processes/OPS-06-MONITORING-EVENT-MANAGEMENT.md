@@ -38,3 +38,9 @@ Critical CI coverage; alert acknowledgement; actionable-alert ratio; false-posit
 
 ## 8. Exit gate
 Event is closed only when condition clears or disposition is approved, related incident/change is linked, owner and customer communication are recorded, and any monitoring gap has an accountable action.
+
+
+## Related forms and records
+FRM-025 — Monitoring Coverage & Alert Matrix; monitoring event history and linked incident records.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
