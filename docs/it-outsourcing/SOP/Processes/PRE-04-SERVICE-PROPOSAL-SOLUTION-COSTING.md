@@ -88,10 +88,10 @@ Proposal may be issued only after technical feasibility, capacity, workforce cov
 
 ```mermaid
 flowchart TD
- A[Approved scope and assessment] --> B[Design service and support model]
+ A[Approved scope and assessment] --> B[Design service and support<br/>model]
  B --> C[Forecast demand and staffing]
- C --> D[Cost transition, tools and operations]
- D --> E[Validate margin, capacity and risk]
+ C --> D[Cost transition, tools and<br/>operations]
+ D --> E[Validate margin, capacity<br/>and risk]
  E --> F{Delegated approval?}
  F -- No --> B
  F -- Yes --> G[Issue controlled proposal]
