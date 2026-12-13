@@ -88,3 +88,22 @@ Each SOP must contain controlled metadata, revision history, named author/review
 
 ## 15. Reference Standards
 This internal framework uses relevant concepts from ISO 9001:2015 (documented information, competence, operational control, nonconformity and improvement), ISO/IEC 20000-1:2018 (service management system and service lifecycle controls) and ISO/IEC 27001:2022 (information security management controls). Applicability must be assessed against the organization's scope and obligations. No certification or conformity claim is made.
+
+
+## 16. Standalone SOPs and Embedded Forms
+
+Each standalone SOP must be independently usable. Personnel must not be required to assemble instructions from multiple files to execute a process. At a minimum, each SOP must contain: purpose, scope and trigger; necessary definitions; roles and RACI; inputs and prerequisites; process flowchart; numbered work instructions; decision gates; controls; SLA/OLA/KPIs; outputs and evidence; closure criteria; escalation and exceptions; approval record; and applicable forms.
+
+The complete text of every FRM form actually used by a process must be embedded in the relevant SOP under **Embedded Forms — Copy-ready Controlled Template**. Listing only an FRM ID or linking to a separate forms folder is not sufficient. Each embedded form must include common record metadata, usable input fields and data-protection instructions. The central FRM library remains the master template register for version control. Any master-form change must be reconciled with every SOP that embeds that form.
+
+Never embed passwords, tokens, private keys, recovery codes or actual customer data in SOPs or sample forms. Use blank fields, reference IDs and approved evidence-repository locations.
+
+## 17. ISO-Referenced Document Control Requirements
+
+This framework uses an internal controlled-document structure informed by relevant practices in ISO 9001:2015 (documented information, operational control, competence, evaluation and improvement), ISO/IEC 20000-1:2018 (service management) and ISO/IEC 27001:2022 (information security where applicable). This is an internal reference model; it is not a statement that MSTAR is ISO-certified or that every SOP has been assessed as conformant by a certification body.
+
+Every SOP must begin with a document-control table containing: document ID, version, status, document owner, Process Owner, author, reviewer, approver, effective date, next review date, classification, distribution and controlled-master location. Each SOP must also define scope, referenced documents and authoritative sources, terms, responsibilities, inputs/outputs, workflow, execution steps, acceptance criteria, risk controls, SLA/OLA, records/evidence, KPIs, nonconformity/CAPA, competence/training, review and embedded forms.
+
+Each work instruction must make clear, as applicable: responsible role, action, input, output, approval, acceptance criteria, evidence and handling when the criteria are not met. Records must be traceable, protected for integrity and retained under approved policy/contract requirements; do not invent retention periods. SLA parameters, customer approval authority and operational acceptance criteria must come from approved sources and must not be inferred.
+
+An SOP may be released only after the Process Owner and authorized approver are assigned; RACI and authority are validated; embedded FRMs are reconciled with the master templates; applicable Security/Privacy/Legal/Finance reviews are completed; the records repository and retention requirements are defined; relevant personnel are trained; and approval and effective date are recorded. Until then, the status must remain Draft / In Review and the SOP must not be used as authority for Production operations.
