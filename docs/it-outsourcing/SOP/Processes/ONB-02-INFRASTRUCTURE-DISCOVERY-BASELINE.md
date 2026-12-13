@@ -45,3 +45,7 @@ An accepted onboarding handover and approved discovery scope/methods are availab
 
 ## Exit gate
 Discovery is complete when in-scope CIs, ownership, service relationships, dependencies, source confidence and gaps are recorded, customer owners validate the baseline, and unresolved risks have owners and due dates.
+
+
+## Escalation and exception handling
+Escalate inaccessible or out-of-scope assets, discovery method restrictions, material inventory conflicts, unsupported platforms, missing CI owners, critical dependency uncertainty or security findings to the Service Manager and customer system owner. Stop active discovery if authorization or safe method is unclear; record limitation and risk rather than bypassing controls.
