@@ -1,5 +1,7 @@
 # MSTAR IT Outsourcing — SOP Library
 
+> **Single navigation hub:** [START HERE](../START-HERE.md) — use this page for the complete ordered document set and direct links to every SOP.
+
 **Library ID:** MSTAR-ITOS-SOP-LIB-001 | **Version:** 1.1.0 | **Status:** Draft for controlled review
 
 ## 1. Reading order
