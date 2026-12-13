@@ -32,11 +32,11 @@
 
 ```mermaid
 flowchart TD
- A[Thông báo chấm dứt] --> B[Xác thực hợp đồng và chỉ<br/>định Exit Manager]
- B --> C[Kiểm kê phạm vi chuyển giao<br/>và nghĩa vụ]
- C --> D[Lập kế hoạch cutover, liên<br/>tục dịch vụ và xử lý dữ<br/>liệu]
- D --> E[Nhận phê duyệt nội bộ và<br/>khách hàng]
- E --> F[Thực hiện kế hoạch kết thúc]
+ A[Thông báo chấm<br/>dứt] --> B[Xác thực hợp<br/>đồng và chỉ<br/>định Exit<br/>Manager]
+ B --> C[Kiểm kê phạm vi<br/>chuyển giao và<br/>nghĩa vụ]
+ C --> D[Lập kế hoạch<br/>cutover, liên<br/>tục dịch vụ và<br/>xử lý dữ liệu]
+ D --> E[Nhận phê duyệt<br/>nội bộ và khách<br/>hàng]
+ E --> F[Thực hiện kế<br/>hoạch kết thúc]
 ```
 
 ## Đầu vào và luồng
