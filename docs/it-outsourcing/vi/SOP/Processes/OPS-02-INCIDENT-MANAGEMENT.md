@@ -45,8 +45,25 @@ Bảo toàn bằng chứng khi nghi ngờ sự cố an toàn thông tin; không 
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-013 — Báo cáo Sự cố Nghiêm trọng; timeline sự cố ITSM và trao đổi khách hàng.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-013 — Báo cáo Sự cố Nghiêm trọng
+Mã sự cố / Mức độ / Incident Commander:  
+Dấu thời gian bắt đầu / phát hiện / xác nhận / khôi phục:  
+Dịch vụ / Người dùng / Địa điểm / Ảnh hưởng kinh doanh:  
+Đánh giá an toàn thông tin / quyền riêng tư / an toàn:  
+Dòng thời gian sự kiện và quyết định:  
+Các luồng kỹ thuật / Sự tham gia nhà cung cấp:  
+Cập nhật khách hàng / Tần suất / Người nhận:  
+Cô lập / Giải pháp tạm thời / Khôi phục:  
+Khách hàng xác thực:  
+Độ tin cậy nguyên nhân / Nội dung chưa rõ:  
+Hành động khắc phục / Người phụ trách / Hạn:  
+Phê duyệt rà soát sau sự cố:
 
 ## Đầu vào và điều kiện tiên quyết
 Báo cáo sự cố/sự kiện; bản đồ dịch vụ/CI; ảnh hưởng/khẩn cấp; ma trận ưu tiên; quy tắc đồng hồ SLA; lỗi/runbook đã biết; liên hệ chuyển cấp; bằng chứng monitoring/log; dấu hiệu Security/Privacy; yêu cầu trao đổi khách hàng.
