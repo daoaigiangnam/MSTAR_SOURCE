@@ -71,12 +71,12 @@ Escalate major customer impact, suspected security compromise, unsafe diagnostic
 
 ```mermaid
 flowchart TD
- A[Recurring / major / unknown<br/>issue] --> B[Register and link incidents]
- B --> C[Investigate evidence and<br/>hypotheses]
- C --> D[Workaround / known error]
- D --> E[Approve corrective change]
- E --> F[Implement and verify<br/>effectiveness]
- F --> G[Publish RCA and close]
+ A[Recurring /<br/>major / unknown<br/>issue] --> B[Register and<br/>link incidents]
+ B --> C[Investigate<br/>evidence and<br/>hypotheses]
+ C --> D[Workaround /<br/>known error]
+ D --> E[Approve<br/>corrective<br/>change]
+ E --> F[Implement and<br/>verify<br/>effectiveness]
+ F --> G[Publish RCA and<br/>close]
 ```
 
 
