@@ -54,3 +54,20 @@ Chỉ đóng restore sau khi chủ dữ liệu xác nhận kết quả và bằn
 
 ## Biểu mẫu và hồ sơ liên quan
 FRM-014 — Báo cáo Sao lưu/Khôi phục; hồ sơ diễn tập DR và xác thực RPO/RTO.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-014 — Kiểm thử Sao lưu và Khôi phục
+Workload / Chủ sở hữu dữ liệu / Mức trọng yếu:  
+Chính sách sao lưu / Lịch / Thời hạn lưu:  
+Mã hóa / Offsite / Kiểm soát immutable:  
+Ngày job / Kết quả / Chi tiết lỗi:  
+Ủy quyền khôi phục / Phạm vi kiểm thử / Đích an toàn:  
+Điểm khôi phục / Bắt đầu / Kết thúc / Thời gian thực hiện:  
+Toàn vẹn / Nhất quán ứng dụng / Xác thực người dùng:  
+RPO / RTO đạt được so với mục tiêu:  
+Ngoại lệ / Hành động khắc phục / Người phụ trách:  
+Người rà soát / Khách hàng nghiệm thu / Bằng chứng:
