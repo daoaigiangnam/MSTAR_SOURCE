@@ -24,14 +24,14 @@
 
 ```mermaid
 flowchart TD
- A[Phát hiện vấn đề rủi ro /<br/>nhà cung cấp] --> B[Đăng ký và đánh giá mức độ<br/>phơi nhiễm]
- B --> C[Xác định phương án xử lý và<br/>chủ sở hữu]
- C --> D{Chấp nhận rủi ro còn lại?}
- D -- Có --> E[Chấp nhận có thời hạn bởi<br/>người đúng thẩm quyền]
- D -- Không --> F[Giảm thiểu / Tránh / Chuyển<br/>giao]
- E --> G[Theo dõi ngày hết hạn và<br/>kiểm soát]
+ A[Phát hiện vấn<br/>đề rủi ro / nhà<br/>cung cấp] --> B[Đăng ký và đánh<br/>giá mức độ phơi<br/>nhiễm]
+ B --> C[Xác định phương<br/>án xử lý và chủ<br/>sở hữu]
+ C --> D{Chấp nhận rủi<br/>ro còn lại?}
+ D -- Có --> E[Chấp nhận có<br/>thời hạn bởi<br/>người đúng thẩm<br/>quyền]
+ D -- Không --> F[Giảm thiểu /<br/>Tránh / Chuyển<br/>giao]
+ E --> G[Theo dõi ngày<br/>hết hạn và kiểm<br/>soát]
  F --> G
- G --> H[Xác minh và đóng]
+ G --> H[Xác minh và<br/>đóng]
 ```
 
 ## Quy trình
