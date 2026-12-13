@@ -31,12 +31,13 @@ Counts confirm document presence only. They do not prove operational effectivene
 ## 3. Open quality tasks
 
 1. Complete cross-reference validation for every Markdown link in the framework.
-2. Review each of the 26 SOPs against the standard: trigger, scope, RACI, inputs, steps, approvals, controls, exception, SLA/OLA, evidence, KPI and exit gate.
-3. Reconcile RACI accountabilities and delegated approval authority; confirm one internal accountable process owner per process.
-4. Align all FRM references in SOPs with actual fields and template ownership.
-5. Confirm metric formulas, time-zone/calendar rules and exclusions against the customer contract before use.
-6. Execute scenario-based pilot tests and attach evidence.
-7. Obtain process-owner, Security, Finance, Service Delivery and executive approval.
+2. Validate all approval gates against the Delegation of Authority Matrix and customer Authorization Matrix.
+3. Review each of the 26 SOPs against the standard: trigger, scope, RACI, inputs, steps, approvals, controls, exception, SLA/OLA, evidence, KPI and exit gate.
+4. Reconcile RACI accountabilities and delegated approval authority; confirm one internal accountable process owner per process.
+5. Align all FRM references in SOPs with actual fields and template ownership.
+6. Confirm metric formulas, time-zone/calendar rules and exclusions against the customer contract before use.
+7. Execute scenario-based pilot tests and attach evidence.
+8. Obtain process-owner, Security, Finance, Service Delivery and executive approval.
 
 ## 4. Release decision criteria
 
@@ -46,4 +47,4 @@ Production release is blocked until critical acceptance tests pass, high risks a
 
 | Date | Change |
 |---|---|
-| 2026-12-13 | Added cross-functional standards, extended rollout and release checklist, linked all 26 standalone SOPs to their forms/evidence, added FRM-021 to FRM-030, expanded six short operational SOPs and standardized SOP navigation. |
+| 2026-12-13 | Added cross-functional standards, extended rollout and release checklist, linked all 26 standalone SOPs to their forms/evidence, added FRM-021 to FRM-030, mapped every SOP to forms/evidence, expanded six short operational SOPs, added Delegation of Authority and standardized SOP navigation. |
