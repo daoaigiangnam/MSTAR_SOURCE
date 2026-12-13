@@ -67,14 +67,14 @@ Incident closes only when service restoration or disposition is validated, impac
 
 ```mermaid
 flowchart TD
- A[Incident detected] --> B[Assess impact and priority]
- B --> C{Major / security incident?}
- C -- Yes --> D[Incident command and<br/>escalation]
+ A[Incident<br/>detected] --> B[Assess impact<br/>and priority]
+ B --> C{Major /<br/>security<br/>incident?}
+ C -- Yes --> D[Incident<br/>command and<br/>escalation]
  C -- No --> E[Assign resolver]
- D --> F[Contain and restore]
+ D --> F[Contain and<br/>restore]
  E --> F
- F --> G[Validate service and notify]
- G --> H[Review / problem /<br/>corrective actions]
+ F --> G[Validate<br/>service and<br/>notify]
+ G --> H[Review /<br/>problem /<br/>corrective<br/>actions]
 ```
 
 
