@@ -39,3 +39,9 @@
 FRM-007 — Access Register; FRM-023 — Workforce Competency & Coverage; FRM-027 — Data Transfer & Security Exception where applicable.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+A named workforce member or supplier requires customer access, role change, privilege change, recertification or access revocation.
+
+## Exit gate
+Access onboarding is complete when identity and sponsor are verified, customer/system and Security approvals are recorded, least-privilege access is provisioned and tested, expiry/review is scheduled, and vault metadata is registered without storing secret values.
