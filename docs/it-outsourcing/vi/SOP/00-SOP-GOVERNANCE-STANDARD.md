@@ -64,3 +64,20 @@ Mỗi SOP độc lập phải là tài liệu có thể sử dụng riêng lẻ,
 Toàn văn từng biểu mẫu FRM thực sự được quy trình sử dụng phải được nhúng trong mục **Biểu mẫu áp dụng – bản tích hợp để sao chép** của chính SOP đó. Không chỉ ghi mã FRM hoặc đường dẫn tới thư mục biểu mẫu. Mỗi biểu mẫu phải có metadata hồ sơ chung, trường điền đủ dùng và hướng dẫn bảo vệ dữ liệu. Danh mục FRM tập trung vẫn được duy trì làm bản master kiểm soát phiên bản; mọi thay đổi phải được đồng bộ với các SOP sử dụng biểu mẫu đó.
 
 Không nhúng mật khẩu, token, private key, mã khôi phục hoặc dữ liệu khách hàng thật vào SOP/biểu mẫu mẫu. Chỉ sử dụng trường trống, mã tham chiếu và vị trí lưu bằng chứng trong hệ thống hồ sơ được phê duyệt.
+
+
+## 12. Chuẩn kiểm soát tài liệu theo thông lệ ISO
+
+Bộ SOP áp dụng cấu trúc kiểm soát tài liệu theo thông lệ của ISO 9001:2015 (kiểm soát thông tin dạng văn bản, vận hành, đánh giá và cải tiến), ISO/IEC 20000-1:2018 (quản lý dịch vụ) và ISO/IEC 27001:2022 (an toàn thông tin khi phù hợp). Đây là chuẩn nội bộ tham chiếu, không phải tuyên bố MSTAR đã được chứng nhận ISO hoặc toàn bộ SOP đã được đánh giá phù hợp bởi tổ chức chứng nhận.
+
+Mỗi SOP phải có bảng kiểm soát tài liệu ở đầu file với mã, phiên bản, trạng thái, chủ sở hữu, Process Owner, người soạn/rà soát/phê duyệt, ngày hiệu lực, ngày rà soát tiếp theo, phân loại, phân phối và nơi lưu bản gốc. Mỗi SOP phải xác định rõ phạm vi, tài liệu viện dẫn/nguồn có thẩm quyền, thuật ngữ, trách nhiệm, đầu vào/đầu ra, luồng, các bước thực hiện, tiêu chí chấp nhận, kiểm soát rủi ro, SLA/OLA, hồ sơ/bằng chứng, KPI, sai lệch/CAPA, đào tạo, rà soát và biểu mẫu tích hợp.
+
+Mỗi bước cần nêu được vai trò, hành động, đầu vào, đầu ra, phê duyệt, tiêu chí đạt, bằng chứng và hướng xử lý khi không đạt. Hồ sơ phải truy vết được, bảo vệ toàn vẹn và lưu theo hợp đồng/chính sách; không tự đặt thời hạn lưu. Các tham số SLA, quyền phê duyệt khách hàng và tiêu chí vận hành phải lấy từ nguồn đã phê duyệt, không được suy diễn.
+
+SOP chỉ được ban hành khi Process Owner và người phê duyệt có thẩm quyền đã được chỉ định; RACI/thẩm quyền được xác nhận; FRM nhúng đã đối chiếu bản master; yêu cầu Security/Privacy/Legal/Finance được rà soát khi áp dụng; hệ thống hồ sơ, đào tạo và ngày hiệu lực được xác lập. Trước đó trạng thái phải là Dự thảo/Chờ rà soát và không được dùng làm căn cứ vận hành Production.
+
+### 12.1 Tài liệu chuẩn tham chiếu
+- ISO 9001:2015 — Quality management systems — Requirements.
+- ISO/IEC 20000-1:2018 — Information technology — Service management — Service management system requirements.
+- ISO/IEC 27001:2022 — Information security management systems — Requirements.
+- Chính sách MSTAR, hợp đồng/SOW, Service Pack, RACI và Ma trận Thẩm quyền khách hàng được phê duyệt.
