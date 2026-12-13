@@ -30,9 +30,9 @@
 ```mermaid
 flowchart TD
  A[Yêu cầu thay đổi] --> B[Phân loại và đánh giá rủi ro]
- B --> C[Lập kế hoạch kiểm thử, sao lưu và rollback]
- C --> D[Nhận phê duyệt kỹ thuật và khách hàng]
- D --> E{Được duyệt và đúng cửa sổ thay đổi?}
+ B --> C[Lập kế hoạch kiểm thử, sao<br/>lưu và rollback]
+ C --> D[Nhận phê duyệt kỹ thuật và<br/>khách hàng]
+ D --> E{Được duyệt và đúng cửa sổ<br/>thay đổi?}
  E -- Không --> F[Điều chỉnh / Lên lịch lại]
  F --> C
  E -- Có --> G[Triển khai và kiểm thử]
