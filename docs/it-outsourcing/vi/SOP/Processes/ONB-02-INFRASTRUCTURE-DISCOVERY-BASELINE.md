@@ -46,8 +46,36 @@ Không quét trái phép; không lưu giá trị bí mật trong CMDB; truy cậ
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-006 — Kiểm kê Hạ tầng; FRM-008 — Sổ Rủi ro và Khoảng trống; đường cơ sở CMDB.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-006 — Kiểm kê Hạ tầng
+CI ID / Khách hàng / Địa điểm:  
+Danh mục / Hostname / Asset tag:  
+IP / FQDN / VLAN / Vị trí:  
+Nhà sản xuất / Model / Phiên bản:  
+Chủ sở hữu / Liên hệ hỗ trợ:  
+Dịch vụ nghiệp vụ / Mức độ trọng yếu:  
+Vòng đời / Bảo hành / Ngày hết hỗ trợ:  
+Phụ thuộc / Thượng nguồn / Hạ nguồn:  
+Phạm vi monitoring / backup / security:  
+Nguồn / Lần xác minh gần nhất / Người xác minh / Độ tin cậy:
+
+### FRM-008 — Sổ Rủi ro và Khoảng trống
+Mã rủi ro / Khách hàng / Dịch vụ / CI:  
+Nguyên nhân:  
+Sự kiện chưa chắc chắn:  
+Tác động:  
+Khả năng xảy ra / Mức rủi ro vốn có:  
+Kiểm soát hiện hữu:  
+Mức rủi ro còn lại:  
+Phương án xử lý: Tránh / Giảm thiểu / Chuyển giao / Chấp nhận  
+Kiểm soát bù trừ:  
+Người phụ trách / Người phê duyệt / Hạn / Ngày hết hạn:  
+Trạng thái / Bằng chứng / Xác minh đóng:
 
 ## Điều kiện kích hoạt và đầu vào
 Bàn giao onboarding đã được chấp nhận, phạm vi/phương pháp khảo sát đã duyệt, chủ sở hữu khách hàng và quyền truy cập đã xác nhận.
