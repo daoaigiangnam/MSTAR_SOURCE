@@ -50,3 +50,7 @@ Approved cutover, contract end date, customer instruction to decommission provid
 
 ## Exit gate
 Close only after provider and supplier access are revoked and independently verified, data disposition is authorized and evidenced, assets/licenses/finance are reconciled, open work is transferred, and closure approvals are recorded.
+
+
+## Inputs and prerequisites
+Approved cutover and exit plan; full identity/privilege/service-account/API/key/VPN/agent inventory; data disposition instruction; asset/license/finance register; open ticket/risk/supplier list; receiving owner; contract and retention obligations.
