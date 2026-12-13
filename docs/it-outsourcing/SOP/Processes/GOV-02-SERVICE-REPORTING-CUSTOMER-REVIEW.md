@@ -70,12 +70,12 @@ All completed records must be retained in the designated system of record with t
 
 ```mermaid
 flowchart TD
- A[Validated scorecard] --> B[Collect tower narratives]
- B --> C[Draft and quality review<br/>report]
- C --> D[Distribute securely]
- D --> E[Customer service review]
- E --> F[Record decisions and actions]
- F --> G[Track action closure]
+ A[Validated<br/>scorecard] --> B[Collect tower<br/>narratives]
+ B --> C[Draft and<br/>quality review<br/>report]
+ C --> D[Distribute<br/>securely]
+ D --> E[Customer<br/>service review]
+ E --> F[Record<br/>decisions and<br/>actions]
+ F --> G[Track action<br/>closure]
 ```
 
 
