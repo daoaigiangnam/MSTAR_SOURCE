@@ -1,0 +1,45 @@
+# OPS-02 — Quản lý Sự cố
+
+**Mã tài liệu:** MSTAR-ITOS-OPS-02-SOP-001 | **Phiên bản:** 1.0.0 | **Trạng thái:** Dự thảo  
+**Chủ sở hữu:** Theo RACI quy trình và Service Pack khách hàng.  
+**Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI cấp quy trình](../06-PROCESS-RACI-MATRIX.md)
+
+**Mục đích/điều kiện kích hoạt:** khôi phục dịch vụ và giảm thiểu ảnh hưởng nghiệp vụ sau gián đoạn/suy giảm ngoài kế hoạch. RACI: Incident Manager A; Technical Lead nhóm xử lý R; Service Desk R; Service Manager C; Customer Owner C/A với quyết định nghiệp vụ; Security Owner A/R với sự cố an toàn thông tin.
+
+## Luồng
+Phát hiện/ghi nhận → ảnh hưởng/khẩn cấp → ưu tiên → phân công → chẩn đoán/cô lập → khôi phục → xác thực → trao đổi → rà soát.
+
+## Quy trình
+1. Ghi nhận sự cố và liên kết dịch vụ/CI bị ảnh hưởng; lưu thời điểm phát hiện và tác động.
+2. Đánh giá ảnh hưởng, tính khẩn cấp, người dùng/địa điểm, mức trọng yếu nghiệp vụ, dấu hiệu Security/Privacy/Safety và workaround.
+3. Gán mức ưu tiên theo ma trận khách hàng; không suy ra ưu tiên chỉ từ chức vụ người yêu cầu.
+4. Với P1/Major Incident, chỉ định Incident Commander, trưởng kỹ thuật, đầu mối truyền thông và thư ký; mở bridge/kênh xử lý.
+5. Bảo vệ tính mạng/an toàn, toàn vẹn dữ liệu và an toàn thông tin; kích hoạt ứng phó Security nếu nghi ngờ xâm phạm.
+6. Ổn định dịch vụ bằng workaround/cô lập đã duyệt; ghi mọi hành động và quyết định.
+7. Chuyển cấp L2/L3, nhà cung cấp, thẩm quyền khách hàng hoặc Ban quản lý khi cần; trao đổi theo nhịp hợp đồng.
+8. Khôi phục dịch vụ; xác thực bằng monitoring và chủ sở hữu khách hàng/dịch vụ; phân biệt khôi phục với giải quyết lâu dài.
+9. Ghi timeline, tác động, CI, hành động, nhà cung cấp tham gia, độ tin cậy nguyên nhân, workaround và rủi ro còn lại.
+10. Liên kết Problem cho sự cố lớn/tái diễn/chưa rõ nguyên nhân; tạo Change khắc phục khi cần.
+11. Tổ chức rà soát sau sự cố đối với Major Incident, Security hoặc khôi phục thất bại; theo dõi hành động tới khi đóng.
+
+## Kiểm soát và bằng chứng
+Bảo toàn bằng chứng khi nghi ngờ sự cố an toàn thông tin; không chạy kiểm thử phá hủy; chỉ người được ủy quyền mới được tuyên bố kích hoạt DR. KPI: thời gian xác nhận, khôi phục, cập nhật khách hàng, tái diễn Major Incident và đóng hành động sau sự cố. Hồ sơ: timeline, trao đổi, ghi chú bridge, RCA liên kết, khách hàng xác thực.
+
+## Hồ sơ phê duyệt
+| Phiên bản | Ngày | Thay đổi | Process Owner | Rà soát | Phê duyệt | Trạng thái |
+|---|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-13 | SOP độc lập ban đầu | Chờ phân công | Chờ rà soát | Chờ phê duyệt | Dự thảo |
+
+**Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
+
+## Biểu mẫu và hồ sơ liên quan
+FRM-013 — Báo cáo Sự cố Nghiêm trọng; timeline sự cố ITSM và trao đổi khách hàng.
+
+## Đầu vào và điều kiện tiên quyết
+Báo cáo sự cố/sự kiện; bản đồ dịch vụ/CI; ảnh hưởng/khẩn cấp; ma trận ưu tiên; quy tắc đồng hồ SLA; lỗi/runbook đã biết; liên hệ chuyển cấp; bằng chứng monitoring/log; dấu hiệu Security/Privacy; yêu cầu trao đổi khách hàng.
+
+## Cổng kết thúc
+Đóng khi khôi phục hoặc phương án xử lý được xác thực, tác động/timeline được ghi nhận, khách hàng được thông báo, rủi ro còn lại có chủ sở hữu, hồ sơ Problem/Change/Security liên kết và rà soát sau sự cố được giao.
+
+## Chuyển cấp và ngoại lệ
+Sự cố nghiêm trọng, ảnh hưởng khách hàng lớn, nghi ngờ xâm phạm Security, kiểm thử chẩn đoán không an toàn, tranh chấp nguyên nhân, nhà cung cấp không hợp tác, hành động khắc phục rủi ro cao quá hạn hoặc tái diễn phải chuyển Service Manager/chuyên gia liên quan.
