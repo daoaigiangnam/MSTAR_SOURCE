@@ -69,3 +69,30 @@ Maintain a customer-specific authorization matrix containing:
 - confirmation and evidence requirements.
 
 Validate the matrix at onboarding, on personnel changes and at least during each service review.
+
+
+## 5. Specialist role aliases used in SOPs
+
+The following are functional assignments, not necessarily separate headcount. A person may hold more than one assignment, subject to segregation-of-duties controls.
+
+| SOP role label | Base role / likely level | Accountability boundary |
+|---|---|---|
+| Problem Manager | Process Owner / Service Manager (L5) | Owns problem workflow, RCA quality and action closure |
+| Monitoring Lead | Technical Lead / Team Lead (L3-L4) | Owns monitoring coverage, event quality and alert routing |
+| Backup/DR Owner | Technical Lead / Specialist (L3-L4) | Owns backup design, restore evidence and DR runbook |
+| Configuration Manager | Configuration / Knowledge Owner (L3-L4) | Owns CMDB quality, CI relationships and baseline |
+| Knowledge Manager | Configuration / Knowledge Owner (L3-L4) | Owns knowledge lifecycle, review and publication |
+| Transition Lead | Service Manager / Team Lead (L4-L5) | Coordinates transition plan, readiness and handover |
+| Exit Manager | Service Manager / Account Manager (L5) | Coordinates exit obligations, handover and closure |
+| ITSM/Data Owner | ITSM Platform Owner / Reporting Owner (L3-L5) | Owns workflow configuration, source data and metric lineage |
+| Quality / Risk Owner | Process Owner / Risk function (L4-L5) | Owns assurance plan, finding severity and CAPA oversight |
+| Supplier Owner | Account / Service Manager (L4-L5) | Owns supplier obligation, performance and escalation |
+| Workforce Owner | Team Lead / Service Manager / HR partner | Owns competency, roster, coverage and training evidence |
+| DR Incident Commander | Designated Service Director / Incident Manager | Coordinates recovery under approved invocation authority |
+
+## 6. Role assignment and approval rules
+- The Master Process Register identifies a **role owner**, not a named employee. Management must assign a primary and deputy for each role.
+- One person may perform several roles in a small team, but high-risk approval must receive independent review.
+- Process owner accountability cannot be delegated informally; any temporary delegation must have scope, dates and evidence.
+- Role level L1-L6 does not automatically confer financial, customer, security or change approval authority.
+- The [Delegation of Authority & Approval Matrix](DELEGATION-OF-AUTHORITY-MATRIX.md) defines minimum approval gates. Customer-specific authorization and signed contract terms remain controlling.
