@@ -68,3 +68,5 @@ Qualification cycle time; proceed/decline rate; opportunities accepted with unre
 FRM-001 — Customer Qualification; opportunity register; decision approval record.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+## Exit gate
+Qualification closes when the Proceed / Conditional / Decline decision, rationale, approver, unresolved conditions, owners and due dates are recorded and communicated.
