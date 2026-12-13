@@ -9,7 +9,7 @@
 | Gói công việc | Phạm vi | Trạng thái | Bằng chứng |
 |---|---|---|---|
 | WP-01 Baseline vòng đời | 5 giai đoạn, 26 mã quy trình | Hoàn thành baseline tài liệu | Master Process Register |
-| WP-02 Thư viện SOP | 26 SOP độc lập, có nội dung/luồng/biểu mẫu áp dụng tích hợp | 26/26 SOP đã nhúng sơ đồ Mermaid và toàn văn FRM áp dụng; kiểm tra cấu trúc đạt, rà soát ngữ nghĩa còn tiếp tục | SOP/Processes |
+| WP-02 Thư viện SOP | 26 SOP độc lập theo mẫu kiểm soát ISO nội bộ, có nội dung/luồng/biểu mẫu tích hợp | 26/26 có bảng kiểm soát tài liệu, mã riêng theo quy trình, điều khoản hồ sơ/CAPA/đào tạo/rà soát/cổng phát hành, Mermaid và FRM áp dụng; rà soát ngữ nghĩa còn mở | SOP/Processes và ISO-SOP-CONTROLLED-TEMPLATE.md |
 | WP-03 Sơ đồ quy trình | 26 lưu đồ cấp quy trình | 26/26 lưu đồ đã đặt trực tiếp trong SOP tương ứng; danh mục tổng hợp giữ vai trò phụ lục | SOP/Processes và SOP/11-PROCESS-LEVEL-FLOWCHARTS.md |
 | WP-04 Biểu mẫu và hồ sơ | FRM-001 đến FRM-030 | 30 mã master; toàn văn biểu mẫu liên quan đã nhúng trong từng SOP để sao chép | 06-Templates và SOP/Processes |
 | WP-05 Mô hình vận hành | Tower B2P/B2C và cấp vai trò L1-L6 | Bản dự thảo hoàn tất | SERVICE-LINE-OPERATING-MODEL.md |
@@ -36,6 +36,8 @@ Số lượng xác nhận sự hiện diện tài liệu, không chứng minh hi
 - 26/26 link SOP trực tiếp trong Master Process Register trỏ tới file tồn tại.
 - 26/26 SOP có sơ đồ Mermaid ngay trong file SOP.
 - 26/26 SOP có mục **Biểu mẫu áp dụng – bản tích hợp để sao chép**, gồm toàn văn các FRM mà quy trình tham chiếu; biểu mẫu có metadata hồ sơ chung và hướng dẫn không lưu bí mật.
+- 26/26 SOP có bảng kiểm soát tài liệu; mã tài liệu đã được xác minh theo đúng mã quy trình PRE/ONB/OPS/GOV/EXT, không trùng trong mẫu kiểm tra.
+- 26/26 SOP có các điều khoản kiểm soát hồ sơ, sai lệch/CAPA, năng lực/đào tạo, rà soát thay đổi và điều kiện phát hành.
 - Danh mục FRM tập trung được giữ làm bản master; SOP không yêu cầu nhân viên mở file mẫu riêng để thao tác.
 - RACI cấp quy trình: đúng một A nội bộ trên mỗi dòng; phê duyệt khách hàng tách riêng A*.
 - Các cổng phê duyệt RACI cấp cao đã được sửa và kiểm tra lại.
@@ -43,6 +45,8 @@ Số lượng xác nhận sự hiện diện tài liệu, không chứng minh hi
 Đây là kiểm tra cấu trúc repository/tài liệu; không thay thế pilot khách hàng thực tế, kiểm thử Security, xác thực Finance, Legal review hoặc phê duyệt quản lý có chữ ký.
 
 ## 4. Công việc chất lượng còn mở
+
+**Lưu ý sau chuẩn hóa mẫu ISO:** việc xác minh hiện tại là kiểm tra cấu trúc và sự hiện diện của các trường kiểm soát trên 26 SOP. Chưa phải đánh giá ngữ nghĩa từng bước, tính đầy đủ của mọi tiêu chí chấp nhận, tính nhất quán từng RACI, đối chiếu từng trường FRM với bản master hoặc đánh giá phù hợp ISO độc lập.
 1. Kiểm tra mọi liên kết Markdown trong toàn framework.
 2. Xác thực các cổng phê duyệt với Ma trận Phân quyền và Ma trận Thẩm quyền khách hàng.
 3. Rà soát từng SOP theo chuẩn: trigger, scope, RACI, input, steps, approval, controls, exception, SLA/OLA, evidence, KPI và exit gate.
@@ -61,6 +65,7 @@ Production release bị chặn cho đến khi critical acceptance tests đạt, 
 | 2026-12-13 | Thêm chuẩn liên chức năng, checklist rollout/release, ánh xạ 26 SOP độc lập tới biểu mẫu/bằng chứng, FRM-021 đến FRM-030, mở rộng SOP, Ma trận Phân quyền và chuẩn hóa điều hướng. |
 | 2026-12-13 | Tạo thư mục tiếng Việt cho governance, quy trình vòng đời, 26 SOP độc lập, biểu mẫu, KPI, training/audit, lưu đồ và tài liệu triển khai. |
 | 2026-12-13 | Chuẩn hóa 26 SOP độc lập theo nguyên tắc self-contained: tích hợp sơ đồ Mermaid và toàn văn FRM áp dụng trong chính SOP; cập nhật tiêu chuẩn quản trị SOP, README và tracker. |
+| 2026-12-13 | Áp dụng mẫu kiểm soát tài liệu theo thông lệ ISO cho 26 SOP: bổ sung metadata kiểm soát, điều khoản quản lý hồ sơ, sai lệch/CAPA, năng lực/đào tạo, rà soát thay đổi và cổng phát hành; tạo mẫu SOP kiểm soát dùng chung. Đã xác minh cấu trúc 26/26; semantic audit và phê duyệt vẫn mở. |
 
 ## 7. Xác minh repository gần nhất
 - So sánh branch với main: branch ahead 202 commits, behind 0 (số liệu ở lần kiểm tra trước khi hoàn tất Việt hóa).
