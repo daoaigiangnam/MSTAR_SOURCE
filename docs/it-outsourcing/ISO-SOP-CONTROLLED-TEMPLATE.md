@@ -53,7 +53,7 @@ Use only approved contractual values. Define clock, calendar, priority, pause/ex
 Specify record owner, system of record, minimum evidence, classification, retention and disposition.
 
 ## 11. Forms and Records
-Embed the complete applicable FRM template(s) in the SOP. The central FRM library remains the master. Never store secrets in forms.
+Embed the complete applicable FRM template(s) in the SOP. Each embedded form must include common record metadata: Record ID; Customer/Service; Process ID; Date/Time/Time zone; Prepared by; Reviewed by; Approved by; Status; Classification; Evidence reference; and Version/Retention reference. Include blank fields that are sufficient to execute the process and instructions for protecting sensitive information. The central FRM library remains the master and every change must be reconciled with all SOPs that embed the form. Never store secrets or actual customer data in sample forms.
 
 ## 12. KPI and Process Review
 Define formula, source, owner, frequency, thresholds and corrective action route.
