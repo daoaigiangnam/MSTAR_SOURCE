@@ -30,3 +30,7 @@ A joiner/mover/leaver event, access or privilege request, endpoint provisioning/
 
 ## Exit gate
 Close only when identity and authority are verified, required approvals are recorded, access/device action is tested, inventory and access metadata are updated, audit evidence is retained and exceptions have an owner and expiry.
+
+
+## Inputs and prerequisites
+Named identity and employment/engagement status; customer/system owner; access request and purpose; role and least-privilege profile; endpoint asset record; security baseline; MFA/PAM requirements; approval and expiry; incident/exception route.
