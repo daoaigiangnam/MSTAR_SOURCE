@@ -43,3 +43,5 @@ This library is a draft. Before operational use, assign named owners, approve cu
 ## Standalone SOPs
 
 All 26 processes also have their own independently addressable SOP files. See the [Standalone Process SOP Register](Processes/README.md).
+
+12. [Process-Level Flowcharts — all 26 processes](11-PROCESS-LEVEL-FLOWCHARTS.md) — individual workflow diagrams and decision gates.
