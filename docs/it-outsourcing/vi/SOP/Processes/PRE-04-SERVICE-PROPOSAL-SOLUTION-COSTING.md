@@ -16,6 +16,19 @@ Tạo dịch vụ có thể cung cấp, có thể hỗ trợ và mô hình thư�
 | Phê duyệt đề xuất | R | C | C | C | C |
 | Gửi khách hàng | A/R | C | I | I | I |
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Phạm vi và đánh giá đã duyệt] --> B[Thiết kế dịch vụ và mô hình hỗ trợ]
+ B --> C[Dự báo nhu cầu và nhân sự]
+ C --> D[Tính chi phí chuyển đổi, công cụ và vận hành]
+ D --> E[Xác thực biên lợi nhuận, năng lực và rủi ro]
+ E --> F{Đã được phê duyệt theo phân quyền?}
+ F -- Không --> B
+ F -- Có --> G[Phát hành đề xuất có kiểm soát]
+```
+
 ## Đầu vào
 Phạm vi đã duyệt; đánh giá; sản lượng; phạm vi hỗ trợ; báo giá nhà cung cấp; đơn giá nhân sự; yêu cầu nền tảng/license; ước tính chuyển đổi; rủi ro và giả định.
 
