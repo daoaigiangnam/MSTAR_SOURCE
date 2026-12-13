@@ -62,8 +62,8 @@ Escalate suspected metric manipulation, missing or unreliable source data, dispu
 ```mermaid
 flowchart TD
  A[Period close] --> B[Extract authoritative data]
- B --> C[Validate source, clock and exclusions]
- C --> D[Calculate metrics and sample sizes]
+ B --> C[Validate source, clock and<br/>exclusions]
+ C --> D[Calculate metrics and<br/>sample sizes]
  D --> E[Review breach and data quality]
  E --> F[Approve scorecard and actions]
 ```
