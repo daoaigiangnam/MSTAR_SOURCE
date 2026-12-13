@@ -52,14 +52,14 @@ Service/contract baseline; risk, incident, change and audit records; legal/secur
 
 ```mermaid
 flowchart TD
- A[Risk / supplier issue<br/>identified] --> B[Register and rate exposure]
- B --> C[Define treatment and owner]
- C --> D{Accept residual risk?}
- D -- Yes --> E[Authorized time-bound<br/>acceptance]
- D -- No --> F[Mitigate / avoid / transfer]
- E --> G[Monitor expiry and controls]
+ A[Risk / supplier<br/>issue<br/>identified] --> B[Register and<br/>rate exposure]
+ B --> C[Define<br/>treatment and<br/>owner]
+ C --> D{Accept residual<br/>risk?}
+ D -- Yes --> E[Authorized<br/>time-bound<br/>acceptance]
+ D -- No --> F[Mitigate /<br/>avoid /<br/>transfer]
+ E --> G[Monitor expiry<br/>and controls]
  F --> G
- G --> H[Verify and close]
+ G --> H[Verify and<br/>close]
 ```
 
 
