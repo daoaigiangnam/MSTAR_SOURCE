@@ -39,3 +39,9 @@
 FRM-006 — Infrastructure Inventory; FRM-008 — Risk & Gap Register; CMDB baseline.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+An accepted onboarding handover and approved discovery scope/methods are available; customer owner and access authorization are confirmed.
+
+## Exit gate
+Discovery is complete when in-scope CIs, ownership, service relationships, dependencies, source confidence and gaps are recorded, customer owners validate the baseline, and unresolved risks have owners and due dates.
