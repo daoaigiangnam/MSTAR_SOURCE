@@ -43,3 +43,7 @@ Customer termination/non-renewal notice, contract expiry, material service reduc
 
 ## Exit gate
 Exit planning is complete only when contractual notice and obligations are validated, named workstream owners and receiver are confirmed, data/asset/access workstreams are planned, cutover and rollback are defined, and customer/internal approvals are recorded.
+
+
+## Escalation and exception handling
+Escalate disputed notice/termination rights, unclear data ownership, legal hold, missing receiving party, material exit cost, unsafe cutover, supplier refusal or continuity risk to Account Manager, Legal/Privacy, Service Director and customer contract authority. Do not delete data or revoke critical access outside the approved exit sequence.
