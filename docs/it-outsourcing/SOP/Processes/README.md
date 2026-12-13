@@ -40,3 +40,7 @@ Each process below has an independently addressable SOP. The lifecycle packs rem
 
 ## Document lifecycle
 Every SOP remains Draft until the named process owner, reviewer and approver complete review, customer-specific authority/SLA are mapped, system of record is designated and affected staff are trained. The effective date must be recorded in the document control register.
+
+## Flowchart reference
+
+See the [Process-Level Flowchart Catalog](../11-PROCESS-LEVEL-FLOWCHARTS.md) for an individual diagram for each of the 26 processes.
