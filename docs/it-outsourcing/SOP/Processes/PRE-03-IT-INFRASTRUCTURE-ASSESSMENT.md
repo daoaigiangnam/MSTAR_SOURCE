@@ -43,13 +43,13 @@ Written authorization; scope/ROE; customer contacts; architecture/inventory; mai
 ### Workflow
 ```mermaid
 flowchart TD
- A[Authorization and scope] --> B[Collect existing documentation]
- B --> C[Approved discovery and<br/>interviews]
- C --> D[Validate assets and<br/>dependencies]
- D --> E[Assess lifecycle, capacity,<br/>resilience and security]
- E --> F[Rate findings and remediation]
- F --> G[Customer fact-check]
- G --> H[Issue baseline and risk<br/>register]
+ A[Authorization<br/>and scope] --> B[Collect<br/>existing<br/>documentation]
+ B --> C[Approved<br/>discovery and<br/>interviews]
+ C --> D[Validate assets<br/>and<br/>dependencies]
+ D --> E[Assess<br/>lifecycle,<br/>capacity,<br/>resilience and<br/>security]
+ E --> F[Rate findings<br/>and remediation]
+ F --> G[Customer<br/>fact-check]
+ G --> H[Issue baseline<br/>and risk<br/>register]
 ```
 
 ### Work instructions
