@@ -46,6 +46,7 @@ Role level does not automatically grant privileged access or approval authority.
 
 SOP execution must comply with:
 - [Contract & SOW Management](../00-Governance/CONTRACT-AND-SOW-MANAGEMENT.md)
+- [Delegation of Authority & Approval Matrix](../00-Governance/DELEGATION-OF-AUTHORITY-MATRIX.md)
 - [Security, Privacy & Compliance](../00-Governance/SECURITY-PRIVACY-AND-COMPLIANCE-CONTROLS.md)
 - [ITSM Tooling & Evidence](../00-Governance/ITSM-TOOLING-AND-EVIDENCE-STANDARD.md)
 - [Workforce Competency & Coverage](../09-Training-Audit/WORKFORCE-COMPETENCY-AND-COVERAGE.md)
