@@ -38,3 +38,9 @@ Fulfillment time; on-time fulfilment; first-time fulfilment; approval defect rat
 
 ## 8. Exit gate
 Close only when fulfillment or rejection outcome is documented, approvals and records are linked, customer/requester is informed and all resulting asset/access changes are recorded.
+
+
+## Related forms and records
+FRM-010 — Daily Operations & Shift Handover where shift transfer applies; ITSM request, entitlement and approval records.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
