@@ -37,3 +37,9 @@
 FRM-013 — Major Incident Report for major incidents; ITSM incident timeline and customer communications.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Inputs and prerequisites
+Incident/event report; affected service and CI map; customer impact/urgency; priority matrix; SLA clock rules; known errors/runbooks; escalation contacts; monitoring/log evidence; security/privacy indicators; customer communications requirements.
+
+## Exit gate
+Incident closes only when service restoration or disposition is validated, impact and timeline are recorded, customer is informed, residual risk is owned, related Problem/Change/Security records are linked and required post-incident review is assigned.
