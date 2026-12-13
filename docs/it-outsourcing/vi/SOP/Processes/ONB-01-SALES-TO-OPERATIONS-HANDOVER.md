@@ -1,0 +1,47 @@
+# ONB-01 — Bàn giao từ Kinh doanh sang Vận hành
+
+**Mã tài liệu:** MSTAR-ITOS-ONB-01-SOP-001 | **Phiên bản:** 1.0.0 | **Trạng thái:** Dự thảo  
+**Chủ sở hữu:** Theo RACI quy trình và Service Pack khách hàng.  
+**Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI cấp quy trình](../06-PROCESS-RACI-MATRIX.md)
+
+## Mục đích và điều kiện kích hoạt
+Chuyển giao đầy đủ, chính xác các cam kết từ Sales sang Delivery sau khi ký hợp đồng hoặc có ủy quyền chuyển đổi được duyệt.
+
+## RACI
+Account Manager A/R về tính đầy đủ; Service Manager A về nghiệm thu vận hành; Technical Lead R về rà soát kỹ thuật; Security/Finance/Legal C; Customer Service Owner C/I.
+
+## Đầu vào
+Hợp đồng và phụ lục đã ký, đề xuất đã duyệt, phạm vi/SLA, mô hình giải pháp/năng lực, đánh giá, ranh giới giá, giả định/ngoại lệ, sổ rủi ro, danh sách bên liên quan và nhà cung cấp.
+
+## Luồng quy trình
+Trao hợp đồng/ủy quyền → tập hợp hồ sơ → họp bàn giao → rà soát khoảng trống → chấp nhận/từ chối → tạo hồ sơ dịch vụ.
+
+## Quy trình thực hiện
+1. Account Manager mở hồ sơ bàn giao và liên kết tài liệu đã ký có thẩm quyền.
+2. Chuyển giao mọi lời hứa khách hàng, SLA, phạm vi hỗ trợ, sản lượng, ngoại lệ, giả định, cam kết khắc phục, mốc chuyển đổi, ranh giới tính phí và nghĩa vụ kết thúc.
+3. Rà soát phát hiện hiện trạng, rủi ro đã biết, tài sản không còn hỗ trợ, phụ thuộc, hợp đồng nhà cung cấp và hành động khách hàng.
+4. Xác nhận Customer Service Owner, người yêu cầu/người phê duyệt được ủy quyền, liên hệ khẩn cấp, chuyển cấp, kênh trao đổi và múi giờ.
+5. Xác nhận nhân sự, kỹ năng, phạm vi dự phòng, ca trực, điều phối onsite và chuyển cấp nhà cung cấp.
+6. Service Manager kiểm tra SLA có thể đo lường và cung cấp được; Technical Lead kiểm tra giả định kỹ thuật; Security kiểm tra nghĩa vụ truy cập/dữ liệu.
+7. Ghi khoảng trống thành điểm chặn, chấp nhận có điều kiện hoặc rủi ro được chấp nhận, kèm người phê duyệt, chủ sở hữu và hạn.
+8. Service Manager ký chấp nhận hoặc trả lại hồ sơ kèm mục thiếu rõ ràng; Account Manager xử lý và trình lại.
+9. Tạo ID khách hàng/dịch vụ và lên lịch kickoff chuyển đổi.
+
+## Kiểm soát và bằng chứng
+Không dựa vào slide bán hàng đơn thuần; hợp đồng đã ký là căn cứ. Bằng chứng: checklist bàn giao, biên bản họp, liên kết hợp đồng, danh sách rủi ro/hành động, hồ sơ chấp nhận. KPI: tính đầy đủ bàn giao, khoảng trống phát hiện sau nghiệm thu, thời gian từ trao hợp đồng tới chấp nhận bàn giao.
+
+## Hồ sơ phê duyệt
+| Phiên bản | Ngày | Thay đổi | Process Owner | Rà soát | Phê duyệt | Trạng thái |
+|---|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-13 | SOP độc lập ban đầu | Chờ phân công | Chờ rà soát | Chờ phê duyệt | Dự thảo |
+
+**Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
+
+## Biểu mẫu và hồ sơ liên quan
+FRM-005 — Bàn giao Khách hàng; sổ nghĩa vụ hợp đồng; nhật ký hành động chuyển đổi.
+
+## Điều kiện kích hoạt và đầu vào
+Trao hợp đồng/SOW, phạm vi đã ký, ủy quyền chuyển đổi được phê duyệt hoặc thay đổi dịch vụ trọng yếu cần chuyển quyền sở hữu sang Operations.
+
+## Cổng kết thúc
+Operations chỉ chấp nhận bàn giao khi cam kết hợp đồng, phạm vi, SLA, giả định, ngoại lệ, liên hệ khách hàng, thẩm quyền, năng lực, rủi ro, mốc chuyển đổi và hành động còn mở đã được ghi nhận và Service Manager tiếp nhận xác nhận.
