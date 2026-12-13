@@ -27,13 +27,13 @@ Exit Manager A; Technical Lead R về bộ hồ sơ kỹ thuật; Configuration 
 
 ```mermaid
 flowchart TD
- A[Phạm vi chuyển giao đã duyệt] --> B[Chuẩn bị bộ hồ sơ dịch vụ và tài sản đã làm sạch]
- B --> C[Chuyển giao an toàn kèm manifest]
- C --> D[Hướng dẫn và xác thực bởi bên nhận]
+ A[Phạm vi chuyển giao đã duyệt] --> B[Chuẩn bị bộ hồ sơ dịch vụ<br/>và tài sản đã làm sạch]
+ B --> C[Chuyển giao an toàn kèm<br/>manifest]
+ C --> D[Hướng dẫn và xác thực bởi<br/>bên nhận]
  D --> E{Được chấp nhận?}
  E -- Không --> F[Khắc phục lỗi / Ngoại lệ]
  F --> C
- E -- Có --> G[Ký biên bản bàn giao và chuyển quyền sở hữu]
+ E -- Có --> G[Ký biên bản bàn giao và<br/>chuyển quyền sở hữu]
 ```
 
 ## Quy trình
