@@ -38,3 +38,9 @@ Repeat incident rate; time to workaround; problem age; RCA completion; action cl
 
 ## 8. Exit gate
 Close only when cause/uncertainty is documented, workaround or permanent fix disposition is recorded, required actions are verified or risk accepted, and knowledge/CMDB is updated.
+
+
+## Related forms and records
+FRM-026 — Problem RCA & Corrective Action; linked incident, known-error and change records.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
