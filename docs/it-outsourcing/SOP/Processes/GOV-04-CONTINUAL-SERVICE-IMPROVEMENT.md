@@ -65,7 +65,7 @@ flowchart TD
  B --> C[Assess cost, risk and scope]
  C --> D[Obtain sponsor and approval]
  D --> E[Implement via change / project]
- E --> F[Measure benefit and side effects]
+ E --> F[Measure benefit and side<br/>effects]
  F --> G[Update SOP and close]
 ```
 
