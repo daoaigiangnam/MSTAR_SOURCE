@@ -24,13 +24,13 @@
 
 ```mermaid
 flowchart TD
- A[Thu thập tài liệu nguồn] --> B[Phân loại và lập chỉ mục]
- B --> C[Tạo liên kết CMDB và runbook]
- C --> D[Rà soát chéo và xác thực an<br/>toàn]
- D --> E{Đầy đủ và chính xác?}
- E -- Không --> F[Giao xử lý khoảng trống và<br/>cập nhật]
+ A[Thu thập tài<br/>liệu nguồn] --> B[Phân loại và<br/>lập chỉ mục]
+ B --> C[Tạo liên kết<br/>CMDB và runbook]
+ C --> D[Rà soát chéo và<br/>xác thực an<br/>toàn]
+ D --> E{Đầy đủ và chính<br/>xác?}
+ E -- Không --> F[Giao xử lý<br/>khoảng trống và<br/>cập nhật]
  F --> C
- E -- Có --> G[Khách hàng nghiệm thu đường<br/>cơ sở]
+ E -- Có --> G[Khách hàng<br/>nghiệm thu<br/>đường cơ sở]
 ```
 
 ## Quy trình
