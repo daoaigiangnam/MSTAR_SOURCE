@@ -52,3 +52,8 @@ No steady-state ownership transfer without: accepted handover; customer authoriz
 | 1.0.0 | 2026-12-13 | Initial standalone process SOP extracted from lifecycle SOP pack | Pending | Pending | Pending | Draft |
 
 **Operational use condition:** this SOP becomes effective only after the process owner approves it, customer-specific scope/authority/SLA are configured, the designated system of record is identified and affected staff are trained.
+
+## Related forms and records
+FRM-009 — Go-live Readiness; FRM-005 — Customer Handover; test evidence and approval record.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
