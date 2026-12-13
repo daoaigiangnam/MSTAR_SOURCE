@@ -26,11 +26,11 @@
 flowchart TD
  A[Thu thập tài liệu nguồn] --> B[Phân loại và lập chỉ mục]
  B --> C[Tạo liên kết CMDB và runbook]
- C --> D[Rà soát chéo và xác thực an toàn]
+ C --> D[Rà soát chéo và xác thực an<br/>toàn]
  D --> E{Đầy đủ và chính xác?}
- E -- Không --> F[Giao xử lý khoảng trống và cập nhật]
+ E -- Không --> F[Giao xử lý khoảng trống và<br/>cập nhật]
  F --> C
- E -- Có --> G[Khách hàng nghiệm thu đường cơ sở]
+ E -- Có --> G[Khách hàng nghiệm thu đường<br/>cơ sở]
 ```
 
 ## Quy trình
