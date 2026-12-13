@@ -72,3 +72,9 @@ Requirements traceability (% requirements with owner and acceptance); unresolved
 FRM-002 — Requirements & Scope Register; signed scope baseline.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Inputs and prerequisites
+Approved opportunity; stakeholder map; business outcomes; user/site/asset/service volumes; hours and coverage; technology and integration context; customer responsibilities; service acceptance needs; known exclusions and dependencies.
+
+## Exit gate
+Scope assessment closes when each requirement is classified, service boundaries and exclusions are documented, assumptions/dependencies are owned, feasibility gaps are recorded and the versioned scope is approved by authorized internal and customer roles.
