@@ -44,7 +44,37 @@ Không tự ý xóa dữ liệu hoặc thu hồi truy cập quá sớm; bảo to
 Process Owner [Chờ] | Người rà soát [Chờ] | Người phê duyệt [Chờ] | Ngày hiệu lực [Chờ].  
 Điều kiện sử dụng: phê duyệt SOP, cấu hình phạm vi/thẩm quyền/SLA khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự trước vận hành.
 
-## Biểu mẫu và hồ sơ liên quan
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-019 — Checklist Kết thúc Dịch vụ
+Thông báo chấm dứt / Điều khoản hợp đồng / Ngày hiệu lực:  
+Exit Manager / Chủ sở hữu bên tiếp nhận:  
+Kiểm kê dịch vụ / tài sản / cấu hình / dữ liệu / tri thức:  
+Quyền chuyển giao / Phân loại / Phương thức an toàn:  
+Ticket / thay đổi / rủi ro / nhà cung cấp còn mở:  
+Manifest bàn giao / Bằng chứng toàn vẹn:  
+Hướng dẫn runbook / Bên nhận nghiệm thu:  
+Kiểm kê truy cập / Thu hồi / Xoay vòng bí mật:  
+Thẩm quyền trả / lưu / xóa dữ liệu:  
+Đối soát tài sản / license / nhà cung cấp / tài chính:  
+Ngoại lệ / Nghĩa vụ còn lại / Người phụ trách:
+
+### FRM-022 — Sổ Đăng ký Nghĩa vụ Hợp đồng
+Mã nghĩa vụ / tham chiếu hợp đồng và điều khoản:  
+Nội dung nghĩa vụ / Loại nghĩa vụ: Phạm vi / SLA / An toàn thông tin / Quyền riêng tư / Thương mại / Báo cáo / Kết thúc:  
+Chủ sở hữu phía nhà cung cấp / khách hàng / người phê duyệt:  
+Điều kiện kích hoạt / Hạn / Tần suất:  
+Mã quy trình / SOP / mục danh mục dịch vụ:  
+Hệ thống hồ sơ chính thức / Bằng chứng yêu cầu:  
+Hệ quả khi không thực hiện / Chuyển cấp:  
+Trạng thái / Ngoại lệ / Chấp nhận rủi ro / Ngày hết hạn:  
+Lần rà soát gần nhất / Rà soát tiếp theo / Lịch sử thay đổi:
+
+
 FRM-019 — Checklist Kết thúc Khách hàng; FRM-022 — Sổ Nghĩa vụ Hợp đồng; kế hoạch kết thúc đã duyệt.
 
 ## Điều kiện kích hoạt và đầu vào
