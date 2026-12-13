@@ -24,11 +24,11 @@
 
 ```mermaid
 flowchart TD
- A[Cơ hội cải tiến] --> B[Thiết lập đường cơ sở và định lượng lợi ích]
- B --> C[Đánh giá chi phí, rủi ro và phạm vi]
+ A[Cơ hội cải tiến] --> B[Thiết lập đường cơ sở và<br/>định lượng lợi ích]
+ B --> C[Đánh giá chi phí, rủi ro và<br/>phạm vi]
  C --> D[Nhận bảo trợ và phê duyệt]
- D --> E[Triển khai qua thay đổi / dự án]
- E --> F[Đo lường lợi ích và tác động phụ]
+ D --> E[Triển khai qua thay đổi /<br/>dự án]
+ E --> F[Đo lường lợi ích và tác<br/>động phụ]
  F --> G[Cập nhật SOP và đóng]
 ```
 
