@@ -19,3 +19,8 @@ Every active ticket has an owner and next action; critical alerts have response 
 ---
 **Approval:** Process Owner [Pending] | Reviewer [Pending] | Approver [Pending] | Effective date [Pending].
 **Use condition:** approve this SOP, configure customer-specific scope/authority/SLA, identify the system of record and train affected staff before operational use.
+
+## Related forms and records
+FRM-007 — Access Register; FRM-027 — Data Transfer & Security Exception; endpoint compliance and access audit evidence.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
