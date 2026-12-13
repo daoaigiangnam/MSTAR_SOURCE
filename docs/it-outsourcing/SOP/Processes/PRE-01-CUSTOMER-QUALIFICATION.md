@@ -43,13 +43,13 @@ Opportunity/RFP; customer profile; business outcomes; known scope/sites/users/vo
 ### Workflow
 ```mermaid
 flowchart TD
- A[Lead / RFP / Renewal] --> B[Register opportunity and owner]
- B --> C[Discovery and stakeholder map]
- C --> D[Capability, capacity and<br/>risk review]
- D --> E{Feasible and commercially<br/>viable?}
- E -- No --> F[Decline or document conditions]
- E -- Yes --> G[Approve pursuit and discovery]
- F --> H[Record decision and notify]
+ A[Lead / RFP /<br/>Renewal] --> B[Register<br/>opportunity and<br/>owner]
+ B --> C[Discovery and<br/>stakeholder map]
+ C --> D[Capability,<br/>capacity and<br/>risk review]
+ D --> E{Feasible and<br/>commercially<br/>viable?}
+ E -- No --> F[Decline or<br/>document<br/>conditions]
+ E -- Yes --> G[Approve pursuit<br/>and discovery]
+ F --> H[Record decision<br/>and notify]
  G --> H
 ```
 
