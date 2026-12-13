@@ -16,7 +16,7 @@
 | WP-05 Operating model | B2P/B2C towers and L1-L6 role ladder | Draft complete | SERVICE-LINE-OPERATING-MODEL.md |
 | WP-06 Cross-functional standards | Contract, workforce, security, finance, tooling/evidence, KPI and assurance | Draft documents added and indexed | Governance, 04, 07, 09 folders |
 | WP-07 Release control | Roadmap, 30-item readiness checklist and 15 acceptance scenarios | Draft complete; execution evidence pending | IMPLEMENTATION-CHECKLIST.md and IMPLEMENTATION-ACCEPTANCE-TEST-PLAN.md |
-| WP-08 Quality assurance | Link validation, process consistency, role/approval review, sample testing | In progress | This tracker and review findings |
+| WP-08 Quality assurance | Link validation, process consistency, role/approval review, sample testing | Structural audit complete; operational validation pending | This tracker and review findings |
 
 ## 2. Verified structural counts
 
@@ -28,7 +28,18 @@
 
 Counts confirm document presence only. They do not prove operational effectiveness, customer acceptance or management approval.
 
-## 3. Open quality tasks
+## 3. Structural quality audit results
+
+- 26/26 standalone SOPs checked for trigger, inputs/prerequisites, RACI, procedure, controls, evidence, KPI/measure, related forms, SLA/target, escalation and exit gate.
+- 26/26 process-level flowchart sections matched to the 26 process IDs.
+- 26/26 direct SOP links in the Master Process Register matched an existing file.
+- 26/26 process SOPs contain a related forms/records section; the process-to-form map references the FRM-001 to FRM-030 catalog.
+- Process-level RACI check: exactly one internal A per process row; customer approval is identified separately as A*.
+- High-level RACI approval gates for contract execution, customer access, customer-impacting change, risk acceptance and service closure were corrected and rechecked.
+
+These are repository/document-structure checks. They do not replace a real customer pilot, security testing, Finance validation, legal review or signed management approval.
+
+## 4. Open quality tasks
 
 1. Complete cross-reference validation for every Markdown link in the framework.
 2. Validate all approval gates against the Delegation of Authority Matrix and customer Authorization Matrix.
@@ -39,11 +50,11 @@ Counts confirm document presence only. They do not prove operational effectivene
 7. Execute scenario-based pilot tests and attach evidence.
 8. Obtain process-owner, Security, Finance, Service Delivery and executive approval.
 
-## 4. Release decision criteria
+## 5. Release decision criteria
 
 Production release is blocked until critical acceptance tests pass, high risks are treated or formally accepted, named owners/approvers are assigned, customer-specific baselines are approved, operational systems are configured, staff competency is evidenced and management signs the release decision.
 
-## 5. Change log
+## 6. Change log
 
 | Date | Change |
 |---|---|
