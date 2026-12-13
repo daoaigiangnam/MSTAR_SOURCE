@@ -38,3 +38,4 @@ Use job capability as the primary measure; certifications support but do not rep
 
 ## Release status
 This library is a draft. Before operational use, assign named owners, approve customer-specific authority and SLA, configure systems, train staff, pilot and audit evidence. See [Implementation Checklist](../IMPLEMENTATION-CHECKLIST.md).
+11. [Control Test & Internal Audit Matrix](10-CONTROL-TEST-AUDIT-MATRIX.md) — control objectives, audit samples, evidence and severity.
