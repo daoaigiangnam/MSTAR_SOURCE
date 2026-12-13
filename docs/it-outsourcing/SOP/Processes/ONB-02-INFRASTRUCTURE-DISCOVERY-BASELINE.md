@@ -76,11 +76,11 @@ Escalate inaccessible or out-of-scope assets, discovery method restrictions, mat
 
 ```mermaid
 flowchart TD
- A[Authorize scope and methods] --> B[Collect customer inventory]
- B --> C[Discover and record CIs]
- C --> D[Map service dependencies]
- D --> E[Reconcile and validate with<br/>owners]
- E --> F[Publish CMDB baseline and gaps]
+ A[Authorize scope<br/>and methods] --> B[Collect<br/>customer<br/>inventory]
+ B --> C[Discover and<br/>record CIs]
+ C --> D[Map service<br/>dependencies]
+ D --> E[Reconcile and<br/>validate with<br/>owners]
+ E --> F[Publish CMDB<br/>baseline and<br/>gaps]
 ```
 
 
