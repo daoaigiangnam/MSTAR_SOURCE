@@ -30,13 +30,13 @@ Yêu cầu → xác minh người bảo trợ/phạm vi → phê duyệt → c�
 
 ```mermaid
 flowchart TD
- A[Yêu cầu truy cập] --> B[Xác minh danh tính, người<br/>bảo trợ và mục đích]
- B --> C{Đã đủ phê duyệt?}
- C -- Không --> D[Từ chối / Yêu cầu làm rõ]
- C -- Có --> E[Cấp quyền định danh theo<br/>nguyên tắc đặc quyền tối<br/>thiểu]
- E --> F[Kiểm thử MFA, logging và Vault]
- F --> G[Đăng ký ngày hết hạn và<br/>lịch rà soát]
- G --> H[Rà soát định kỳ / Thu hồi]
+ A[Yêu cầu truy<br/>cập] --> B[Xác minh danh<br/>tính, người bảo<br/>trợ và mục đích]
+ B --> C{Đã đủ phê<br/>duyệt?}
+ C -- Không --> D[Từ chối / Yêu<br/>cầu làm rõ]
+ C -- Có --> E[Cấp quyền định<br/>danh theo<br/>nguyên tắc đặc<br/>quyền tối thiểu]
+ E --> F[Kiểm thử MFA,<br/>logging và<br/>Vault]
+ F --> G[Đăng ký ngày<br/>hết hạn và lịch<br/>rà soát]
+ G --> H[Rà soát định kỳ<br/>/ Thu hồi]
 ```
 
 ## Quy trình
