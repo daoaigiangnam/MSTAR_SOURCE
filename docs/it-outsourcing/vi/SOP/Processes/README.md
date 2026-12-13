@@ -41,5 +41,5 @@ Mỗi quy trình dưới đây có một SOP riêng, có thể truy cập độc
 ## Vòng đời tài liệu
 Mọi SOP vẫn ở trạng thái Dự thảo cho đến khi chủ sở hữu quy trình, người rà soát và người phê duyệt được chỉ định hoàn tất rà soát, thẩm quyền/SLA riêng của khách hàng được ánh xạ, hệ thống hồ sơ chính thức được chỉ định và nhân sự liên quan được đào tạo. Ngày hiệu lực phải được ghi nhận trong sổ kiểm soát tài liệu.
 
-## Tham chiếu lưu đồ
-Xem [Danh mục Lưu đồ Cấp Quy trình](../11-PROCESS-LEVEL-FLOWCHARTS.md) để xem sơ đồ riêng cho từng quy trình trong tổng số 26 quy trình.
+## Sơ đồ luồng được tích hợp trong từng SOP
+Mỗi SOP độc lập trong thư mục này đã tích hợp sơ đồ luồng Mermaid ngay trong nội dung quy trình. Người đọc chỉ cần mở SOP tương ứng để xem sơ đồ và hướng dẫn thực hiện tại cùng một nơi. [Danh mục 26 lưu đồ cấp quy trình](../11-PROCESS-LEVEL-FLOWCHARTS.md) được giữ lại như phụ lục tra cứu tổng hợp, không phải tài liệu bắt buộc phải mở khi đọc SOP.
