@@ -50,3 +50,17 @@ Each process must contain:
 ## Process status
 
 All process documents in this initial baseline are drafts until reviewed and approved by the designated process owner and management. Do not represent draft targets as contractual SLA.
+
+
+## Detailed SOP mapping
+
+| Process IDs | Detailed SOP location |
+|---|---|
+| PRE-01 to PRE-05 | [Pre-Service SOPs](../SOP/01-PRE-SERVICE-SOPS.md) |
+| ONB-01 to ONB-05 | [Onboarding SOPs](../SOP/02-ONBOARDING-SOPS.md) |
+| OPS-01 to OPS-09 | [Service Operations SOPs](../SOP/03-SERVICE-OPERATIONS-SOPS.md) |
+| GOV-01 to GOV-04 | [Service Governance SOPs](../SOP/04-SERVICE-GOVERNANCE-SOPS.md) |
+| EXT-01 to EXT-03 | [Service Exit SOPs](../SOP/05-SERVICE-EXIT-SOPS.md) |
+| All 26 processes | [Process-Level RACI](../SOP/06-PROCESS-RACI-MATRIX.md) |
+
+Use the SOP Library index for the mandatory governance standard, lifecycle flowcharts, SLA/OLA template and operational checklists. The customer-specific contract and authorization matrix override generic examples where legally and contractually approved.
