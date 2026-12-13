@@ -40,3 +40,9 @@
 FRM-010 — Daily Operations & Shift Handover; authoritative ITSM ticket and communication records.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Inputs and prerequisites
+Approved support channels; customer/requester identity and authority matrix; service catalog; priority matrix; service/CI register; SLA calendar and clock rules; resolver groups; knowledge base; escalation contacts.
+
+## Exit gate
+Ticket work closes only when classification, owner, action history, resolution/fulfillment, validation, customer communication and required evidence are complete; unresolved work remains open or is transferred with explicit ownership.
