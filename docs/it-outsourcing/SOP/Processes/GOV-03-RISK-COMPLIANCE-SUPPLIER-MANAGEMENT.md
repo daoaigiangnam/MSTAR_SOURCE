@@ -18,3 +18,9 @@
 FRM-008 — Risk & Gap Register; FRM-024 — Supplier & Service Dependency Assessment; FRM-030 — Control Test, Finding & CAPA.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+A new or changed service risk, audit finding, security/privacy concern, supplier onboarding/renewal, contract/regulatory change, overdue control or risk review date.
+
+## Exit gate
+Close a risk only when treatment effectiveness is evidenced or an authorized, time-bound residual-risk acceptance is recorded. Close supplier review only when obligations, performance, access, continuity and open findings have owners and next review dates.
