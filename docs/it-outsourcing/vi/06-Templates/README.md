@@ -1,5 +1,7 @@
 # Biểu mẫu, Mẫu tài liệu và Sổ đăng ký
 
+> **Cách sử dụng:** Các biểu mẫu gốc tại thư mục này là bản master để quản trị mã biểu mẫu và kiểm soát phiên bản. Để thao tác nhanh, mỗi SOP độc lập đã chèn sẵn toàn văn biểu mẫu FRM áp dụng ở cuối tài liệu. Nhân viên có thể sao chép biểu mẫu trực tiếp từ SOP tương ứng, không cần mở thư mục này để tìm mẫu. Khi thay đổi bản master, Process Owner phải đồng bộ lại bản được nhúng trong SOP liên quan trước khi phát hành.
+
 Tất cả mẫu đều là hồ sơ được kiểm soát. Các trường riêng của khách hàng phải được điền dựa trên hợp đồng đã ký và liên hệ được ủy quyền. Không lưu mật khẩu, token, private key hoặc mã khôi phục trong biểu mẫu hoặc Git.
 
 | Mã | Biểu mẫu | Chủ sở hữu |
