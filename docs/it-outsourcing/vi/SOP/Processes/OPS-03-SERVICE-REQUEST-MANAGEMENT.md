@@ -33,11 +33,11 @@ Danh mục dịch vụ đã duyệt; danh tính và ma trận thẩm quyền ng�
 
 ```mermaid
 flowchart TD
- A[Yêu cầu theo danh mục] --> B[Xác minh danh tính và điều kiện]
+ A[Yêu cầu theo danh mục] --> B[Xác minh danh tính và điều<br/>kiện]
  B --> C[Nhận các phê duyệt bắt buộc]
- C --> D{Trong phạm vi và được ủy quyền?}
- D -- Không --> E[Từ chối / Chuyển sang thay đổi hoặc báo giá]
- D -- Có --> F[Phân công và thực hiện tác vụ tiêu chuẩn]
+ C --> D{Trong phạm vi và được ủy<br/>quyền?}
+ D -- Không --> E[Từ chối / Chuyển sang thay<br/>đổi hoặc báo giá]
+ D -- Có --> F[Phân công và thực hiện tác<br/>vụ tiêu chuẩn]
  F --> G[Xác thực và cập nhật hồ sơ]
  G --> H[Thông báo và đóng]
 ```
