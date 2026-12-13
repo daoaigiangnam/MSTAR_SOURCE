@@ -33,14 +33,14 @@ Kiểm kê workload/CI; chủ dữ liệu/phân loại; RPO/RTO; lưu giữ/lega
 
 ```mermaid
 flowchart TD
- A[Xác định workload, RPO/RTO<br/>và thời hạn lưu] --> B[Cấu hình và giám sát sao lưu]
- B --> C{Job sao lưu thành công?}
- C -- Không --> D[Điều tra và khắc phục]
+ A[Xác định<br/>workload,<br/>RPO/RTO và thời<br/>hạn lưu] --> B[Cấu hình và<br/>giám sát sao<br/>lưu]
+ B --> C{Job sao lưu<br/>thành công?}
+ C -- Không --> D[Điều tra và<br/>khắc phục]
  D --> B
- C -- Có --> E[Lên lịch kiểm thử khôi phục<br/>đại diện]
- E --> F[Xác thực toàn vẹn và ứng dụng]
- F --> G[Ghi nhận RPO/RTO đạt được<br/>và khoảng trống]
- G --> H[Diễn tập DR và cải tiến]
+ C -- Có --> E[Lên lịch kiểm<br/>thử khôi phục<br/>đại diện]
+ E --> F[Xác thực toàn<br/>vẹn và ứng dụng]
+ F --> G[Ghi nhận<br/>RPO/RTO đạt<br/>được và khoảng<br/>trống]
+ G --> H[Diễn tập DR và<br/>cải tiến]
 ```
 
 ## 4. Quy trình
