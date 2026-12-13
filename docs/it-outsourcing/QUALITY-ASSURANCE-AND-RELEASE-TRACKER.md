@@ -115,3 +115,14 @@ Production release is blocked until critical acceptance tests pass, high risks a
 - No remaining node/decision labels longer than 34 characters were found without an explicit line break in the source-level check.
 
 **Validation limitation:** this was a source-level Mermaid structure and label-wrapping inspection. A rendered visual regression test in GitHub/browser was not available in this pass. Therefore, final visual confirmation at the actual display width remains a release QA item; any renderer-specific clipping or unusual branch collision must be corrected after visual review.
+
+
+## 12. Mermaid GitHub Preview — second-pass clipping correction — 2026-12-13
+
+The first label-wrapping pass used lines up to approximately 27 characters. The PRE-01 GitHub Preview screenshot showed that this was still too wide for the rendered node width: visible labels were clipped even though the Mermaid source contained the full wording. This is a renderer/layout issue, not missing process content.
+
+**Corrective action:** reflowed labels in every Mermaid node and decision across all 26 Vietnamese SOPs, all 26 English SOPs, both lifecycle-flowchart documents (six diagrams each) and both governance-standard documents. Each rendered text line is now limited to 15 characters at word boundaries, using explicit Mermaid line breaks. Original wording and process branches are retained.
+
+**Scope:** 66 Mermaid blocks across the Vietnamese and English editions. The PRE-01 Vietnamese and English files were re-fetched after the correction; each contains one flowchart, eight nodes/decisions, and no label line longer than 15 characters.
+
+**Visual acceptance remains open:** the GitHub Preview must be refreshed and visually checked after this second-pass correction. Source-level line-width checks reduce the clipping risk but do not replace an actual rendered preview check.
