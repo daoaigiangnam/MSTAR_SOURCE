@@ -1,0 +1,45 @@
+# GOV-04 — Cải tiến Dịch vụ Liên tục
+
+**Mã tài liệu:** MSTAR-ITOS-GOV-04-SOP-001 | **Phiên bản:** 1.0.0 | **Trạng thái:** Dự thảo  
+**Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI cấp quy trình](../06-PROCESS-RACI-MATRIX.md)
+
+**RACI:** Service Manager A; Improvement Owner R; Technical Lead/Process Owner R; Finance C về chi phí/lợi ích; Customer Sponsor A với công việc do khách hàng tài trợ/thay đổi phạm vi.
+
+## Quy trình
+1. Đăng ký cơ hội từ SLA, sự cố, phản hồi, kiểm toán, tự động hóa, vòng đời, rủi ro hoặc năng lực.
+2. Xác định vấn đề/cơ hội và đường cơ sở.
+3. Định lượng kết quả kỳ vọng, lợi ích, chi phí, công sức, rủi ro và phụ thuộc.
+4. Xác định đây là cải tiến vận hành đã bao gồm hay dự án/thay đổi tính phí.
+5. Nhận nhà bảo trợ và phê duyệt.
+6. Chỉ định người phụ trách, mốc và chỉ số đo lường.
+7. Triển khai qua Change/dự án đã duyệt.
+8. Đo lợi ích và tác động ngoài ý muốn so với đường cơ sở.
+9. Nhận khách hàng nghiệm thu khi liên quan.
+10. Cập nhật SOP, tri thức, monitoring, đào tạo và danh mục dịch vụ.
+11. Chỉ đóng sau khi bằng chứng/bài học được ghi nhận.
+
+## Kiểm soát
+Không âm thầm chuyển dự án tính phí thành BAU hoặc thay đổi phạm vi hợp đồng nếu chưa có điều chỉnh chính thức.
+
+## KPI và hồ sơ
+Lợi ích được xác minh; tuổi cải tiến; giảm sự cố lặp lại; đóng hành động. Hồ sơ: FRM-018, business case, Change/dự án, bằng chứng trước/sau và nghiệm thu.
+
+## Vòng quản trị dịch vụ hằng tháng
+1. Chốt kỳ và trích xuất dữ liệu thô.
+2. Xác thực chất lượng dữ liệu và SLA/KPI.
+3. Thu thập đầu vào từ chủ sở hữu kỹ thuật/quy trình.
+4. Service Manager rà soát chất lượng.
+5. Phân phối báo cáo an toàn.
+6. Họp rà soát dịch vụ với khách hàng và ghi quyết định.
+7. Giao chủ sở hữu/hạn hành động.
+8. Theo dõi hành động kỳ trước và chuyển cấp rủi ro.
+
+## Cổng kết thúc quản trị
+Chỉ đóng kỳ báo cáo khi dữ liệu nguồn được bảo toàn, phép tính tái lập được, trường hợp loại trừ được công khai, báo cáo được duyệt, rà soát khách hàng được ghi nhận và hành động có chủ sở hữu/hạn.
+
+## Phê duyệt
+Process Owner [Chờ] | Người rà soát [Chờ] | Người phê duyệt [Chờ] | Ngày hiệu lực [Chờ].  
+Điều kiện sử dụng: phê duyệt SOP, cấu hình phạm vi/thẩm quyền/SLA khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự trước vận hành.
+
+## Biểu mẫu và hồ sơ liên quan
+FRM-018 — Sổ đăng ký Cải tiến Liên tục; bằng chứng xác thực lợi ích và đóng.
