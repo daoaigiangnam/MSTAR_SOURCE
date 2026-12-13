@@ -26,13 +26,13 @@ Service Manager A về đóng dịch vụ; Security Owner A/R về bảo đảm 
 ## Luồng
 ```mermaid
 flowchart TD
- A[Cutover đã duyệt] --> B[Xác nhận bên nhận và tính<br/>liên tục]
- B --> C[Thu hồi truy cập nhà cung<br/>cấp và xoay vòng bí mật]
- C --> D[Gỡ công cụ, agent và tích hợp]
- D --> E[Đối soát tài sản, dữ liệu,<br/>nhà cung cấp và tài chính]
- E --> F[Bàn giao công việc/rủi ro<br/>còn mở]
- F --> G[Xác minh bằng chứng và<br/>khách hàng ký]
- G --> H[Đóng dịch vụ và lưu hồ sơ]
+ A[Cutover đã<br/>duyệt] --> B[Xác nhận bên<br/>nhận và tính<br/>liên tục]
+ B --> C[Thu hồi truy<br/>cập nhà cung<br/>cấp và xoay<br/>vòng bí mật]
+ C --> D[Gỡ công cụ,<br/>agent và tích<br/>hợp]
+ D --> E[Đối soát tài<br/>sản, dữ liệu,<br/>nhà cung cấp và<br/>tài chính]
+ E --> F[Bàn giao công<br/>việc/rủi ro còn<br/>mở]
+ F --> G[Xác minh bằng<br/>chứng và khách<br/>hàng ký]
+ G --> H[Đóng dịch vụ và<br/>lưu hồ sơ]
 ```
 
 ## Quy trình
