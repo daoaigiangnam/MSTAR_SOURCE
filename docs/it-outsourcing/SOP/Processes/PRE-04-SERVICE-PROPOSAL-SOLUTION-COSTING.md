@@ -55,3 +55,9 @@ Forecast vs actual effort; gross margin variance; transition estimate variance; 
 FRM-021 — Service Solution & Costing Approval; approved proposal and cost model.
 
 All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
+
+## Trigger and entry criteria
+An approved scope and assessment are available and the customer requests a solution, proposal, renewal price or material scope variation.
+
+## Exit gate
+Proposal may be issued only after technical feasibility, capacity, workforce coverage, cost, margin, risk and delegated commercial approvals are complete; all assumptions, exclusions and validity dates are explicit.
