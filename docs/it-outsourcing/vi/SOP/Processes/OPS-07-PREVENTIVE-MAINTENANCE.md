@@ -52,3 +52,20 @@ Chỉ đóng khi kiểm tra sau đạt, chủ dịch vụ được thông báo, 
 
 ## Biểu mẫu và hồ sơ liên quan
 FRM-011 — Work Order Bảo trì Phòng ngừa; Change đã duyệt và bằng chứng kiểm tra trước/sau.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-011 — Work Order Bảo trì Phòng ngừa
+Work order / Khách hàng / CI:  
+Tác vụ / Lý do / Tần suất:  
+Phạm vi / Ủy quyền:  
+Cửa sổ / Tác động dự kiến / Trao đổi:  
+Rủi ro / Phụ thuộc / Backup / Rollback:  
+Tham chiếu thay đổi / Phê duyệt:  
+Kết quả kiểm tra trước:  
+Các bước thực hiện / Người thao tác / Dấu thời gian:  
+Kiểm tra sau / Monitoring / Xác thực người dùng:  
+Kết quả / Sự cố / Theo dõi / Bằng chứng:
