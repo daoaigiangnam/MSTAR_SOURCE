@@ -42,8 +42,23 @@ Hạn chế sơ đồ mạng/an toàn thông tin; không lưu thông tin xác th
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-006 — Kiểm kê Hạ tầng; hồ sơ đối soát CMDB; nhật ký rà soát tri thức/runbook.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-006 — Kiểm kê Hạ tầng
+CI ID / Khách hàng / Địa điểm:  
+Danh mục / Hostname / Asset tag:  
+IP / FQDN / VLAN / Vị trí:  
+Nhà sản xuất / Model / Phiên bản:  
+Chủ sở hữu / Liên hệ hỗ trợ:  
+Dịch vụ nghiệp vụ / Mức độ trọng yếu:  
+Vòng đời / Bảo hành / Ngày hết hỗ trợ:  
+Phụ thuộc / Thượng nguồn / Hạ nguồn:  
+Phạm vi monitoring / backup / security:  
+Nguồn / Lần xác minh gần nhất / Người xác minh / Độ tin cậy:
 
 ## Điều kiện kích hoạt và đầu vào
 Có đầu ra bàn giao/khảo sát khách hàng hoặc xảy ra thay đổi trọng yếu về CI, phụ thuộc, runbook hay chủ sở hữu dịch vụ.
