@@ -67,12 +67,12 @@ All completed records must be retained in the designated system of record with t
 
 ```mermaid
 flowchart TD
- A[Maintenance plan due] --> B[Assess risk, window and<br/>dependencies]
- B --> C[Obtain customer / change<br/>approval]
- C --> D[Pre-check and backup]
- D --> E[Perform approved work]
- E --> F[Post-check and validate]
- F --> G[Record evidence and follow-up]
+ A[Maintenance<br/>plan due] --> B[Assess risk,<br/>window and<br/>dependencies]
+ B --> C[Obtain customer<br/>/ change<br/>approval]
+ C --> D[Pre-check and<br/>backup]
+ D --> E[Perform<br/>approved work]
+ E --> F[Post-check and<br/>validate]
+ F --> G[Record evidence<br/>and follow-up]
 ```
 
 
