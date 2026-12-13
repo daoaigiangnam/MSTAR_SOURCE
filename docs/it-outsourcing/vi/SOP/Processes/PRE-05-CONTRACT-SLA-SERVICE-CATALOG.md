@@ -54,3 +54,32 @@ Không bàn giao cho Operations cho đến khi có: phạm vi được duyệt; 
 
 ## Biểu mẫu và hồ sơ liên quan
 FRM-004 — Ma trận Phạm vi và SLA; FRM-022 — Sổ Nghĩa vụ Hợp đồng; thỏa thuận đã ký.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-004 — Ma trận Phạm vi và SLA
+Dịch vụ / Đơn vị dịch vụ:  
+Hoạt động bao gồm / Hoạt động loại trừ:  
+Địa điểm / Người dùng / Tài sản / Giới hạn sản lượng:  
+Giờ / Múi giờ / Lịch:  
+Định nghĩa mức ưu tiên:  
+Mục tiêu phản hồi / cập nhật / khôi phục / giải quyết (sao chép từ hợp đồng đã ký):  
+Bắt đầu/dừng đồng hồ / tạm dừng / loại trừ:  
+Trách nhiệm khách hàng / nhà cung cấp / bên thứ ba:  
+Nguồn chỉ số / Tần suất báo cáo:  
+Thay đổi thương mại / Quy trình vượt mức:  
+Phê duyệt nội bộ và khách hàng:
+
+### FRM-022 — Sổ Đăng ký Nghĩa vụ Hợp đồng
+Mã nghĩa vụ / tham chiếu hợp đồng và điều khoản:  
+Nội dung nghĩa vụ / Loại nghĩa vụ: Phạm vi / SLA / An toàn thông tin / Quyền riêng tư / Thương mại / Báo cáo / Kết thúc:  
+Chủ sở hữu phía nhà cung cấp / khách hàng / người phê duyệt:  
+Điều kiện kích hoạt / Hạn / Tần suất:  
+Mã quy trình / SOP / mục danh mục dịch vụ:  
+Hệ thống hồ sơ chính thức / Bằng chứng yêu cầu:  
+Hệ quả khi không thực hiện / Chuyển cấp:  
+Trạng thái / Ngoại lệ / Chấp nhận rủi ro / Ngày hết hạn:  
+Lần rà soát gần nhất / Rà soát tiếp theo / Lịch sử thay đổi:
