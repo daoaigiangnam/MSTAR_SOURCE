@@ -41,3 +41,9 @@ Report on-time delivery; data correction/restatement rate; KPI dispute rate; act
 
 ## 9. Exit gate
 Report cycle closes when validated report is issued, review decisions are recorded, actions have owners/dates, disputes are tracked and evidence is archived under retention policy.
+
+
+## Related forms and records
+FRM-015 — Monthly Service Report; FRM-017 — Customer Service Review Minutes.
+
+All completed records must be retained in the designated system of record with the customer classification and retention rules applied.
