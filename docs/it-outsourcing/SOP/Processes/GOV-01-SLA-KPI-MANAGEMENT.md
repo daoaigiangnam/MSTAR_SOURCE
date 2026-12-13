@@ -1,5 +1,23 @@
 # GOV-01 — SLA & KPI Management
 
+## 0. Document Control
+
+| Field | Controlled value |
+|---|---|
+| Document ID | MSTAR-ITOS-GOV-01-SOP-001 |
+| Version | 1.1.0 |
+| Status | DRAFT — NOT EFFECTIVE |
+| Document owner | IT Service Management |
+| Process owner | As assigned in approved Process RACI / customer service pack |
+| Reviewer / Approver | Pending formal assignment / delegated approval |
+| Effective date | Pending approval |
+| Review cycle | At least annually and after material change |
+| Classification | Internal — apply stricter customer classification |
+| Controlled master | MSTAR_SOURCE repository, approved release |
+
+> Controlled draft only; not effective until ownership, review, approval, customer-specific scope/authority/SLA, training and effective date are completed.
+
+
 **Document ID:** MSTAR-ITOS-GOV-01-SOP-001  
 **Version:** 1.0.0 | **Status:** Draft for controlled review  
 **Framework:** [SOP Governance Standard](../00-SOP-GOVERNANCE-STANDARD.md) | [Process-Level RACI](../06-PROCESS-RACI-MATRIX.md)
@@ -37,3 +55,63 @@ Executed contract/SLA schedule; approved metric dictionary and version; service 
 
 ## Escalation and exception handling
 Escalate suspected metric manipulation, missing or unreliable source data, disputed clock rules, unauthorized exclusions, repeated SLA breach, report delay or potential service credit to Service Manager, data owner, Account/Finance and customer governance. Do not certify a metric that cannot be reproduced; disclose the limitation and use a controlled restatement.
+
+
+## Process Flowchart
+
+```mermaid
+flowchart TD
+ A[Period close] --> B[Extract authoritative data]
+ B --> C[Validate source, clock and exclusions]
+ C --> D[Calculate metrics and sample sizes]
+ D --> E[Review breach and data quality]
+ E --> F[Approve scorecard and actions]
+```
+
+
+## Embedded Controlled Forms — Applicable to This SOP
+
+Complete and retain the applicable controlled record in the designated system of record. The central FRM library remains the master template register.
+
+## FRM-016 — SLA/KPI Scorecard
+Metric ID / definition / type SLA or internal KPI:  
+Target / source / calendar / priority:  
+Numerator / denominator / eligible sample:  
+Compliant / non-compliant / excluded count:  
+Result / rounding / reporting period:  
+Exclusion reason / data quality issue:  
+Trend / breach analysis / corrective action:  
+Prepared by / independently validated by / approved by:
+
+---
+
+## FRM-029 — KPI Data Quality & SLA Validation
+Customer / reporting period / metric ID / metric version:  
+Contract clause / target / calendar / timezone:  
+Source system / query / extraction timestamp:  
+Population / numerator / denominator:  
+Pause / exclusion / correction records:  
+Duplicate / null / invalid timestamp checks:  
+Sample validation / independent reviewer:  
+Recalculated result / variance / explanation:  
+Data quality limitation / impact on report:  
+Certification / approval / restatement reference:
+
+
+## Documented Information, Records and Retention
+Retain source request, identity/scope validation, approvals, timestamped execution, verification, customer communication, exception/CAPA and closure evidence. Records must be attributable, retrievable, protected, classified and retained under the approved schedule and contract. State system of record and record owner in the customer service pack. Never store passwords, tokens, private keys or recovery codes in SOPs, forms, Git, tickets, spreadsheets or chat.
+
+## Nonconformity, Exception and Corrective Action (CAPA)
+Record deviation/control failure, requirement, evidence, impact/risk, containment, root cause, corrective action, owner, due date, approver, effectiveness check and closure evidence. Exceptions require authorized approval, expiry and compensating controls. Escalate critical security, privacy, safety or continuity events immediately.
+
+## Competence, Communication and Review
+Personnel require role-appropriate competence, authorization and training. Review at least annually and after material service, contract, technology, legal, security, audit or incident changes. Changes require impact assessment, version history, review, delegated approval, communication and training before effective date. Withdraw obsolete copies.
+
+### Approval and Revision Record
+| Version | Date | Change | Process Owner | Reviewer | Approver | Status |
+|---|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-13 | Initial standalone SOP | Pending | Pending | Pending | Superseded draft |
+| 1.1.0 | 2026-12-13 | ISO-style controls, embedded flow/forms and release controls | ITSM | Pending | Pending | Draft |
+
+## Release Gate
+Effective use requires named owner/reviewer/approver; validated RACI/authority; customer scope, contract and SLA/OLA mapping; approved FRM/system of record; applicable specialist review; accepted pilot evidence; staff training; and recorded effective date. Until then this SOP remains Draft.
