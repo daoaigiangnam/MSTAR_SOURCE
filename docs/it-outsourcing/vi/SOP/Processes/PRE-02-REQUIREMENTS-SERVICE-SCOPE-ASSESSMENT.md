@@ -63,8 +63,23 @@ Khả năng truy vết yêu cầu; giả định chưa giải quyết khi phê d
 
 **Điều kiện sử dụng:** chỉ có hiệu lực sau khi Process Owner phê duyệt, cấu hình phạm vi/thẩm quyền/SLA riêng khách hàng, chỉ định hệ thống hồ sơ và đào tạo nhân sự.
 
-## Biểu mẫu và hồ sơ liên quan
-FRM-002 — Sổ đăng ký Yêu cầu và Phạm vi; đường cơ sở phạm vi đã ký.
+## Biểu mẫu áp dụng – bản tích hợp để sao chép
+
+**Thông tin hồ sơ chung:** Mã hồ sơ: ____ | Khách hàng/Dịch vụ: ____ | Mã quy trình: ____ | Ngày/giờ/múi giờ: ____ | Người lập: ____ | Người rà soát: ____ | Người phê duyệt: ____ | Trạng thái: ____ | Phân loại: ____ | Tham chiếu bằng chứng: ____ | Phiên bản/lưu giữ: ____
+
+**Lưu ý:** Chỉ ghi metadata tham chiếu thông tin xác thực trong biểu mẫu; không ghi mật khẩu, token, private key hoặc mã khôi phục.
+
+### FRM-002 — Sổ đăng ký Yêu cầu và Phạm vi
+Mã yêu cầu:  
+Kết quả kinh doanh / Mô tả:  
+Tower dịch vụ / Hệ thống / Địa điểm:  
+Số lượng / Sản lượng / Mức độ trọng yếu:  
+Phạm vi hỗ trợ / Giờ dịch vụ:  
+Tiêu chí nghiệm thu / Bằng chứng:  
+Phân loại: Trong phạm vi / Ngoài phạm vi / Có điều kiện / Dự án / Khách hàng / Bên thứ ba  
+Chủ sở hữu phía nhà cung cấp / khách hàng:  
+Giả định / Phụ thuộc / Ngoại lệ:  
+Phê duyệt / Phiên bản:
 
 ## Đầu vào và điều kiện tiên quyết
 Cơ hội đã duyệt; sơ đồ bên liên quan; kết quả kinh doanh; sản lượng người dùng/địa điểm/tài sản/dịch vụ; giờ và phạm vi hỗ trợ; công nghệ/tích hợp; trách nhiệm khách hàng; tiêu chí nghiệm thu; ngoại lệ và phụ thuộc đã biết.
