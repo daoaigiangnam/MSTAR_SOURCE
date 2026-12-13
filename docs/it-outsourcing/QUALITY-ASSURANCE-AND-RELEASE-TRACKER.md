@@ -75,3 +75,14 @@ Production release is blocked until critical acceptance tests pass, high risks a
 **Document baseline:** structurally complete for controlled management review.  
 **Operational pilot:** not yet executed; test results must be attached after a real customer/service is selected.  
 **Production release:** blocked pending named role assignments, customer-specific contract/SLA and authority mapping, tool configuration, competency evidence, Security/Privacy/Finance/Legal review as applicable, pilot acceptance and executive approval.
+
+
+## 9. English Edition Standardization — 2026-12-13
+
+- Created the single English navigation hub: `START-HERE.md`, with lifecycle reading order and direct links to all 26 standalone SOPs.
+- Created `ISO-SOP-CONTROLLED-TEMPLATE.md` and added the navigation link to the English framework README and SOP library README.
+- Standardized all 26 English standalone SOPs (PRE 5, ONB 5, OPS 9, GOV 4, EXT 3) with document-control metadata, Draft/not-effective status, record retention, CAPA, competence, review/change control, approval history and release gates.
+- Ensured all 26 SOPs contain a process Mermaid flowchart (retaining existing embedded diagrams or adding the corresponding process-level diagram) and embedded the applicable FRM template sections identified in each SOP. The central FRM library remains the master template set.
+- Updated the English standalone SOP register and SOP library navigation.
+
+**Verification boundary:** structural standardization and presence of required sections were performed as a document update. A complete semantic audit of every instruction, approval gate, RACI, SLA/OLA, form-field applicability and customer-specific implementation remains open. All English SOPs remain Draft until named ownership, formal review/approval, pilot evidence, training and effective dates are recorded. No merge to `main` and no pull request were created.
