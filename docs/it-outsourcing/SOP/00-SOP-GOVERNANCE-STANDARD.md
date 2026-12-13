@@ -56,17 +56,17 @@ Each process owner reviews compliance, aging exceptions, repeat failures, SLA/OL
 ## 9. Standard Mermaid lifecycle
 ```mermaid
 flowchart TD
- A[Trigger / Request] --> B[Validate identity, scope<br/>and record]
- B --> C{Authorized and in scope?}
- C -- No --> D[Reject, clarify or route to<br/>change/commercial]
- C -- Yes --> E[Assess risk and assign owner]
- E --> F{Approval required?}
+ A[Trigger /<br/>Request] --> B[Validate<br/>identity, scope<br/>and record]
+ B --> C{Authorized and<br/>in scope?}
+ C -- No --> D[Reject, clarify<br/>or route to<br/>change/commercial]
+ C -- Yes --> E[Assess risk and<br/>assign owner]
+ E --> F{Approval<br/>required?}
  F -- Yes --> G[Obtain approval]
- G --> H[Execute under approved<br/>procedure]
+ G --> H[Execute under<br/>approved<br/>procedure]
  F -- No --> H
- H --> I[Verify outcome and capture<br/>evidence]
- I --> J[Communicate and update records]
- J --> K[Close / review / improve]
+ H --> I[Verify outcome<br/>and capture<br/>evidence]
+ I --> J[Communicate and<br/>update records]
+ J --> K[Close / review<br/>/ improve]
 ```
 
 ## 10. Approval history
