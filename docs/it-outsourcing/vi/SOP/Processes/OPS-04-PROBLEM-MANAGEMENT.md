@@ -1,0 +1,45 @@
+# OPS-04 — Quản lý Vấn đề
+
+**Mã tài liệu:** MSTAR-ITOS-OPS-04-SOP-001 | **Phiên bản:** 1.1.0 | **Trạng thái:** Dự thảo  
+**Chủ sở hữu:** Problem Manager | **Khung:** [Tiêu chuẩn Quản trị SOP](../00-SOP-GOVERNANCE-STANDARD.md) | [RACI](../06-PROCESS-RACI-MATRIX.md)
+
+## 1. Mục đích, phạm vi và điều kiện kích hoạt
+Giảm tái diễn và ảnh hưởng bằng cách xác định nguyên nhân nền, công bố workaround an toàn và quản lý hành động khắc phục lâu dài. Kích hoạt bởi Major Incident, sự cố tái diễn, xu hướng, nguyên nhân chưa rõ, lỗi nhà cung cấp, mẫu monitoring hoặc rủi ro dịch vụ trọng yếu.
+
+## 2. Vai trò và thẩm quyền
+Problem Manager chịu trách nhiệm quy trình; Technical Lead/người điều tra chịu trách nhiệm phân tích; Incident Manager cung cấp bằng chứng sự cố; Change Manager kiểm soát sửa lỗi lâu dài; Service Manager sở hữu tác động khách hàng và theo dõi hành động; Customer Owner được tham vấn về nghiệm thu nghiệp vụ.
+
+## 3. Đầu vào và điều kiện tiên quyết
+Hồ sơ sự cố liên kết; dữ liệu event/monitoring; bản đồ dịch vụ/CI; lịch sử thay đổi; log/timeline; lỗi đã biết; case nhà cung cấp; ảnh hưởng nghiệp vụ; trao đổi khách hàng; yêu cầu bảo toàn bằng chứng.
+
+## 4. Quy trình
+1. Đăng ký Problem ID và liên kết sự cố, event, change, CI và case nhà cung cấp liên quan.
+2. Ưu tiên theo tác động, tái diễn, mức trọng yếu nghiệp vụ, khả năng workaround và rủi ro; chỉ định chủ sở hữu/ngày rà soát.
+3. Xác định vấn đề, nhóm bị ảnh hưởng, khoảng thời gian, triệu chứng, tác động và nội dung chưa rõ.
+4. Xây dựng timeline bằng chứng từ ticket, monitoring, log, triển khai, thay đổi cấu hình và thông tin nhà cung cấp.
+5. Đưa ra giả thuyết và kiểm thử an toàn; xin phê duyệt đối với kiểm thử xâm lấn và bảo toàn bằng chứng liên quan.
+6. Phân biệt nguyên nhân đã xác nhận, yếu tố góp phần và giả thuyết chưa xác minh; ghi mức độ tin cậy và bằng chứng.
+7. Công bố lỗi đã biết/workaround với phạm vi áp dụng, rủi ro, chủ sở hữu, ngày rà soát và rollback/hết hạn khi phù hợp.
+8. Xây dựng phương án khắc phục lâu dài; đánh giá rủi ro, chi phí, Security, phụ thuộc, downtime và tác động khách hàng.
+9. Chuyển triển khai qua Change/Release đã duyệt; xác định kiểm thử, tiêu chí thành công, rollback và truyền thông.
+10. Xác minh kết quả kỹ thuật và theo dõi tái diễn trong cửa sổ quan sát đã thống nhất.
+11. Hoàn thành RCA và hành động khắc phục/phòng ngừa; giao chủ sở hữu, hạn và chỉ số hiệu quả.
+12. Chỉ đóng khi rà soát xác nhận hành động hoàn tất hoặc rủi ro còn lại được người có thẩm quyền chấp nhận rõ ràng.
+
+## 5. Kiểm soát và ngoại lệ
+Không khẳng định chắc chắn nguyên nhân khi thiếu bằng chứng. Tránh phân tích đổ lỗi cá nhân; tập trung vào điều kiện hệ thống/quy trình. Sự cố an toàn thông tin phải tuân thủ bảo toàn bằng chứng và ứng phó Security. Workaround không được tạo rủi ro Security/toàn vẹn dữ liệu không chấp nhận được. Problem có thể vẫn mở sau khi dịch vụ khôi phục.
+
+## 6. Bằng chứng và hồ sơ
+Hồ sơ Problem; danh sách Incident liên kết; timeline; log; hồ sơ giả thuyết/kiểm thử; bài viết lỗi đã biết; RCA; Change được duyệt; sổ hành động; rà soát hiệu quả.
+
+## 7. Chỉ số và rà soát
+Tỷ lệ sự cố lặp lại; thời gian có workaround; tuổi Problem; hoàn tất RCA; đóng hành động; tái diễn sau sửa lỗi; mức sử dụng lỗi đã biết. Rà soát Problem lớn hằng tuần và xu hướng hằng tháng.
+
+## 8. Cổng kết thúc
+Chỉ đóng khi nguyên nhân/mức độ chưa chắc chắn được ghi nhận, workaround hoặc phương án sửa lỗi lâu dài được xác định, hành động bắt buộc đã xác minh hoặc rủi ro được chấp nhận, tri thức/CMDB đã cập nhật.
+
+## Biểu mẫu và hồ sơ liên quan
+FRM-026 — RCA Vấn đề và Hành động Khắc phục; hồ sơ Incident, lỗi đã biết và Change liên kết.
+
+## Chuyển cấp và ngoại lệ
+Chuyển cấp ảnh hưởng khách hàng lớn, nghi ngờ xâm phạm Security, kiểm thử chẩn đoán không an toàn, tranh chấp nguyên nhân, nhà cung cấp không hợp tác, hành động khắc phục rủi ro cao quá hạn hoặc tái diễn tới Service Manager/chuyên gia liên quan. Khắc phục lâu dài phải đi qua Change Management.
