@@ -22,7 +22,7 @@
 
 - 26 standalone SOP files: PRE 5, ONB 5, OPS 9, GOV 4, EXT 3.
 - 26 process-level flowchart sections.
-- 20 unique form identifiers (FRM-001 through FRM-020).
+- 30 unique form identifiers (FRM-001 through FRM-030), including 10 extended control forms.
 - 30 release-readiness checklist items.
 - 15 implementation acceptance scenarios.
 
@@ -46,4 +46,4 @@ Production release is blocked until critical acceptance tests pass, high risks a
 
 | Date | Change |
 |---|---|
-| 2026-12-13 | Added cross-functional standards, extended rollout and release checklist, linked all 26 standalone SOPs, expanded six short operational SOPs and standardized SOP navigation. |
+| 2026-12-13 | Added cross-functional standards, extended rollout and release checklist, linked all 26 standalone SOPs to their forms/evidence, added FRM-021 to FRM-030, expanded six short operational SOPs and standardized SOP navigation. |
