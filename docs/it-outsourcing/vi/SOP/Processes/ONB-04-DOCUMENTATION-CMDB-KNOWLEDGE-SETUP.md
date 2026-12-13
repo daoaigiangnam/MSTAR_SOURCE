@@ -8,6 +8,19 @@
 
 **RACI:** Configuration/Knowledge Owner A; Technical Lead R xác thực kỹ thuật; Service Manager C; chủ hệ thống khách hàng C; Security C.
 
+## Sơ đồ luồng quy trình
+
+```mermaid
+flowchart TD
+ A[Thu thập tài liệu nguồn] --> B[Phân loại và lập chỉ mục]
+ B --> C[Tạo liên kết CMDB và runbook]
+ C --> D[Rà soát chéo và xác thực an toàn]
+ D --> E{Đầy đủ và chính xác?}
+ E -- Không --> F[Giao xử lý khoảng trống và cập nhật]
+ F --> C
+ E -- Có --> G[Khách hàng nghiệm thu đường cơ sở]
+```
+
 ## Quy trình
 1. Tạo kho tài liệu riêng cho khách hàng, phân quyền theo vai trò và phân loại.
 2. Lập chỉ mục hợp đồng/SLA, phạm vi, liên hệ, ma trận thẩm quyền, kiểm kê, sơ đồ, IP/VLAN/DNS, danh tính, ứng dụng, nhà cung cấp, backup/DR, monitoring, runbook, lỗi đã biết và rủi ro.
