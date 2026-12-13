@@ -38,12 +38,12 @@ Thiết lập đường cơ sở hiện trạng có căn cứ, rủi ro vận h�
 ```mermaid
 flowchart TD
  A[Ủy quyền và phạm vi] --> B[Thu thập tài liệu hiện có]
- B --> C[Khảo sát và phỏng vấn được duyệt]
+ B --> C[Khảo sát và phỏng vấn được<br/>duyệt]
  C --> D[Xác thực tài sản và phụ thuộc]
- D --> E[Đánh giá vòng đời, năng lực, khả năng phục hồi và an toàn thông tin]
- E --> F[Đánh giá phát hiện và khắc phục]
+ D --> E[Đánh giá vòng đời, năng<br/>lực, khả năng phục hồi và<br/>an toàn thông tin]
+ E --> F[Đánh giá phát hiện và khắc<br/>phục]
  F --> G[Khách hàng xác minh dữ kiện]
- G --> H[Phát hành đường cơ sở và sổ rủi ro]
+ G --> H[Phát hành đường cơ sở và sổ<br/>rủi ro]
 ```
 
 ## Hướng dẫn công việc
